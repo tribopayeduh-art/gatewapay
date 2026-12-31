@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Radar de vendas · Fuego Pay</title><link rel="stylesheet" href="/mode.css?v=13"><link rel="stylesheet" href="/radar.css?v=15"><script src="/mode.js?v=7"></script><link rel="stylesheet" href="/pulse.css?v=15"></head>
+<link rel="stylesheet" href="/design.css?v=30"><link rel="stylesheet" href="/horizon.css?v=2"><body class="horizon radar-horizon"><header><div><a id="home" href="/painel"><img src="/fuego-logo.png" width="27" alt="">Fuego <em>Pag</em></a><span id="scope"></span><button class="sf-mode"></button></div></header>
+<main>
+<div class="toolbar"><div><a id="back" href="/painel">← Voltar ao painel</a><h1>Radar de vendas</h1></div><div class="tools"><select id="day" aria-label="Período"><option value="0">Hoje</option><option value="1">Ontem</option></select><button id="refresh">Atualizar</button><button id="csv">Exportar CSV</button><button id="archive" disabled>Baixar ZIP</button></div></div>
+<div class="line"><!--demo-start--><div class="switch"><button id="live">Minha operação</button><button id="demo">Galeria demo</button></div><!--demo-end--><small id="status" role="status"></small></div>
+<!--demo-start--><div id="gallery" hidden><div class="line"><h2>Galeria da operação</h2><small>Simulações interativas</small></div>
+<div class="previews">
+<button data-scene="0"><svg viewBox="0 0 180 75"><path d="M8 57L33 41 58 48 78 22 105 35 130 28 166 8V70H8Z" fill="#fa9c5733"/><path d="M8 57L33 41 58 48 78 22 105 35 130 28 166 8" stroke="#faa66a" stroke-width="3" fill="none"/></svg>01 · Visão geral</button>
+<button data-scene="1"><svg viewBox="0 0 180 75" stroke="#fbb27e" fill="none"><circle cx="90" cy="37" r="33"/><ellipse cx="90" cy="37" rx="17" ry="33"/><ellipse cx="90" cy="37" rx="33" ry="13"/><circle cx="72" cy="42" r="4" fill="#4af2b5"/><circle cx="111" cy="27" r="3" fill="#faa367"/></svg>02 · Acessos</button>
+<button data-scene="2"><svg viewBox="0 0 180 75" stroke="#44cdac" stroke-width="10" stroke-linecap="round"><path d="M22 62V51M42 62V33M62 62V42M82 62V28M102 62V13M122 62V37M142 62V20M162 62V29"/></svg>03 · Vendas</button>
+<button data-scene="3"><svg viewBox="0 0 180 75" stroke-width="10" fill="none"><circle cx="90" cy="37" r="28" stroke="#7d6d60"/><circle cx="90" cy="37" r="28" stroke="#faa669" stroke-dasharray="128 176" transform="rotate(-90 90 37)"/></svg>04 · Meta e split</button>
+</div></div><!--demo-end-->
+<div class="uf-top"><h2>Desempenho regional</h2><div class="region-tools"><select aria-label="Filtrar por estado" id="uf"><option value="">Todos os estados</option></select><select id="city" aria-label="Filtrar por cidade"><option value="">Todas as cidades</option></select></div></div>
+<div id="highlights"></div>
+<div class="grid">
+<section class="metrics"><div class="line"><h2>Vendas no checkout</h2><span id="trend"></span></div><div id="money">—</div>
+<select id="chartBy" aria-label="Métrica por hora"><option value="sum">Faturamento por hora</option><option value="sales">Vendas por hora</option><option value="views">Acessos por hora</option></select><div id="bars"></div><div class="axis"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div><small id="hour">Selecione uma hora para ver o total.</small>
+<div class="stats"><div>Acessos<b id="views">—</b></div><div>Vendas<b id="sales">—</b></div><div>Ticket médio<b id="ticket">—</b></div></div></section>
+<section class="world"><div class="line"><h2>Origem no mapa</h2><button id="rotate"></button></div><canvas aria-label="Globo interativo. Arraste para girar ou selecione uma região na lista."></canvas><div class="legend">● Acesso <i>● Venda</i></div><div id="place">Arraste o globo para explorar</div></section>
+<section class="places"><div class="line"><h2>Cidades e regiões</h2><select id="kind" aria-label="Marcadores"><option value="all">Todos</option><option value="sales">Vendas</option><option value="visits">Acessos</option></select></div><small id="city-summary"></small><div id="rows"></div></section>
+</div>
+<div class="radar-lower"><section class="breakdown"><div class="uf-top"><h2>Ranking por estado</h2><select id="ranking" aria-label="Ordenar ranking"><option value="sum">Faturamento</option><option value="sales">Vendas</option><option value="views">Acessos</option></select></div>
+<p>Selecione um estado para filtrar o globo, o gráfico e o histórico. O ranking sempre compara todas as UFs.</p>
+<div class="state-row labels"><span>Estado</span><span>Acessos</span><span>Vendas</span><span>Faturamento</span><span>Pico de vendas</span><span>Pico de acessos</span></div>
+<div id="states"></div><button id="expandUF">Mostrar todas as UFs</button></section>
+<section class="breakdown"><div class="uf-top"><h2>Atividade recente</h2><select id="eventType" aria-label="Tipo de evento"><option value="">Todos</option><option value="sale">Vendas</option><option value="view">Acessos</option></select></div><div id="activity"></div><button id="moreEvents">Ver mais eventos</button></section></div>
+<p class="note">Horário de Brasília. Cada cobrança aberta no checkout da Fuego conta uma vez. A cidade e o estado são estimativas do IP no primeiro acesso. Redes móveis e VPNs podem indicar outra região. Sem coordenadas, o mapa usa uma referência estadual ou nacional identificada. Vendas entram na data da confirmação. Sites externos precisam do script do Radar. Sem UF identificada, o evento entra em “Sem UF”. Os picos mostram a primeira hora com maior quantidade no dia.</p>
+<h2 class="title">Ferramentas</h2>
+<div class="extras"><section><h2>Meta de vendas</h2><p>Meta local para o volume do dia.</p><label>Meta em R$<input type="number" id="goal" min="1" value="1000"></label><progress max="100" value="0"></progress><b id="progress"></b></section>
+<section><h2>Simulador de split</h2><p>Divisão ilustrativa antes das tarifas.</p><div class="tools"><label>Valor em R$<input id="total" type="number" min="0" value="100"></label><label>Split em %<input id="rate" type="number" min="0" max="100" value="3"></label></div><b id="result"></b></section>
+<section><h2>Modo de exibição</h2><p>Personalize seu acompanhamento.</p><button id="pause">Pausar atualização</button><button id="full">Ampliar painel</button><button id="hide">Ocultar valores</button></section></div>
+</main><script src="/globe.js?v=5"></script><script src="/radar.js?v=5"></script></body></html>

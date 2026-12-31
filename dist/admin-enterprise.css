@@ -1,0 +1,1014 @@
+/* Fuego Admin Enterprise — scoped, last in the document, one palette for all sections.
+   Keep the existing semantic markup, event handlers and the merchant/checkout UI untouched. */
+html body.admin-enterprise {
+  --ae-bg:#f7f5f4; --ae-surface:#fff; --ae-subtle:#faf8f7; --ae-hover:#f4f2f0;
+  --ae-border:#e8e5e2; --ae-text:#201d1a; --ae-muted:#746d67;
+  --ae-accent:#d4510a; --ae-accent-text:#ca6b26; --ae-accent-bg:#fff0e4;
+  --ae-green:#18764e; --ae-green-bg:#e7f5ed; --ae-amber:#90611b; --ae-amber-bg:#fff2da;
+  --ae-red:#b93841; --ae-red-bg:#fcebed;
+  --ae-shadow:0 1px 2px #201a1606,0 5px 20px -12px #201a1616;
+  --ae-control:10px; --ae-card:16px; --ae-space:18px;
+  --ae-sidebar:250px; --ae-header:68px;
+  font-family:HorizonGeist,Inter,system-ui,sans-serif;
+  font-size:15px; line-height:1.48;
+  color-scheme:light;
+}
+html.night body.admin-enterprise {
+  --ae-bg:#101011; --ae-surface:#19191b; --ae-subtle:#1f1f21; --ae-hover:#272729;
+  --ae-border:#2f2f32; --ae-text:#f4f4f5; --ae-muted:#a5a7af;
+  --ae-accent:#d76a19; --ae-accent-text:#f1ceb1; --ae-accent-bg:#3b3129;
+  --ae-green:#71d7aa; --ae-green-bg:#1b3329; --ae-amber:#edbe72; --ae-amber-bg:#352d20;
+  --ae-red:#ff9aa2; --ae-red-bg:#392326;
+  --ae-shadow:0 2px 8px #0002; color-scheme:dark;
+}
+html body.admin-enterprise,html.night body.admin-enterprise {
+  --ink:var(--ae-text); --muted:var(--ae-muted); --line:var(--ae-border); --blue:var(--ae-accent);
+  --ad-bg:var(--ae-bg); --ad-card:var(--ae-surface); --ad-soft:var(--ae-subtle);
+  --ad-edge:var(--ae-border); --ad-ink:var(--ae-text); --ad-muted:var(--ae-muted);
+  --ad-gap:var(--ae-space); --ad-radius:var(--ae-card); --ad-control:var(--ae-control);
+  --ad-header:var(--ae-header); --ad-rail:var(--ae-sidebar); --ad-shadow:var(--ae-shadow);
+  --hz-bg:var(--ae-bg); --hz-card:var(--ae-surface); --hz-field:var(--ae-subtle);
+  --hz-soft:var(--ae-hover); --hz-text:var(--ae-text); --hz-sub:var(--ae-muted);
+  --hz-muted:var(--ae-muted); --hz-line:var(--ae-border); --hz-primary:var(--ae-accent);
+  --hz-accent:var(--ae-accent-text); --hz-accent-bg:var(--ae-accent-bg);
+  --hz-green:var(--ae-green); --hz-green-bg:var(--ae-green-bg); --hz-amber:var(--ae-amber); --hz-amber-bg:var(--ae-amber-bg);
+  --hz-shadow:var(--ae-shadow); --hz-radius:var(--ae-card); --hz-gap:var(--ae-space); --hz-side:var(--ae-sidebar);
+  --pl-base:var(--ae-bg); --pl-card:var(--ae-surface); --pl-soft:var(--ae-subtle); --pl-line:var(--ae-border);
+  --pl-ink:var(--ae-text); --pl-dim:var(--ae-muted); --pl-accent:var(--ae-accent-text);
+  --sf-card-tone:var(--ae-surface); --sf-edge-tone:var(--ae-border); --sf-soft-tone:var(--ae-subtle);
+  --sf-ink-tone:var(--ae-text); --sf-muted-tone:var(--ae-muted); --sf-accent-tone:var(--ae-accent-text);
+  --sf-good-tone:var(--ae-green); --sf-warn-tone:var(--ae-amber);
+  --sf-radius:var(--ae-card); --sf-gap:var(--ae-space); --sf-control:var(--ae-control); --sf-shadow:var(--ae-shadow);
+  --admin-canvas:var(--ae-bg); --admin-surface:var(--ae-surface); --admin-edge:var(--ae-border);
+  background:var(--ae-bg)!important;color:var(--ae-text)!important;
+}
+html body.admin-enterprise.sf-compact {--ae-space:12px}
+html body.admin-ui.admin-enterprise.admin-active {margin:0; min-width:0}
+html body.admin-ui.admin-enterprise.admin-active #admin {background:var(--ae-bg)!important}
+html body.admin-ui.admin-enterprise.admin-active > .console-header {
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;
+  border:0!important;border-bottom:1px solid var(--ae-border)!important;border-radius:0!important;
+  padding:0 24px!important;height:var(--ae-header)!important;min-height:var(--ae-header)!important;
+  align-items:center;gap:16px;box-shadow:none!important;
+}
+html body.admin-enterprise .console-brand .brand {
+  gap:9px;color:var(--ae-text)!important;font-size:20px;letter-spacing:-.055em;font-weight:740;
+}
+html body.admin-enterprise .console-brand .brand img {width:28px!important;height:34px!important;object-fit:contain}
+html body.admin-enterprise .console-brand .brand span {
+  color:var(--ae-muted)!important;background:var(--ae-subtle)!important;border:1px solid var(--ae-border);
+  border-radius:7px!important;font-weight:550;font-size:11px;letter-spacing:0;margin-left:4px;padding:4px 8px;
+}
+html body.admin-ui.admin-enterprise.admin-active .console-tools {gap:9px}
+html body.admin-ui.admin-enterprise.admin-active .console-tools .sf-tools {gap:7px}
+html body.admin-ui.admin-enterprise.admin-active .console-header :is(button,a.sf-radar) {
+  height:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--ae-control)!important;border:1px solid var(--ae-border)!important;
+  background:var(--ae-surface)!important;color:var(--ae-muted)!important;box-shadow:none!important;
+  padding:0 12px!important;font-size:13px;font-weight:570;
+}
+html body.admin-ui.admin-enterprise.admin-active .console-header :is(button,a.sf-radar):hover {background:var(--ae-hover)!important;color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active .console-header #quick-search {min-width:218px;justify-content:flex-start;gap:10px}
+html body.admin-ui.admin-enterprise.admin-active .console-header #quick-search kbd {margin-left:auto;color:var(--ae-muted);border-color:var(--ae-border);background:var(--ae-subtle);font-size:11px;padding:2px 6px;border-radius:5px}
+html body.admin-ui.admin-enterprise.admin-active .console-header #admin-avatar {display:grid;place-items:center;background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;width:36px;height:36px;border-radius:50%!important;font-weight:650}
+html body.admin-ui.admin-enterprise.admin-active .console-header #logout {color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active .console-header #nav-toggle {display:none}
+html body.admin-ui.admin-enterprise.admin-active #admin .layout>main {
+  padding:26px clamp(20px,2.2vw,38px) 40px!important;
+  background:var(--ae-bg)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .workspace-toolbar {
+  background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  margin:0 0 22px!important;padding:0!important;min-height:20px;height:auto;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .breadcrumbs {display:flex;gap:9px;align-items:center;font-size:13px;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .breadcrumbs strong {color:var(--ae-text)!important;font-weight:600}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation {
+  background:var(--ae-surface)!important;border:0!important;border-right:1px solid var(--ae-border)!important;
+  border-radius:0!important;box-shadow:none!important;padding:14px 13px 24px!important;
+  color:var(--ae-muted)!important;scrollbar-width:thin;scrollbar-color:var(--ae-border) transparent;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .nav-group {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  margin:18px 0 5px!important;padding:0 12px!important;font-size:11px;font-weight:690;
+  color:var(--ae-muted)!important;text-transform:uppercase;letter-spacing:.065em;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .nav-group:first-child {margin-top:5px!important}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation button {
+  display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:42px;height:auto;
+  background:transparent!important;color:var(--ae-muted)!important;border:1px solid transparent!important;
+  margin:2px 0!important;padding:9px 11px!important;gap:11px;border-radius:9px!important;
+  box-shadow:none!important;letter-spacing:-.01em;font-size:14px;font-weight:540;text-align:left;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation button svg {width:19px;height:19px;flex:none;stroke-width:1.65}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation button:hover {background:var(--ae-hover)!important;color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation button[aria-current=page] {
+  background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;font-weight:690;
+  border-color:transparent!important;box-shadow:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation button[aria-current=page] svg {stroke-width:1.9}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(h1,h2,h3) {font-family:inherit;color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin h1 {font-weight:720;font-size:clamp(28px,2.55vw,39px);line-height:1.15;letter-spacing:-.051em;margin:0 0 8px}
+html body.admin-ui.admin-enterprise.admin-active #admin h2 {font-weight:650;font-size:19px;letter-spacing:-.035em;line-height:1.3}
+html body.admin-ui.admin-enterprise.admin-active #admin h3 {font-weight:630;letter-spacing:-.025em;font-size:16px}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.page-header,.overview-header,.heading) {
+  margin:0 0 24px!important;gap:16px;min-height:0;height:auto;background:transparent!important;
+  padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.page-header,.overview-header,.heading) p {font-size:15px;line-height:1.45;color:var(--ae-muted)!important;margin:0}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.card,.preview-cluster,.merchant-console-section,.data-card,.pix-monitor-section,.pl-card,.merchant-dashboard) {
+  background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;
+  color:var(--ae-text)!important;border-radius:var(--ae-card)!important;background-clip:padding-box!important;
+  box-shadow:var(--ae-shadow)!important;min-width:0;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.card,.preview-cluster,.merchant-console-section,.pl-card):not(button) {padding:20px!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.merchant-dashboard,.gateway-metrics,.metrics,.admin-overview-grid,.admin-overview-metrics,.finance-metrics,.merchant-dashboard-grid,.workspace-toolbar,.ix-page) {min-width:0}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.merchant-dashboard-grid,.admin-overview-grid,.admin-overview-metrics,.pix-monitor-grid) {gap:var(--ae-space)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.merchant-dashboard-grid,.merchant-console-metrics,.merchant-preview-metrics) > * {
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;border-radius:14px!important;
+  border:1px solid var(--ae-border)!important;box-shadow:none!important;padding:17px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.merchant-dashboard-grid,.merchant-console-metrics,.merchant-preview-metrics) strong {
+  color:var(--ae-text)!important;font-weight:670;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.merchant-dashboard-grid,.merchant-console-metrics,.merchant-preview-metrics) :is(small,p) {color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard {padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid .wallet-total {background:var(--ae-accent-bg)!important;border-color:color-mix(in srgb,var(--ae-accent) 16%,var(--ae-border))!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid button[aria-pressed=true] {background:var(--ae-accent-bg)!important;border-color:color-mix(in srgb,var(--ae-accent) 45%,var(--ae-border))!important;color:var(--ae-accent-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid button:hover {border-color:var(--ae-accent)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.table-toolbar,.ledger-head,.analytics-head) {
+  border:0!important;background:transparent!important;box-shadow:none!important;min-height:0;height:auto;
+  padding:0!important;margin:0 0 14px!important;gap:14px;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .analytics-head {align-items:flex-start}
+html body.admin-ui.admin-enterprise.admin-active #admin .analytics-head p {font-size:13px;margin-top:5px;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .analytics-head .admin-volume {background:transparent!important;padding:0!important;color:var(--ae-text)!important;letter-spacing:-.05em;font-size:clamp(22px,2.3vw,33px);font-variant-numeric:tabular-nums}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--ae-space)}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card {
+  display:grid;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto 1fr auto;align-items:center;align-content:start;
+  gap:9px;padding:18px!important;min-height:143px;border-radius:var(--ae-card)!important;
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;text-align:left;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .icon-tile {grid-column:2;grid-row:1;width:36px;height:36px;border:0!important;border-radius:11px!important;background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .icon-tile.pix-approved {color:var(--ae-green)!important;background:var(--ae-green-bg)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .icon-tile.pix-pending {color:var(--ae-amber)!important;background:var(--ae-amber-bg)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric small {grid-column:1;grid-row:1;font-size:14px;font-weight:550;line-height:1.3;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric strong {grid-column:1/-1;grid-row:2;align-self:end;color:var(--ae-text)!important;font-variant-numeric:tabular-nums;font-size:clamp(20px,2.05cqw,31px);letter-spacing:-.05em;line-height:1.13}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .metric-count {grid-column:1/-1;font-size:12px;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card:hover {border-color:var(--ae-accent)!important;transform:translateY(-1px)}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-grid {grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+html body.admin-ui.admin-enterprise.admin-active #admin .horizon-admin-chart {height:248px;margin-top:14px;background-color:transparent!important;border:0!important;border-radius:0!important;padding-inline:12px;gap:clamp(2px,.6vw,10px)}
+html body.admin-ui.admin-enterprise.admin-active #admin .horizon-admin-bar {background:color-mix(in srgb,var(--ae-accent) 28%,var(--ae-border));border-radius:5px 5px 2px 2px;transition:background-color .16s ease}
+html body.admin-ui.admin-enterprise.admin-active #admin .horizon-admin-bar:is(.active,:hover) {background:var(--ae-accent)}
+html body.admin-ui.admin-enterprise.admin-active #admin .horizon-admin-column small {font-size:11px;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-ranking li {border-color:var(--ae-border)!important;padding:13px 0;gap:10px}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-ranking .rank-position {width:30px;height:30px;border-radius:9px!important;display:grid;place-items:center;background:var(--ae-subtle)!important;color:var(--ae-muted)!important;font-size:12px}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-ranking li:first-child .rank-position {color:var(--ae-accent-text)!important;background:var(--ae-accent-bg)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-ranking li>strong {font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:-.02em}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-operational-queue>button {width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto 12px;gap:10px;align-items:center;text-align:left;background:var(--ae-subtle)!important;border:1px solid var(--ae-border)!important;border-radius:12px!important;margin:10px 0;color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-operational-queue>button:hover {border-color:var(--ae-accent)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .chart-status {color:var(--ae-muted)!important;font-size:12px;min-height:18px}
+html body.admin-ui.admin-enterprise.admin-active #admin .pulse {gap:var(--ae-space)!important;margin:0 0 var(--ae-space)}
+html body.admin-ui.admin-enterprise.admin-active #admin .pl-globe {overflow:hidden;isolation:isolate;background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;border-radius:var(--ae-card)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .pl-globe canvas {background:transparent!important;border:0!important}
+/* Forms and data: shared structure, neutral controls, readable semantic status. */
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button:not(.primary,.danger,.card,.ix-row,[data-section]),input,select,textarea) {
+  font-family:inherit;
+}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button:not(.primary,.danger,.card,.ix-row,[data-section]),input:not([type=checkbox],[type=radio],[type=color]),select,textarea) {
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;border:1px solid var(--ae-border)!important;
+  border-radius:var(--ae-control)!important;box-shadow:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(input:not([type=checkbox],[type=radio],[type=color]),select,textarea) {
+  background:var(--ae-subtle)!important;font-size:14px;min-height:44px;
+}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) input::placeholder {color:var(--ae-muted)!important;opacity:.9}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button,select,input,textarea,a,summary):focus-visible,
+html body.admin-ui.admin-enterprise.admin-active .console-header :is(button,a):focus-visible {outline:2px solid var(--ae-accent-text)!important;outline-offset:2px}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) button:not(.primary,.danger,.card,.ix-row,[data-section]):hover:not(:disabled) {background:var(--ae-hover)!important;border-color:color-mix(in srgb,var(--ae-muted) 35%,var(--ae-border))!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button.primary,.primary[type=submit],a.primary) {
+  background:var(--ae-accent)!important;color:#fff!important;border:1px solid transparent!important;border-radius:var(--ae-control)!important;
+  box-shadow:0 2px 6px #d46a1c25!important;font-size:14px;font-weight:630;min-height:44px;
+}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button.primary,.primary[type=submit]):hover:not(:disabled) {filter:brightness(1.08)}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) button.danger {color:var(--ae-red)!important;background:var(--ae-red-bg)!important;border-color:color-mix(in srgb,var(--ae-red) 22%,var(--ae-border))!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(button,input,select,textarea) {transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) label {color:var(--ae-text)!important;font-size:13px;font-weight:600}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.badge,.status-badge,.ix-pill,.pill) {
+  color:var(--ae-muted)!important;background:var(--ae-subtle)!important;border:1px solid var(--ae-border)!important;
+  border-radius:7px!important;white-space:normal;overflow-wrap:normal;font-size:12px;font-weight:620;line-height:1.35;padding:4px 8px;
+}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) .badge:not(.warn) {background:var(--ae-green-bg)!important;color:var(--ae-green)!important;border-color:transparent!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.badge.warn,.status-pending,.row-pending,.ix-pill.warn) {background:var(--ae-amber-bg)!important;color:var(--ae-amber)!important;border-color:transparent!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.status-paid,.status-approved,.row-approved,.ix-pill.good) {background:var(--ae-green-bg)!important;color:var(--ae-green)!important;border-color:transparent!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.error,.danger-text,.ix-danger) {color:var(--ae-red)!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.notice,.chart-empty,.recent-empty) {
+  border:1px solid var(--ae-border)!important;background:var(--ae-subtle)!important;color:var(--ae-muted)!important;
+  padding:14px!important;border-radius:12px!important;box-shadow:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.filter-grid,.tx-tools,.ix-tools) {gap:12px;align-items:end}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.filter-grid,.tx-tools,.ix-tools)>* {min-width:0;max-width:100%}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll {
+  border:1px solid var(--ae-border)!important;border-radius:12px!important;background:var(--ae-surface)!important;
+  background-clip:padding-box;box-shadow:none!important;padding:0;scrollbar-color:var(--ae-border) transparent;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll table {margin:0!important;border-collapse:separate;border-spacing:0}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll th {
+  background:var(--ae-subtle)!important;border-color:var(--ae-border)!important;color:var(--ae-muted)!important;
+  font-size:12px;font-weight:650;line-height:1.35;padding:13px 12px;letter-spacing:0;text-transform:none;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll td {
+  border-color:var(--ae-border)!important;background:transparent!important;color:var(--ae-text)!important;
+  font-size:13px;padding:14px 12px;line-height:1.45;font-variant-numeric:tabular-nums;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll tbody tr:last-child td {border-bottom:0}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll tbody tr:hover td {background:var(--ae-subtle)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll td :is(small,.merchant-finance-count) {color:var(--ae-muted)!important;font-size:12px}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll td strong {color:var(--ae-text)!important;font-weight:650}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll .identity {gap:10px}
+html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll .identity .avatar {
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;align-self:start;
+  border:1px solid var(--ae-border)!important;border-radius:11px!important;
+  background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;font-size:13px;font-weight:690;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .net-open {
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:32px!important;
+  border:0!important;background:transparent!important;color:var(--ae-accent-text)!important;
+  padding:5px 0!important;font-size:12px;font-weight:550;text-align:left;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .net-open:hover {text-decoration:underline}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions {gap:6px}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions button {
+  font-size:12px;min-height:34px!important;padding:7px 9px!important;line-height:1.3;border-radius:8px!important;font-weight:600;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions .wallet-open {background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;border-color:transparent!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions .merchant-rate-action {font-weight:550;min-height:34px!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions .row-menu summary {background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;border-radius:8px!important;min-height:34px!important;cursor:pointer}
+html body.admin-ui.admin-enterprise.admin-active #admin .row-menu>div {background:var(--ae-surface)!important;color:var(--ae-text)!important;border:1px solid var(--ae-border)!important;border-radius:12px!important;box-shadow:0 10px 32px #0002!important}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings {
+  width:100%!important;max-width:none!important;position:static!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-settings-head {
+  display:grid!important;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"avatar identity action" "avatar flags action";
+  align-items:center;gap:7px 16px;padding:22px!important;min-height:112px;height:auto!important;
+  margin:14px 0 18px!important;border:1px solid var(--ae-border)!important;border-radius:var(--ae-card)!important;background:var(--ae-surface)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #store-monogram {grid-area:avatar;width:56px;height:56px;align-self:center;display:grid;place-items:center;border-radius:16px!important;background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;font-weight:700;font-size:20px}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .store-heading {grid-area:identity;min-width:0}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #merchant-settings-title {font-size:clamp(23px,2.4vw,33px);line-height:1.16;margin:3px 0 5px!important;overflow-wrap:anywhere;min-height:0;height:auto}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #store-email {color:var(--ae-muted)!important;overflow-wrap:anywhere}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #store-flags {grid-area:flags;display:flex;flex-wrap:wrap;gap:5px;margin:0}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #merchant-password-open {grid-area:action}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs {
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px!important;
+  margin:0 0 18px!important;padding:5px!important;background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;border-radius:13px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs button {
+  min-height:44px!important;height:auto!important;white-space:normal!important;font-size:13px;
+  border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;
+  color:var(--ae-muted)!important;padding:8px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs button:is(.active,[aria-current],[aria-selected=true],[aria-pressed=true]) {background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;font-weight:680}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings :is(.merchant-console-metrics,.merchant-preview-metrics) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;min-width:0}
+html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings :is(.merchant-console-metrics,.merchant-preview-metrics) strong {font-size:clamp(18px,1.8cqw,26px)}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.detail-list,.admin-detail-list,.wallet-breakdown) {color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.detail-list,.admin-detail-list,.wallet-breakdown) dt {color:var(--ae-muted)!important;font-weight:500}
+html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(.detail-list,.admin-detail-list,.wallet-breakdown) dd {color:var(--ae-text)!important;font-weight:650;overflow-wrap:anywhere}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.ix-shell,.ops-section,.shadow-finance,.ticket-thread,.ticket-list) {border-radius:var(--ae-card)!important;border-color:var(--ae-border)!important;background:var(--ae-surface)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.ix-row,.ix-line,.ops-line,.ticket-row) {border-color:var(--ae-border)!important;color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .ix-row:hover {background:var(--ae-subtle)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.ix-scroll,.ops-table,.shadow-table) {max-width:100%;overflow-x:auto;border-radius:12px!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.ix-scroll,.ops-table,.shadow-table) th {background:var(--ae-subtle)!important;color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog {
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;border:1px solid var(--ae-border)!important;
+  box-shadow:0 20px 70px #0003!important;padding:24px!important;border-radius:18px!important;
+  overflow:auto;overscroll-behavior:contain;
+}
+html body.admin-ui.admin-enterprise.admin-active dialog::backdrop {background:#0008;backdrop-filter:blur(3px)}
+html body.admin-ui.admin-enterprise.admin-active dialog :is(h2,h3,strong,dd) {color:var(--ae-text)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog :is(p,small,dt) {color:var(--ae-muted)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog :is(.wallet-person,.wallet-line,.wallet-review,.wallet-switch,.merchant-settings-head,.section-results) {background:transparent!important;border-color:var(--ae-border)!important;box-shadow:none!important}
+html body.admin-ui.admin-enterprise.admin-active dialog .wallet-footer {background:var(--ae-surface)!important;border-color:var(--ae-border)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog .wallet-switch button:is(.active,[aria-pressed=true]) {background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog .section-results button {border-radius:10px!important;gap:10px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;text-align:left;align-items:center}
+html body.admin-ui.admin-enterprise.admin-active dialog .section-results button small {font-size:12px}
+html body.admin-ui.admin-enterprise.admin-active dialog .section-results button:hover {background:var(--ae-hover)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin :is(.pl-card,.card,.merchant-console-section) {transition:border-color .15s,box-shadow .15s}
+html body.admin-enterprise:not(.admin-active) .center {margin:clamp(40px,12vh,120px) auto;background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;border-radius:20px;padding:30px;box-shadow:var(--ae-shadow)!important;color:var(--ae-text)}
+html body.admin-enterprise:not(.admin-active) .center h1 {font-size:30px;letter-spacing:-.045em}
+html body.admin-enterprise:not(.admin-active) .center input {background:var(--ae-subtle);color:var(--ae-text);border-color:var(--ae-border)}
+html body.admin-enterprise:not(.admin-active) .center .primary {background:var(--ae-accent);border-color:var(--ae-accent);color:white;width:100%}
+@media(min-width:961px) {
+  html body.admin-ui.admin-enterprise.admin-active {display:grid!important;grid-template-rows:var(--ae-header) minmax(0,1fr);height:100dvh;overflow:hidden}
+  html body.admin-ui.admin-enterprise.admin-active #admin>.layout {grid-template-columns:var(--ae-sidebar) minmax(0,1fr)!important;height:100%;min-height:0}
+  html body.admin-ui.admin-enterprise.admin-active #admin .layout>main {height:100%;min-height:0;overflow:auto;overflow-x:hidden;scrollbar-gutter:stable}
+  html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation {height:100%;position:relative;inset:auto;overflow-y:auto}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin>.layout {grid-template-columns:78px minmax(0,1fr)!important}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation {width:78px!important;padding-inline:10px!important}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation button {padding:0!important;justify-content:center;min-height:44px}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation .nav-group {font-size:0!important;border-top:1px solid var(--ae-border)!important;margin:10px 7px!important;padding:0!important;height:1px}
+  html body.admin-ui.admin-enterprise.admin-active dialog[open]:not(#admin-confirm,#merchant-password,#section-search) {inset:0 0 0 auto!important;margin:0 0 0 auto!important;height:100dvh!important;max-height:100dvh!important;width:min(560px,100vw)!important;max-width:100%!important;border-radius:20px 0 0 20px!important;border-right:0!important}
+  html body.admin-ui.admin-enterprise.admin-active dialog#section-search[open] {inset:9vh auto auto 50%!important;transform:translateX(-50%);margin:0!important;width:min(600px,calc(100vw - 32px))!important;max-height:80dvh!important;height:auto!important;border-radius:16px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions {display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px}
+}
+@media(min-width:961px) and (max-width:1190px) {
+  html body.admin-enterprise {--ae-sidebar:214px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .layout>main {padding-inline:20px!important}
+}
+@container (max-width:1040px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:900px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-grid {grid-template-columns:minmax(0,1fr)}
+  html body.admin-ui.admin-enterprise.admin-active #admin .pulse {grid-template-columns:minmax(0,1fr)}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-settings-head {grid-template-columns:48px minmax(0,1fr);grid-template-areas:"avatar identity" "avatar flags" "action action"}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings #merchant-password-open {justify-self:start}
+}
+@container (max-width:790px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .table-scroll:has(.admin-mobile-table) {background:transparent!important;border:0!important;overflow:visible;box-shadow:none!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-table tbody tr {background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;padding:16px!important;border-radius:12px!important;gap:12px!important;box-shadow:none!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-table tbody td {background:transparent!important;padding:0!important;font-size:14px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-table tbody td[data-column]::before {color:var(--ae-muted)!important;font-size:12px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-table tbody tr:hover td {background:transparent!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-table tbody td:last-child:has(button) {padding-top:10px!important}
+}
+@media(max-width:960px) {
+  html body.admin-enterprise {--ae-header:calc(61px + env(safe-area-inset-top,0px));--ae-space:14px}
+  html body.admin-ui.admin-enterprise.admin-active {display:block!important;height:auto;overflow:visible}
+  html body.admin-ui.admin-enterprise.admin-active #admin>.layout {display:block!important;height:auto}
+  html body.admin-ui.admin-enterprise.admin-active #admin .layout>main {height:auto;overflow:visible;min-height:calc(100svh - var(--ae-header));padding:19px 16px calc(100px + env(safe-area-inset-bottom,0px))!important}
+  html body.admin-ui.admin-enterprise.admin-active > .console-header {position:sticky;top:0;padding:env(safe-area-inset-top,0px) 12px 0!important;height:var(--ae-header)!important;gap:6px}
+  html body.admin-ui.admin-enterprise.admin-active .console-header #nav-toggle {display:grid!important;place-items:center;width:40px;min-width:40px;padding:0!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .brand {font-size:17px!important;gap:5px}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .brand img {width:23px!important;height:28px!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .brand span {display:none!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header #quick-search {min-width:40px;justify-content:center;padding:0!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header #quick-search span {display:none!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header #admin-avatar {display:none!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .console-tools,html body.admin-ui.admin-enterprise.admin-active .console-header .sf-tools {gap:5px}
+  html body.admin-ui.admin-enterprise.admin-active .console-header :is(button,a.sf-radar) {min-height:42px;height:42px;padding-inline:8px!important;gap:5px}
+  html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation {top:var(--ae-header)!important;bottom:0!important;position:fixed;height:auto;width:min(300px,86vw)!important;max-height:none;z-index:30;box-shadow:12px 0 40px #0004!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-bar {
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ae-surface)!important;
+    border:0!important;border-top:1px solid var(--ae-border)!important;border-radius:0!important;box-shadow:0 -6px 22px #0001!important;
+    width:100%!important;left:0!important;right:0!important;bottom:0!important;padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px))!important;gap:5px;
+  }
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-bar button {display:grid;place-items:center;gap:4px;min-height:52px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:var(--ae-muted)!important;font-size:11px;font-weight:590}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-mobile-bar button[aria-current=page] {background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .workspace-toolbar {margin-bottom:16px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin :is(.page-header,.overview-header,.heading) {margin-bottom:18px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin :is(.card,.preview-cluster,.merchant-console-section,.pl-card):not(button) {padding:16px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics {gap:12px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card {min-height:125px;padding:13px!important;gap:7px;grid-template-columns:minmax(0,1fr) 30px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .icon-tile {width:30px;height:30px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric small {font-size:13px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric strong {font-size:clamp(18px,5cqw,25px)}
+  html body.admin-ui.admin-enterprise.admin-active #admin .horizon-admin-chart {height:200px;gap:4px}
+  html body.admin-ui.admin-enterprise.admin-active dialog[open] {padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:580px) {
+  html body.admin-ui.admin-enterprise.admin-active .console-header .sf-radar span {display:none!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .sf-tools .sf-control {display:none!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .layout>main {padding-inline:12px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .overview-controls {width:100%;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .overview-controls button {font-size:13px}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs button {grid-column:span 2;font-size:12px;padding:5px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-tabs button:nth-child(n+4) {grid-column:span 3}
+  html body.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-settings-head {padding:16px!important;gap:10px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid {gap:10px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid>* {padding:12px!important;min-height:82px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid .wallet-total {grid-column:1/-1}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid .wallet-total strong {font-size:27px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .merchant-table .merchant-actions button {min-height:44px!important}
+  html body.admin-ui.admin-enterprise.admin-active :is(#admin,dialog) :is(input:not([type=checkbox],[type=radio],[type=color]),select,textarea) {font-size:16px}
+  html body.admin-ui.admin-enterprise.admin-active dialog[open] {border-radius:20px 20px 0 0!important;max-height:calc(100dvh - 10px)!important;width:100%!important;max-width:100%!important}
+}
+@media(max-width:380px) {
+  html body.admin-ui.admin-enterprise.admin-active .console-header .brand {font-size:0!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .brand img {width:27px!important;height:32px!important}
+  html body.admin-ui.admin-enterprise.admin-active .console-header .sf-radar {display:none!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.admin-enterprise *,html body.admin-enterprise *::before,html body.admin-enterprise *::after {transition:none!important;animation-duration:.001ms!important}
+}
+/* Final alignment pass: reserve the same metric baseline and fit the complete
+   merchant action column within the desktop workspace where space allows. */
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card {
+  grid-template-rows:36px 1fr minmax(18px,auto);
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric strong {
+  font-size:clamp(20px,2.35cqw,32px);
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric .metric-count {font-size:12px}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid>* {min-height:100px!important}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid .wallet-total strong {font-size:clamp(22px,2.1cqw,28px)}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-preview-metrics {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-metrics {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-preview-metrics>div {min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-preview-metrics strong {font-size:clamp(18px,2.05cqw,26px)}
+@media(min-width:961px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active .console-brand .brand span {display:inline-flex!important;align-items:center}
+}
+@container (min-width:930px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .table-scroll table.merchant-table {min-width:0!important;width:100%;table-layout:fixed}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table :is(th,td) {padding-inline:9px}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(1) {width:23%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(2) {width:14%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(3) {width:12%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(4) {width:8%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(5) {width:10%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(6) {width:11%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table th:nth-child(7) {width:22%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-table td:nth-child(2) strong {white-space:normal!important;overflow-wrap:anywhere;font-size:14px}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-filters {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);width:min(48%,480px);gap:8px}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-filters :is(input,select) {width:100%;min-width:0}
+}
+@container (min-width:791px) and (max-width:929px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .table-scroll table.merchant-table {min-width:920px!important}
+}
+@container (max-width:720px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-preview-metrics,
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-console-metrics {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:960px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card {grid-template-rows:30px 1fr minmax(16px,auto)}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric strong {font-size:clamp(18px,5cqw,25px)}
+}
+@media(max-width:580px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-dashboard-grid>* {min-height:88px!important}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin #merchant-settings .merchant-preview-metrics>div {min-height:94px;padding:12px!important}
+}
+@container (min-width:930px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) {min-width:0!important;width:100%;table-layout:fixed}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) :is(th,td) {padding-inline:8px;white-space:normal;overflow-wrap:anywhere}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(1) {width:11%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(2) {width:17%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(3) {width:14%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(4) {width:9%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(5) {width:11%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(6) {width:10%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(7) {width:8%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(8) {width:12%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(9) {width:8%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) td.reference {white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Workspace organization: a compact, persistent navigation hierarchy and an
+   action-first home. The section routes and all backend calls are unchanged. */
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation {
+  display:block;
+  padding-block:15px 24px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-primary {
+  display:grid;gap:3px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--ae-border);
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-area-label {
+  margin:14px 0 8px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-section {
+  display:block;margin:3px 0;min-width:0;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle {
+  min-height:44px;display:grid;grid-template-columns:19px minmax(0,1fr) 16px;align-items:center;
+  gap:9px;padding:10px 9px!important;letter-spacing:-.02em!important;
+  font-size:13px;font-weight:680;color:var(--ae-text)!important;
+  white-space:normal;line-height:1.25;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle span {
+  min-width:0;overflow-wrap:normal;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle .nav-chevron {
+  width:15px;height:15px;color:var(--ae-muted)!important;transition:transform .16s ease;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle[aria-expanded=true] .nav-chevron {
+  transform:rotate(90deg);
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .contains-current > .admin-nav-group-toggle {
+  color:var(--ae-accent-text)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .contains-current > .admin-nav-group-toggle[aria-expanded=false] {
+  background:var(--ae-accent-bg)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items {
+  display:grid;gap:1px;margin:0 0 8px 17px;padding:2px 0 2px 7px;
+  border-left:1px solid var(--ae-border);
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items[hidden] {
+  display:none!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items button {
+  min-height:37px;padding:7px 8px!important;gap:9px;margin:0!important;font-size:13px;line-height:1.35;
+  white-space:normal;font-weight:540;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items button svg {width:17px;height:17px}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items button[aria-current=page] {font-weight:690}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-favorites {padding-bottom:8px;border-bottom:1px solid var(--ae-border)}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-primary button svg,
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items button svg,
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle svg {color:currentColor}
+html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-group-toggle:focus-visible {outline-offset:-2px}
+
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview .overview-header {margin-bottom:18px!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics button.card {min-height:124px}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-queue {
+  display:block; margin:0 0 var(--ae-space)!important; padding:16px 18px!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-head h2 {margin:0!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-head button {
+  min-height:35px;padding:5px 12px!important;font-size:13px;font-weight:630;color:var(--ae-accent-text)!important;
+  background:var(--ae-accent-bg)!important;border-color:transparent!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-items {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button {
+  width:100%;min-width:0;display:grid;grid-template-columns:36px minmax(0,1fr) auto 10px;
+  align-items:center;gap:10px;min-height:65px;padding:10px 12px!important;
+  border-radius:12px!important;background:var(--ae-subtle)!important;border:1px solid var(--ae-border)!important;
+  color:var(--ae-text)!important;text-align:left;font-size:13px;font-weight:570;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button:hover {border-color:var(--ae-accent)!important;background:var(--ae-accent-bg)!important}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button .icon-tile {
+  width:36px;height:36px;border-radius:10px!important;background:var(--ae-amber-bg)!important;color:var(--ae-amber)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button strong {
+  font-size:22px;letter-spacing:-.035em;font-weight:690;font-variant-numeric:tabular-nums;
+}
+html body.admin-ui.admin-enterprise.admin-active #admin .priority-chevron {color:var(--ae-muted);font-size:20px}
+html body.admin-ui.admin-enterprise.admin-active #admin .overview-latest {margin:0 0 var(--ae-space)!important}
+html body.admin-ui.admin-enterprise.admin-active dialog#section-search .admin-search-group {
+  display:grid;gap:4px;margin:8px 0;padding:8px 0 0;border-top:1px solid var(--ae-border);
+}
+html body.admin-ui.admin-enterprise.admin-active dialog#section-search .admin-search-group h3 {
+  margin:2px 10px 5px;font-size:12px;font-weight:670;color:var(--ae-muted)!important;
+}
+html body.admin-ui.admin-enterprise.admin-active dialog#section-search .admin-search-group button {
+  width:100%;grid-template-columns:24px minmax(0,1fr);min-height:40px;
+}
+@media(min-width:961px) {
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation .admin-nav-group-toggle {
+    display:flex;justify-content:center;padding:0!important;min-height:44px;
+  }
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation .admin-nav-group-toggle .nav-chevron {display:none}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation .admin-nav-items {
+    margin:0 0 8px;padding:0;border:0;
+  }
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation .admin-nav-items button {
+    padding:0!important;justify-content:center;min-height:38px;
+  }
+}
+@container (min-width:860px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body.admin-ui.admin-enterprise.admin-active #admin .admin-overview-metric strong {font-size:clamp(20px,2.15cqw,31px)}
+}
+@container (max-width:920px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button {grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding-inline:10px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button .icon-tile {width:32px;height:32px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-chevron {display:none}
+}
+@container (max-width:670px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-items {grid-template-columns:minmax(0,1fr)}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button {
+    grid-template-columns:36px minmax(0,1fr) auto 12px;min-height:53px;
+  }
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-chevron {display:block}
+}
+@media(max-width:960px) {
+  html body.admin-ui.admin-enterprise.admin-active:not(.nav-open) #admin #admin-navigation {display:none}
+  html body.admin-ui.admin-enterprise.admin-active.nav-open #admin #admin-navigation {display:block}
+  html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-items button {min-height:40px}
+  html body.admin-ui.admin-enterprise.admin-active.sf-rail #admin #admin-navigation button span {display:inline}
+}
+@media(max-width:580px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-queue {padding:13px!important}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-head {gap:7px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-head h2 {font-size:17px;line-height:1.2}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-head button {padding:5px 8px!important;font-size:12px}
+  html body.admin-ui.admin-enterprise.admin-active #admin .priority-items>button strong {font-size:21px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.admin-ui.admin-enterprise.admin-active #admin .nav-chevron {transition:none!important}
+}
+/* Desktop already exposes these tools in its header. On the phone they remain
+   available inside the full navigation drawer. */
+html body.admin-ui.admin-enterprise.admin-active #admin .admin-nav-dismiss {display:none!important}
+@media(min-width:961px) {
+  html body.admin-ui.admin-enterprise.admin-active #admin #admin-navigation .admin-nav-utilities {display:none!important}
+}
+@media(max-width:960px) {
+  html body.admin-ui.admin-enterprise.admin-active.nav-open .console-header {z-index:10002!important}
+  html body.admin-ui.admin-enterprise.admin-active.nav-open #admin #admin-navigation {
+    position:fixed!important;inset:var(--ae-header) auto 0 0!important;
+    height:calc(100dvh - var(--ae-header))!important;
+    max-height:calc(100dvh - var(--ae-header))!important;min-height:0!important;
+    margin:0!important;transform:none!important;z-index:10001!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
+  }
+  html body.admin-ui.admin-enterprise.admin-active.nav-open #admin .admin-nav-dismiss {
+    display:block!important;position:fixed!important;inset:var(--ae-header) 0 0 0!important;
+    width:100%!important;height:calc(100dvh - var(--ae-header))!important;
+    min-height:0!important;padding:0!important;margin:0!important;z-index:10000!important;
+    border:0!important;border-radius:0!important;background:#0007!important;box-shadow:none!important;
+  }
+  html body.admin-ui.admin-enterprise.admin-active.nav-open {overflow:hidden!important}
+}
+
+/* Routing workspace — existing enterprise palette, no new dependencies. */
+html body.admin-enterprise #admin .routes-console {display:grid;gap:var(--ae-space);min-width:0}
+html body.admin-enterprise #admin .routes-console .page-header {margin-bottom:0}
+html body.admin-enterprise #admin .routes-console .actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body.admin-enterprise #admin .route-read-status {margin:0;color:var(--ae-muted);font-size:13px}
+html body.admin-enterprise #admin .route-overview-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ae-space)}
+html body.admin-enterprise #admin .route-card,html body.admin-enterprise #admin .route-chart-card {min-width:0;margin:0;display:flex;flex-direction:column;gap:16px;padding:22px!important}
+html body.admin-enterprise #admin .route-card-head {display:flex;gap:12px;align-items:center;min-width:0}
+html body.admin-enterprise #admin .route-card-head h2 {margin:0;font-size:17px;overflow-wrap:anywhere}
+html body.admin-enterprise #admin .route-card-head .badge {margin-left:auto;flex-shrink:0}
+html body.admin-enterprise #admin .route-symbol {display:grid;place-items:center;color:var(--ae-accent-text);background:var(--ae-accent-bg);border-radius:12px;width:44px;height:44px;flex:none}
+html body.admin-enterprise #admin .route-symbol svg {width:24px;height:24px}
+html body.admin-enterprise #admin .route-card small,html body.admin-enterprise #admin .route-note {color:var(--ae-muted);font-size:13px;line-height:1.55}
+html body.admin-enterprise #admin .route-volume {display:flex;flex-direction:column;gap:5px;padding:16px 0;border-top:1px solid var(--ae-border);border-bottom:1px solid var(--ae-border)}
+html body.admin-enterprise #admin .route-volume strong {color:var(--ae-text);font-size:clamp(23px,2.5vw,36px);line-height:1.2;letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html body.admin-enterprise #admin .route-quick-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body.admin-enterprise #admin .route-quick-grid>div {display:flex;min-width:0;flex-direction:column;gap:4px;background:var(--ae-subtle);border:1px solid var(--ae-border);border-radius:10px;padding:12px}
+html body.admin-enterprise #admin .route-quick-grid strong {font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html body.admin-enterprise #admin .route-note {margin:0}
+html body.admin-enterprise #admin .route-chart-card h2 {font-size:16px;margin:0}
+html body.admin-enterprise #admin .route-chart-card h3 {font-size:14px;font-weight:600;margin:0;color:var(--ae-muted)}
+html body.admin-enterprise #admin .route-chart {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;min-width:0}
+html body.admin-enterprise #admin .route-chart-scale {display:flex;height:126px;flex-direction:column;justify-content:space-between;text-align:right}
+html body.admin-enterprise #admin .route-chart-scale small,html body.admin-enterprise #admin .route-chart-dates small {color:var(--ae-muted);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body.admin-enterprise #admin .route-chart-body {min-width:0}
+html body.admin-enterprise #admin .route-bars {height:126px;border-bottom:1px solid var(--ae-border);border-top:1px solid var(--ae-border);background:linear-gradient(to bottom,transparent calc(50% - 1px),var(--ae-border) 50%,transparent calc(50% + 1px));display:flex;align-items:stretch;gap:clamp(1px,.25vw,5px)}
+html body.admin-enterprise #admin .route-bar {display:flex;align-items:flex-end;flex:1;min-width:0;height:100%;border-radius:3px 3px 0 0}
+html body.admin-enterprise #admin .route-bar:hover {background:var(--ae-hover)}
+html body.admin-enterprise #admin .route-bar i {display:block;width:100%;border-radius:3px 3px 0 0;background:var(--ae-accent);transition:height .2s ease-out}
+html body.admin-enterprise #admin .route-chart-dates {display:flex;justify-content:space-between;gap:4px;margin-top:6px}
+html body.admin-enterprise #admin .route-sellers {min-width:0;margin:0;padding:0!important;overflow:hidden}
+html body.admin-enterprise #admin .route-sellers .table-toolbar {flex-wrap:wrap}
+html body.admin-enterprise #admin .route-table {min-width:860px}
+html body.admin-enterprise #admin .route-assignment {display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;margin:0}
+html body.admin-enterprise #admin .route-assignment label {flex:1;min-width:155px;margin:0}
+html body.admin-enterprise #admin .route-assignment select {width:100%;max-width:100%;min-width:0}
+html body.admin-enterprise #admin .route-assignment button {min-height:40px}
+html body.admin-enterprise #admin .route-form-status {font-size:12px;flex-basis:100%;color:var(--ae-muted)}
+html body.admin-enterprise #admin .route-form-status:empty {display:none}
+html body.admin-enterprise #admin .route-inline {color:var(--ae-accent-text);font-size:12px;display:block;margin-top:6px;overflow-wrap:anywhere}
+html body.admin-enterprise #admin .seller-route-panel .route-assignment {max-width:620px;margin-top:14px}
+html body.admin-enterprise #admin .route-daily {border-top:1px solid var(--ae-border);padding-top:12px;font-size:13px}
+html body.admin-enterprise #admin .route-daily summary {cursor:pointer;color:var(--ae-accent-text);font-weight:600}
+html body.admin-enterprise #admin .route-daily table {min-width:0;width:100%;margin-top:10px}
+html body.admin-enterprise #merchant-settings .merchant-settings-head {flex-wrap:wrap;gap:10px}
+@media(max-width:1050px){html body.admin-enterprise #admin .route-overview-grid {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){
+ html body.admin-enterprise #admin .route-card,html body.admin-enterprise #admin .route-chart-card {padding:16px!important;gap:13px}
+ html body.admin-enterprise #admin .route-quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.admin-enterprise #admin .route-sellers .table-toolbar .actions {width:100%}
+ html body.admin-enterprise #admin .route-sellers .table-toolbar .actions>* {flex:1;min-width:0}
+ html body.admin-enterprise #admin .route-table {min-width:0}
+ html body.admin-enterprise #admin .route-table .route-assignment {width:100%}
+ html body.admin-enterprise #admin .route-assignment label {min-width:0}
+ html body.admin-enterprise #admin .route-chart-dates small {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html body.admin-enterprise #admin .route-bar i {transition:none}}
+
+/* Seller directory: content-driven responsive layout, independent floating actions.
+   Only this directory is affected; operational ledgers keep their own columns. */
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data {
+  min-width:0;max-width:100%;padding:0!important;overflow:visible!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .table-toolbar {
+  padding:18px 20px!important;gap:12px;align-items:center;
+  border-bottom:1px solid var(--ae-border);
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .table-scroll {
+  min-width:0;max-width:100%;width:100%;border:0!important;border-radius:0 0 12px 12px!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table {
+  width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table :is(th,td) {
+  box-sizing:border-box;min-width:0;max-width:100%;word-break:normal!important;overflow-wrap:normal!important;
+  height:auto!important;vertical-align:middle;text-align:left;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th {
+  padding:12px 13px!important;font-size:12px;line-height:1.35;font-weight:650;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table td {
+  padding:14px 13px!important;line-height:1.38;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table td:nth-child(1) :is(strong,small) {
+  word-break:normal!important;overflow-wrap:anywhere!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table td:nth-child(1) .identity {
+  gap:10px;align-items:center;min-width:0;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .identity .avatar {
+  flex:0 0 38px;width:38px;height:38px;min-width:38px;border-radius:10px!important;display:grid;place-items:center;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .identity strong {
+  font-size:14px;line-height:1.35;font-weight:670;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .identity small {
+  color:var(--ae-muted)!important;font-size:12px;line-height:1.4;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .route-inline {
+  display:block;margin:6px 0 0 48px;font-size:11px;line-height:1.4;color:var(--ae-muted)!important;
+  word-break:normal;overflow-wrap:anywhere;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .net-open {
+  display:flex!important;flex-wrap:wrap;align-items:center;gap:3px 6px;max-width:100%;width:auto!important;
+  margin:2px 0 0 48px;padding:3px 0!important;min-height:25px!important;height:auto!important;
+  font-size:12px;line-height:1.4;white-space:normal!important;word-break:normal!important;
+  overflow-wrap:anywhere!important;text-align:left!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .net-open small {font-size:11px!important;line-height:1.4}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table td:is(:nth-child(2),:nth-child(3)) strong {
+  display:block;font-size:15px;line-height:1.3;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .merchant-finance-count {
+  display:block;margin-top:5px;font-size:12px;line-height:1.38;color:var(--ae-muted)!important;
+  white-space:normal;word-break:normal;overflow-wrap:normal;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .badge {
+  display:inline-flex;align-items:center;max-width:100%;width:fit-content;font-size:12px;line-height:1.3;
+  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;padding:5px 8px!important;
+}
+/* Two stable control rows, never expanded by the menu; visible actions are
+   account management, preview, wallet adjustment and extra actions. */
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-heading {
+  text-align:right!important;padding-right:18px!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid {
+  display:grid!important;grid-template-columns:minmax(0,1fr) 38px!important;grid-template-rows:38px 38px!important;
+  align-items:center!important;justify-content:stretch!important;gap:6px!important;width:100%;max-width:202px;
+  margin-inline-start:auto;min-width:0;min-height:0!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>button {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:100%;height:38px!important;min-height:38px!important;max-height:38px!important;
+  padding:0 8px!important;gap:6px!important;border-radius:8px!important;font-size:12px!important;font-weight:650;line-height:1!important;
+  white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;flex:none!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-icon-action {
+  width:38px!important;padding:0!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-icon-action svg {
+  width:18px;height:18px;flex:none;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-manage {
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;border:1px solid var(--ae-border)!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-balance {
+  background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;border:1px solid transparent!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-menu-trigger[aria-expanded=true] {
+  background:var(--ae-accent-bg)!important;color:var(--ae-accent-text)!important;
+}
+/* Popover remains out of document flow. Explicitly hide inactive content,
+   overriding old global button/grid rules and browser-specific details styles. */
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover {
+  display:none!important;position:fixed!important;inset:auto;top:12px;left:12px;margin:0!important;
+  width:min(252px,calc(100vw - 24px))!important;min-width:0!important;max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;z-index:1000;
+  background:var(--ae-surface)!important;color:var(--ae-text)!important;border:1px solid var(--ae-border)!important;
+  border-radius:12px!important;padding:6px!important;box-shadow:0 14px 38px #0004!important;
+  box-sizing:border-box;text-align:left;isolation:isolate;white-space:normal;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover:popover-open {display:grid!important;gap:3px}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover[data-fallback-open] {display:grid!important;gap:3px}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-menu-heading {
+  color:var(--ae-muted)!important;font-size:12px;font-weight:650;line-height:1.3;padding:9px 10px 6px;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-menu-divider {
+  height:1px;background:var(--ae-border);margin:3px 5px;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover .seller-menu-action {
+  display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;width:100%!important;
+  min-width:0!important;max-width:100%;min-height:42px!important;height:auto!important;max-height:none!important;
+  padding:10px!important;border:0!important;border-radius:7px!important;box-shadow:none!important;background:transparent!important;
+  color:var(--ae-text)!important;font-size:13px!important;line-height:1.35;text-align:left!important;white-space:normal!important;
+  word-break:normal!important;overflow-wrap:normal!important;
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover .seller-menu-action svg {width:17px;height:17px;flex:0 0 17px}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover .seller-menu-action:hover {background:var(--ae-subtle)!important}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover .seller-menu-danger {color:#c83b46!important}
+html.night body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover .seller-menu-danger {color:#ff9ba3!important}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data :is(.seller-actions-grid>button,.seller-menu-action):focus-visible {
+  outline:2px solid var(--ae-accent-text)!important;outline-offset:2px;
+}
+@container (min-width:1060px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(1){width:23%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(2){width:15%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(3){width:14%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(4){width:9%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(5){width:10%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(6){width:11%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table th:nth-child(7){width:18%}
+}
+/* For limited workspace widths (including tablets with a sidebar), use real
+   responsive cards instead of shrinking the table and wrapping letters. */
+@container (max-width:1059px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data {
+    border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .table-toolbar {
+    background:var(--ae-surface)!important;border:1px solid var(--ae-border)!important;border-radius:12px!important;margin-bottom:12px;
+    padding:15px!important;flex-wrap:wrap!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-filters {
+    display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);width:100%!important;gap:8px;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-filters :is(input,select) {width:100%!important;min-width:0!important;max-width:100%!important}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .table-scroll {
+    background:transparent!important;overflow:visible!important;box-shadow:none!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table {
+    display:block!important;border:0!important;background:transparent!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table thead {
+    position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;
+    overflow:hidden!important;white-space:nowrap!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody {
+    display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px!important;width:100%;min-width:0;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody tr {
+    display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:start;gap:13px 9px!important;
+    width:100%;min-width:0;height:auto!important;margin:0!important;padding:15px!important;
+    border:1px solid var(--ae-border)!important;border-radius:12px!important;
+    background:var(--ae-surface)!important;box-shadow:0 2px 8px #00000008!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td {
+    width:100%!important;min-width:0!important;max-width:100%;display:block!important;grid-column:span 2!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:first-child {
+    grid-column:1/-1!important;padding-bottom:12px!important;border-bottom:1px solid var(--ae-border)!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:is(:nth-child(2),:nth-child(3)) {
+    grid-column:span 3!important;padding:0 0 2px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:nth-child(2) strong {font-size:18px}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td[data-column]:not(:first-child):not(:last-child)::before {
+    content:attr(data-column);display:block;margin:0 0 5px;color:var(--ae-muted)!important;font-size:12px!important;font-weight:550;
+    line-height:1.3;white-space:normal;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:last-child {
+    grid-column:1/-1!important;padding:12px 0 0!important;border-top:1px solid var(--ae-border)!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:last-child::before {display:none!important;content:none!important}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:only-child {
+    grid-column:1/-1!important;border:0!important;padding:8px!important;text-align:center!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody tr:has(td:only-child){grid-column:1/-1!important}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid {
+    grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px!important;grid-template-rows:44px!important;
+    max-width:none;margin:0;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>button {
+    height:44px!important;min-height:44px!important;max-height:44px!important;font-size:12px!important;padding-inline:4px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>.seller-icon-action {width:44px!important;padding:0!important}
+}
+@container (min-width:740px) and (max-width:1059px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:430px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-filters {grid-template-columns:minmax(0,1fr)}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid {
+    grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:44px 44px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>button {font-size:13px!important}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .badge {padding:4px 6px!important;font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .seller-action-popover:popover-open {animation:sellerMenuIn .13s ease-out both}
+  @keyframes sellerMenuIn {from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
+}
+/* Keep the mobile metrics compact so the directory appears sooner. */
+@container (max-width:1059px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid>button {
+    min-height:72px!important;padding:11px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table tbody td:first-child::before {display:none!important;content:none!important}
+}
+@container (min-width:740px) and (max-width:1059px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;
+  }
+}
+@container (min-width:1060px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid {
+    grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr))!important;gap:10px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid>* {
+    min-height:88px!important;padding:12px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .wallet-total strong {
+    font-size:clamp(16px,1.65cqw,23px)!important;white-space:normal!important;overflow-wrap:anywhere;
+  }
+}
+@container (max-width:620px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid>button {
+    min-height:66px!important;padding:9px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin[data-view="accounts"] .merchant-dashboard-grid>.wallet-total {
+    grid-column:1/-1!important;min-height:78px!important;padding:10px 12px!important;
+  }
+}
+@container (min-width:340px) and (max-width:430px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid {
+    grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px!important;grid-template-rows:44px!important;
+  }
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .merchant-data .merchant-table .seller-actions-grid>button {font-size:12px!important;padding-inline:3px!important}
+}
+
+/* Route control centre: aligned grids, neutral surfaces, route-specific accents. */
+html body.admin-enterprise #admin .route-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ae-space)}
+html body.admin-enterprise #admin .route-kpi{display:grid;gap:8px;min-width:0;margin:0;padding:20px!important}
+html body.admin-enterprise #admin .route-kpi small{color:var(--ae-muted);font-size:13px}
+html body.admin-enterprise #admin .route-kpi strong{font-size:clamp(19px,2vw,30px);letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+html body.admin-enterprise #admin .route-kpi-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ae-accent-bg);color:var(--ae-accent-text)}
+html body.admin-enterprise #admin .route-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.admin-enterprise #admin .route-card-head{flex-wrap:wrap}
+html body.admin-enterprise #admin .route-card-head>div{flex:1;min-width:120px}
+html body.admin-enterprise #admin .route-card-head .badge{margin-left:0}
+html body.admin-enterprise #admin .route-symbol{color:var(--route-color);background:color-mix(in srgb,var(--route-color) 13%,transparent)}
+html body.admin-enterprise #admin .route-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+html body.admin-enterprise #admin .route-card-footer button{min-height:40px;flex-shrink:0}
+html body.admin-enterprise #admin .route-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body.admin-enterprise #admin .route-quick-grid>div{padding:9px 11px}
+html body.admin-enterprise #admin .route-analytics{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:var(--ae-space)}
+html body.admin-enterprise #admin .route-combined-bars,html body.admin-enterprise #admin .route-analytics .route-chart-scale{height:200px}
+html body.admin-enterprise #admin .route-bar-group{flex:1;display:flex;gap:1px;align-items:flex-end;min-width:0}
+html body.admin-enterprise #admin .route-bar-group i{flex:1;min-width:0;background:var(--route-color);border-radius:3px 3px 0 0}
+html body.admin-enterprise #admin .route-bar i{background:var(--route-color,var(--ae-accent))}
+html body.admin-enterprise #admin .route-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--ae-muted)}
+html body.admin-enterprise #admin .route-legend span{display:flex;gap:5px;align-items:center}
+html body.admin-enterprise #admin .route-legend i,html body.admin-enterprise #admin .route-distribution-list i{width:9px;height:9px;border-radius:4px;flex:none}
+html body.admin-enterprise #admin .route-distribution{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;flex:1}
+html body.admin-enterprise #admin .route-donut{display:grid;place-items:center;width:146px;aspect-ratio:1;border-radius:50%;flex:none}
+html body.admin-enterprise #admin .route-donut>div{width:112px;aspect-ratio:1;display:grid;align-content:center;justify-items:center;background:var(--ae-surface);border-radius:50%}
+html body.admin-enterprise #admin .route-donut strong{font-size:25px}
+html body.admin-enterprise #admin .route-donut small{font-size:12px;color:var(--ae-muted)}
+html body.admin-enterprise #admin .route-distribution-list{flex:1;display:grid;gap:15px;min-width:145px;font-size:12px}
+html body.admin-enterprise #admin .route-distribution-list>div{display:flex;align-items:center;gap:7px}
+html body.admin-enterprise #admin .route-distribution-list strong{margin-left:auto}
+html body.admin-enterprise #admin .route-detail-charts{padding:18px!important;margin:0}
+html body.admin-enterprise #admin .route-detail-charts summary{cursor:pointer;font-weight:600}
+html body.admin-enterprise #admin .route-detail-charts[open] summary{margin-bottom:18px}
+html body.admin-enterprise #admin .route-detail-charts .route-chart-card{padding:8px!important}
+.route-admin-drawer{position:fixed!important;inset:0 0 0 auto!important;margin:0!important;width:min(500px,100vw)!important;max-width:none!important;height:100dvh!important;max-height:none!important;border:0!important;border-left:1px solid var(--ae-border,#ddd)!important;border-radius:20px 0 0 20px!important;background:var(--ae-surface,#fff)!important;color:var(--ae-text,#171717)!important;padding:0!important;overflow:auto;box-shadow:-20px 0 80px #0002;animation:route-enter .22s ease-out}
+.route-admin-drawer::backdrop{background:#0006;backdrop-filter:blur(2px)}
+.route-drawer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px;border-bottom:1px solid var(--ae-border,#ddd);position:sticky;top:0;background:inherit;z-index:2}
+.route-drawer-header h2{margin:6px 0 0;font-size:22px}
+.route-drawer-header small,.route-drawer-panel p,.route-drawer-panel small{color:var(--ae-muted,#737373);font-size:13px;line-height:1.5}
+.route-drawer-content{padding:20px;display:grid;gap:14px}
+.route-drawer-panel{display:grid;gap:12px;border:1px solid var(--ae-border,#ddd);border-radius:14px;padding:16px;min-width:0}
+.route-drawer-panel h3,.route-drawer-panel p{margin:0}
+.route-drawer-panel form{display:grid;gap:12px;margin:0}
+.route-drawer-panel label{display:grid;gap:6px;font-size:13px;margin:0}
+.route-drawer-panel input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}
+.route-drawer-panel button{min-height:42px;white-space:normal}
+.route-environment,.route-drawer-actions,.route-drawer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.route-environment button,.route-drawer-actions button{flex:1}
+.route-drawer-row{justify-content:space-between}
+.route-drawer-panel label.route-check{display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.route-drawer-panel label.route-check input{width:18px;height:18px;flex:none;margin:2px 0 0}
+.route-log{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--ae-border,#ddd);font-size:13px;overflow-wrap:anywhere}
+.route-drawer-feedback{margin:0;font-size:13px;color:var(--ae-accent-text,#d4510a)}
+@keyframes route-enter{from{transform:translateX(100%);opacity:.5}to{transform:translateX(0);opacity:1}}
+@media(max-width:1200px){html body.admin-enterprise #admin .route-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){html body.admin-enterprise #admin .route-analytics{grid-template-columns:minmax(0,1fr)}html body.admin-enterprise #admin .route-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){html body.admin-enterprise #admin .route-three{grid-template-columns:minmax(0,1fr)}html body.admin-enterprise #admin .route-kpi{padding:14px!important}html body.admin-enterprise #admin .route-kpi strong{font-size:20px}.route-admin-drawer{border-radius:0!important}.route-drawer-header{padding:18px}.route-drawer-content{padding:14px}}
+@media(prefers-reduced-motion:reduce){.route-admin-drawer{animation:none}}
+
+/* Transaction listing: read-only rows, accessible identifiers and no detail affordance. */
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only td.reference {
+  white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;overflow:visible;text-overflow:clip
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .tx-list-only .tx-list-reference {
+  display:block; margin-top:4px; font-size:11px; line-height:1.45; color:var(--ae-muted); white-space:normal; overflow-wrap:anywhere
+}
+html body.horizon.admin-ui.admin-enterprise.admin-active #admin .tx-list-only tbody tr {cursor:default}
+@container (min-width:930px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(1) {width:16%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(2) {width:16%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(3) {width:15%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(4) {width:7%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(5) {width:9%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(6) {width:9%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(7) {width:8%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(8) {width:11%}
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .ledger .table-scroll table.tx-list-only:has(th:nth-child(9):last-child) th:nth-child(9) {width:9%}
+}
+@container (max-width:790px) {
+  html body.horizon.admin-ui.admin-enterprise.admin-active #admin .tx-list-only td[data-column="Destino / repasses"] {grid-column:1/-1}
+}

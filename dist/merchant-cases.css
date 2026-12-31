@@ -1,0 +1,121 @@
+/* Merchant disputes and refund history — scoped to the section and detail drawer. */
+#med-center{container:sf-cases / inline-size;min-width:0;display:grid;gap:16px;color:var(--hz-text)}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-info{
+ margin:0;padding:14px 16px;border-radius:12px;border:1px solid var(--hz-line);background:var(--hz-field)!important;color:var(--hz-text)!important
+}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-info strong{font-size:14px;color:var(--hz-accent)!important}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-info p{font-size:13px;color:var(--hz-muted)!important;line-height:1.5}
+#med-center .case-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:end}
+#med-center .case-controls label{display:grid;gap:6px;color:var(--hz-text);font-size:13px;font-weight:550;min-width:0}
+html body.horizon.merchant-ui #med-center .case-controls :is(select,input,button){
+ width:100%;min-width:0;min-height:44px;border-radius:10px!important;font-size:14px;box-sizing:border-box
+}
+#med-center .case-controls button{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+#med-center .case-controls button svg{width:17px;height:17px}
+#med-center .case-period-note{font-size:12.5px;color:var(--hz-muted);line-height:1.5;overflow-wrap:anywhere}
+#med-center .case-kpis{display:grid;gap:12px}
+#med-center .med-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body.horizon.merchant-ui #med-center .med-filters button{
+ min-width:0;padding:14px!important;display:grid;gap:5px;border:1px solid var(--hz-line)!important;border-radius:12px!important;
+ background:var(--hz-card)!important;color:var(--hz-text)!important;box-shadow:none!important
+}
+html body.horizon.merchant-ui #med-center .med-filters button[aria-pressed=true]{
+ border-color:var(--hz-accent)!important;background:var(--hz-accent-bg)!important
+}
+#med-center .med-filters button>span{font-size:13px;line-height:1.4;color:var(--hz-sub)}
+#med-center .med-filters button>strong{font-size:26px;line-height:1.1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#med-center .med-filters button>small{font-size:12px;line-height:1.4;color:var(--hz-muted)}
+#med-center .med-filters button[aria-pressed=true]>strong{color:var(--hz-accent)}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-attention{
+ margin:0;border:1px solid color-mix(in srgb,var(--hz-amber) 36%,var(--hz-line));background:var(--hz-amber-bg)!important;color:var(--hz-amber)!important;
+ border-radius:12px;padding:13px 15px
+}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-attention p{margin:4px 0 0!important;color:var(--hz-amber)!important}
+#med-center .case-listing{border:1px solid var(--hz-line);border-radius:14px;overflow:hidden;min-width:0;background:var(--hz-card)}
+#med-center .case-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px;border-bottom:1px solid var(--hz-line)}
+#med-center .case-list-head h3{font-size:15px;margin:0;color:var(--hz-text);font-weight:650}
+#med-center .case-list-head>span{font-size:13px;color:var(--hz-muted);white-space:nowrap}
+#med-center .case-column-head{display:none}
+html body.horizon.merchant-ui #med-center button.med-sale{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;
+ min-width:0;min-height:80px;padding:14px!important;border:0!important;border-bottom:1px solid var(--hz-line)!important;border-radius:0!important;
+ background:var(--hz-card)!important;color:var(--hz-text)!important;box-shadow:none!important;transform:none;text-align:left
+}
+html body.horizon.merchant-ui #med-center button.med-sale:hover{background:var(--hz-soft)!important}
+#med-center .case-sale-title{grid-column:1/-1;min-width:0}
+#med-center .case-sale-title b{font-size:14px;line-height:1.4;display:block;overflow-wrap:anywhere}
+#med-center .case-sale-title small,.case-sale-date small,.case-sale-amount small{display:block;font-size:12px;line-height:1.4;margin-top:4px!important;color:var(--hz-muted)!important;overflow-wrap:anywhere}
+#med-center .case-sale-date{font-size:13px;color:var(--hz-sub);min-width:0}
+#med-center .case-sale-amount{min-width:0;justify-self:end;text-align:right}
+#med-center .case-sale-amount strong{font-size:14px;color:var(--hz-text)!important;overflow-wrap:anywhere}
+#med-center .case-open{display:none}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-tag{
+ display:inline-flex;align-items:center;justify-self:start;align-self:start;color:var(--hz-muted)!important;
+ background:var(--hz-soft)!important;border:0;border-radius:7px;padding:6px 9px;font-size:12px;line-height:1.25;white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere
+}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-tag:is(.awaiting_defense,.OPENED,.AWAITING_RESPONSE){color:var(--hz-amber)!important;background:var(--hz-amber-bg)!important}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-tag:is(.legal_analysis,.RESPONDED){color:var(--hz-accent)!important;background:var(--hz-accent-bg)!important}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-tag:is(.WON,.refunded,.reversed){color:var(--hz-green)!important;background:var(--hz-green-bg)!important}
+html body.horizon.merchant-ui :is(#med-center,.med-detail) .med-tag.LOST{color:#b4232d!important;background:#f8dddd!important}
+html.night body.horizon.merchant-ui .med-detail .med-tag.LOST{color:#fca5a5!important;background:#3d2023!important}
+#med-center .med-pages{justify-content:space-between;align-items:center;padding:12px;margin:0;font-size:13px;color:var(--hz-muted);gap:8px}
+#med-center .med-pages button{border-radius:9px!important;min-height:42px;padding-inline:12px}
+#med-center .case-empty,.med-detail .case-empty{display:grid;justify-items:center;text-align:center;gap:8px;padding:30px 15px;color:var(--hz-text)}
+#med-center .case-empty p,.med-detail .case-empty p{color:var(--hz-muted);font-size:13px;line-height:1.5;margin:0}
+.case-empty-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--hz-soft);color:var(--hz-muted)}
+.case-spinner{display:block;width:25px;height:25px;border:2px solid var(--hz-line);border-top-color:var(--hz-accent);border-radius:100%;animation:case-spin .8s linear infinite}
+@keyframes case-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.case-spinner{animation:none}}
+@container sf-cases (min-width:500px){
+ #med-center .case-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@container sf-cases (min-width:880px){
+ #med-center .case-controls{grid-template-columns:minmax(145px,.8fr) minmax(200px,1.5fr) minmax(190px,1fr) auto}
+ #med-center .med-filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #med-center .case-refund-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #med-center .case-column-head,html body.horizon.merchant-ui #med-center button.med-sale{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr) 18px;align-items:center;gap:14px
+ }
+ #med-center .case-column-head{padding:12px 14px;background:var(--hz-soft);color:var(--hz-muted);font-size:12px}
+ #med-center .case-sale-title{grid-column:auto}
+ #med-center .case-sale-amount{justify-self:stretch;text-align:left}
+ #med-center .case-sale-amount strong{text-align:left}
+ #med-center .case-open{display:block;color:var(--hz-muted)}
+ #med-center .med-sale .case-sale-date{align-self:center}
+}
+@container sf-cases (max-width:310px){
+ #med-center .case-list-head{flex-wrap:wrap}
+ #med-center .med-filters{grid-template-columns:minmax(0,1fr)}
+}
+.med-detail{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere}
+.med-detail .case-detail-hero,.med-detail .case-detail-section{
+ padding:16px;border:1px solid var(--hz-line);border-radius:14px;background:var(--hz-card);min-width:0
+}
+.med-detail .case-detail-hero>div{display:grid;gap:7px}
+.med-detail .case-detail-hero>div>strong{font-size:32px;color:var(--hz-text);font-weight:680;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.med-detail .case-detail-hero p{font-size:15px;margin:8px 0}
+.med-detail .case-detail-section h3{font-size:16px;margin:0 0 8px!important}
+.med-detail .case-detail-section dl{margin:0}
+.med-detail .case-detail-section dl>div{padding:10px 0;border-bottom:1px solid var(--hz-line)}
+.med-detail .case-detail-section dl>div:last-child{border:0}
+.med-detail .case-detail-section dt{font-size:12.5px;color:var(--hz-muted)}
+.med-detail .case-detail-section dd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--hz-text);font-weight:550;overflow-wrap:anywhere;min-width:0}
+.med-detail .case-detail-section dd>span{min-width:0;overflow-wrap:anywhere}
+.med-detail .case-detail-section dd>button{padding:5px 9px;flex:none;font-size:12px;min-height:36px;border-radius:8px!important}
+.med-detail .case-detail-section small,.med-detail .case-detail-hero small{color:var(--hz-muted);font-size:12.5px;line-height:1.5}
+.med-detail .case-timeline{list-style:none;padding:0;margin:0}
+.med-detail .case-timeline li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:0 0 16px;position:relative}
+.med-detail .case-timeline li:not(:last-child)::after{content:'';width:1px;background:var(--hz-line);position:absolute;top:11px;bottom:0;left:5px}
+.med-detail .case-dot{width:11px;height:11px;background:var(--hz-accent);border:2px solid var(--hz-card);border-radius:50%;margin-top:3px;z-index:1}
+.med-detail .case-timeline li:last-child{padding-bottom:0}
+.med-detail .case-responses>div{padding:10px 0;border-bottom:1px solid var(--hz-line)}
+.med-detail .case-responses>div:last-child{border:0}
+.med-detail .med-attention button{margin-top:10px;min-height:44px}
+.med-detail .case-detail-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.med-detail .case-detail-actions button{min-height:44px;white-space:normal}
+@container sf-cases (max-width:879px){
+ #med-center .med-sale .case-sale-title{grid-row:1;grid-column:1/-1}
+ #med-center .med-sale .case-sale-date{grid-row:2;grid-column:1}
+ #med-center .med-sale .med-tag{grid-row:3;grid-column:1}
+ #med-center .med-sale .case-sale-amount{grid-row:2/4;grid-column:2;align-self:center}
+}

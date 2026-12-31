@@ -1,0 +1,198 @@
+/* Fuego: crypto withdrawal popup. Scope all layout overrides. */
+#page[data-screen=wallet] .wallet-balance-actions{flex-wrap:wrap;gap:8px}
+#page[data-screen=wallet] .wallet-balance-actions button{flex:1 1 auto;white-space:nowrap;min-width:0}
+#page[data-screen=wallet] .wallet-balance-actions .crypto-withdraw-button{background:var(--hz-card);color:var(--hz-text);border:1px solid var(--hz-line);box-shadow:none}
+#page[data-screen=wallet] .wallet-balance-actions .crypto-withdraw-button:hover{border-color:var(--hz-accent);color:var(--hz-accent)}
+/* Native modal: centered on desktop; inset bottom sheet on mobile.
+   The wallet stays visible behind the backdrop. Only the content scrolls. */
+html body.horizon.merchant-ui dialog#merchant-dialog.crypto-payout-dialog[open]{
+ --crypto-bg:var(--hz-bg,var(--hz-card));--crypto-surface:var(--hz-card);--crypto-line:var(--hz-line);--crypto-text:var(--hz-text);--crypto-muted:var(--hz-muted);--crypto-blue:#d4510a;
+ position:fixed!important;inset:0!important;margin:auto!important;
+ width:min(610px,calc(100vw - 48px))!important;max-width:calc(100vw - 48px)!important;
+ height:auto!important;max-height:min(88dvh,850px)!important;min-height:0!important;
+ display:flex!important;flex-direction:column;align-items:stretch;gap:0;
+ padding:0!important;box-sizing:border-box;overflow:hidden!important;
+ border:1px solid var(--crypto-line)!important;border-radius:22px!important;
+ background:var(--crypto-bg)!important;color:var(--crypto-text)!important;
+ box-shadow:0 24px 80px #0005!important;transform:none!important;transition:none!important
+}
+html body.horizon.merchant-ui dialog.crypto-payout-dialog::backdrop{background:#0008!important;backdrop-filter:blur(3px)!important}
+html body.horizon.merchant-ui dialog.crypto-payout-dialog>.handle{display:none!important}
+html body.horizon.merchant-ui dialog.crypto-payout-dialog>.dialog-head{
+ position:relative;top:auto;flex:none;min-width:0;padding:16px 24px!important;margin:0!important;
+ border:0!important;border-bottom:1px solid var(--crypto-line)!important;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--crypto-bg)!important
+}
+.crypto-payout-dialog #dialog-title{font-weight:700;font-size:clamp(21px,2vw,25px);line-height:1.2;letter-spacing:-.035em;margin:0;color:var(--crypto-text);min-width:0;overflow-wrap:break-word}
+.crypto-payout-dialog .dialog-head .close{background:var(--crypto-surface)!important;border:1px solid var(--crypto-line)!important;box-shadow:none!important;width:44px;height:44px;padding:0!important;display:grid;place-items:center;flex:0 0 44px;font-size:25px;line-height:1;color:var(--crypto-text);border-radius:11px}
+.crypto-payout-dialog .dialog-head .close:hover{color:var(--crypto-blue);border-color:var(--crypto-blue)!important}
+.crypto-payout-dialog #dialog-content{
+ flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:12px;
+ padding:20px 24px 24px!important;margin:0!important
+}
+.crypto-payout-shell{display:grid;gap:20px;min-width:0;text-align:left;color:var(--crypto-text)}
+.crypto-payout-shell p,.crypto-payout-shell small{margin:0;line-height:1.5}
+.crypto-payout-balance{display:flex;align-items:center;gap:16px;min-width:0;padding:16px 18px;border:1px solid var(--crypto-line);border-radius:12px;background:var(--crypto-surface)}
+.crypto-balance-icon{width:58px;height:58px;border-radius:11px;background:color-mix(in srgb,var(--crypto-blue) 11%,var(--crypto-surface));color:#f0752c;display:grid;place-items:center;flex:none}
+.crypto-balance-icon svg{width:30px;height:30px}
+.crypto-payout-shell svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.crypto-payout-balance>div{display:grid;gap:5px;min-width:0}
+.crypto-payout-balance>div>span{font-size:15px;color:var(--crypto-muted)}
+.crypto-payout-balance strong{font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;line-height:1.14;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.crypto-payout-form{display:grid;gap:9px;min-width:0}
+.crypto-payout-form label,.crypto-payout-fieldset legend,.crypto-network-field legend{font-size:15px;line-height:1.3;font-weight:650;color:var(--crypto-text);margin:8px 0 0;padding:0}
+.crypto-payout-fieldset{padding:0;margin:0 0 3px;border:0;min-width:0}
+.crypto-payout-fieldset legend{margin:0 0 10px}
+.crypto-payout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-asset-select{
+ display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px;min-height:72px;padding:12px 14px!important;border:1px solid var(--crypto-line)!important;
+ border-radius:11px!important;background:var(--crypto-surface)!important;color:var(--crypto-text)!important;box-shadow:none!important;min-width:0;text-align:left;transition:border-color .15s,background-color .15s
+}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-asset-select.selected{
+ border:2px solid #df641d!important;background:color-mix(in srgb,var(--crypto-blue) 8%,var(--crypto-surface))!important;padding:11px 13px!important
+}
+.crypto-asset-select:focus-visible{outline:2px solid #fa9850;outline-offset:3px}
+.crypto-asset-text{display:grid;gap:2px;min-width:0}
+.crypto-asset-text strong{font-size:16px;line-height:1.25;font-weight:700}
+.crypto-asset-text small{font-size:13px;line-height:1.3;color:var(--crypto-muted)}
+.crypto-token-mark{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:50%;background:#1eaa88;color:#fff;font-size:29px;font-weight:750;line-height:1}
+.crypto-token-mark.btc{background:#f7931a;font-size:28px}
+.crypto-radio{border:1.5px solid var(--crypto-muted);width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;border-radius:50%;margin-left:auto}
+.crypto-asset-select.selected .crypto-radio{border-color:#f99248;background:#d4510a}
+.crypto-asset-select.selected .crypto-radio:after{content:"";width:10px;height:10px;border:2px solid white;border-radius:50%;box-sizing:border-box}
+/* Logo-led network picker: native details/summary keeps keyboard navigation
+   and semantics, with an in-flow list that cannot be clipped by the popup. */
+.crypto-network-field{min-width:0;border:0;padding:0;margin:5px 0 2px;display:grid;gap:8px}
+.crypto-network-field legend{margin-bottom:9px}
+.crypto-network-note{display:block;font-size:13px;line-height:1.4;color:var(--crypto-muted);overflow-wrap:anywhere}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-picker{
+ width:100%;min-width:0;margin:0;padding:0!important;border:1px solid var(--crypto-line)!important;border-radius:13px!important;
+ background:var(--crypto-surface)!important;color:var(--crypto-text)!important;box-shadow:none!important;overflow:hidden
+}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-picker[open]{border-color:color-mix(in srgb,var(--crypto-blue) 65%,var(--crypto-line))!important}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-picker>summary{
+ display:flex!important;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;
+ min-height:64px;padding:10px 14px!important;margin:0!important;color:var(--crypto-text)!important;background:transparent!important;
+ border:0!important;border-radius:12px!important;font-weight:500
+}
+.crypto-network-picker>summary::-webkit-details-marker{display:none}
+.crypto-network-picker>summary::marker{content:""}
+.crypto-network-picker>summary:focus-visible{outline:2px solid #f0752c;outline-offset:-3px}
+.crypto-network-current{display:flex;align-items:center;min-width:0;flex:1;gap:11px;text-align:left}
+.crypto-network-identity{display:grid;gap:2px;min-width:0;text-align:left}
+.crypto-network-identity strong{font-size:15px;line-height:1.25;font-weight:650;overflow-wrap:anywhere;color:var(--crypto-text)}
+.crypto-network-identity small{font-size:13px;line-height:1.3;color:var(--crypto-muted);font-weight:500}
+.crypto-network-logo{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:var(--crypto-surface)}
+.crypto-network-logo img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%;border-radius:inherit}
+.crypto-network-logo.logo-solana{background:#151312;padding:5px;box-sizing:border-box}
+.crypto-network-logo.crypto-token-mark{width:42px;height:42px;flex-basis:42px;border-radius:50%;padding:0;background:var(--crypto-surface)}
+.crypto-network-chevron{display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:8px;color:var(--crypto-muted)}
+.crypto-network-chevron:after{content:"";width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .18s ease}
+.crypto-network-picker[open] .crypto-network-chevron:after{transform:translateY(2px) rotate(225deg)}
+.crypto-network-menu{border-top:1px solid var(--crypto-line);padding:10px 7px 7px;background:var(--crypto-bg);min-width:0}
+.crypto-network-menu-heading{font-size:12px;font-weight:600;color:var(--crypto-muted);padding:0 8px 8px!important;margin:0!important}
+.crypto-network-list{display:grid;gap:4px;min-width:0}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-row{
+ display:grid!important;grid-template-columns:36px minmax(0,1fr) 24px;gap:11px;align-items:center;text-align:left!important;min-height:60px;
+ width:100%;min-width:0;padding:9px 11px!important;border:1px solid transparent!important;border-radius:10px!important;
+ background:transparent!important;box-shadow:none!important;color:var(--crypto-text)!important;cursor:pointer;transition:background .15s,border-color .15s
+}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-row[aria-pressed=true]{
+ border-color:color-mix(in srgb,var(--crypto-blue) 55%,var(--crypto-line))!important;
+ background:color-mix(in srgb,var(--crypto-blue) 9%,var(--crypto-surface))!important
+}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-row:not(:disabled):hover{background:color-mix(in srgb,var(--crypto-blue) 7%,var(--crypto-surface))!important}
+.crypto-network-row:focus-visible{outline:2px solid #f0752c;outline-offset:-2px}
+.crypto-network-row:disabled{opacity:.55;cursor:not-allowed!important}
+.crypto-network-choice{width:23px;height:23px;display:grid;place-items:center;border:1px solid var(--crypto-line);border-radius:50%;color:transparent}
+.crypto-network-choice svg{width:15px;height:15px;stroke-width:2.6}
+.crypto-network-row[aria-pressed=true] .crypto-network-choice{background:#d4510a;color:white;border-color:#d4510a}
+.crypto-review-network{display:flex;align-items:center;gap:7px;justify-content:flex-end;min-width:0}
+.crypto-review-network .crypto-network-logo{width:25px;height:25px;flex-basis:25px;border-radius:7px}
+.crypto-review-network span:last-child{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.crypto-network-picker[open] .crypto-network-menu{animation:cryptoNetworksIn .16s ease-out both}@keyframes cryptoNetworksIn{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}}
+@media(prefers-reduced-motion:reduce){.crypto-network-row,.crypto-network-chevron:after{transition:none!important}}
+.crypto-payout-form input{width:100%;min-width:0;font-size:16px;box-sizing:border-box}
+.crypto-payout-input{display:flex;align-items:center;border:1px solid var(--crypto-line);border-radius:10px;min-height:48px;gap:7px;padding:0 12px;min-width:0;background:var(--crypto-surface)}
+.crypto-payout-input>span{color:var(--crypto-text);font-size:16px;line-height:1}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-payout-input input{flex:1;min-width:0;padding:12px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--crypto-text)!important;box-shadow:none!important;outline:none!important;font-size:16px!important;line-height:1.4}
+.crypto-payout-input input::placeholder{color:var(--crypto-muted);opacity:1}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-payout-input button{display:grid;place-items:center;border:0!important;box-shadow:none!important;background:transparent!important;color:#f0752c!important;font-weight:650;min-height:42px;min-width:42px;padding:7px 4px!important;font-size:15px}
+.crypto-payout-input button svg{width:24px;height:24px}
+.crypto-payout-input:focus-within{outline:2px solid #f0752c;outline-offset:1px}
+.crypto-payout-input:has([aria-invalid=true]){border-color:#ca5858}
+.crypto-qr-file[hidden]{display:none!important}
+.crypto-payout-help{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--crypto-muted);margin:0 0 3px!important}
+.crypto-payout-help svg{color:#d69b26;flex:0 0 19px;width:19px;height:19px}
+.crypto-validation-message:empty,[data-crypto-amount-message]:empty{display:none}
+.crypto-validation-message,[data-crypto-amount-message]{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.crypto-validation-message[data-state=valid]{border-left:3px solid #209e83;padding-left:10px;color:var(--crypto-text)}
+.crypto-validation-message[data-state=error],[data-crypto-amount-message]{color:#d76c6c}
+.crypto-payout-summary{border:1px solid var(--crypto-line);border-radius:12px;padding:12px 16px;background:var(--crypto-surface);margin:5px 0 8px;display:grid;min-width:0}
+.crypto-payout-summary>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;min-width:0;font-size:14px;color:var(--crypto-text)}
+.crypto-payout-summary>div + div{border-top:1px solid color-mix(in srgb,var(--crypto-line) 70%,transparent)}
+.crypto-payout-summary>div>span{color:var(--crypto-muted)}
+.crypto-payout-summary>div>strong{text-align:right;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-weight:550}
+.crypto-payout-summary>.crypto-payout-total{font-size:15px;font-weight:700}
+.crypto-payout-summary>.crypto-payout-total>span{color:var(--crypto-text)}
+.crypto-payout-total>strong{font-size:18px;font-weight:750!important}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-primary{
+ width:100%;min-height:52px;padding:12px 16px!important;background:#d4510a!important;border:1px solid #d4510a!important;border-radius:11px!important;
+ font-size:17px;font-weight:700;color:white!important;box-shadow:none!important;transition:filter .15s,transform .15s
+}
+.crypto-primary:enabled:hover{filter:brightness(1.1)}
+.crypto-primary:enabled:active{transform:scale(.99)}
+.crypto-primary:disabled{opacity:.54;cursor:not-allowed}
+.crypto-no-debit{text-align:center;font-size:13px;color:var(--crypto-muted)}
+.crypto-provider-note{font-size:12px;color:var(--crypto-muted);text-align:center;line-height:1.5}
+.crypto-review-notice{display:flex;align-items:center;gap:12px;border:1px solid var(--crypto-line);padding:15px;border-radius:12px;background:var(--crypto-surface)}
+.crypto-check-mark{color:#1eaa88;background:color-mix(in srgb,#1eaa88 15%,transparent);width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center}
+.crypto-check-mark svg{width:23px;height:23px}
+.crypto-review-notice strong{font-size:15px}
+.crypto-review-notice p{font-size:13px;color:var(--crypto-muted)}
+.crypto-address-review{align-items:flex-start!important;flex-direction:column}
+.crypto-address-review strong{text-align:left!important;font-size:13px}
+.crypto-review-pending{border:1px solid var(--crypto-line);border-radius:12px;padding:14px;text-align:left;background:var(--crypto-surface)}
+.crypto-review-pending strong{font-size:14px;color:var(--crypto-text)}
+.crypto-review-pending p{font-size:13px}
+html body.horizon.merchant-ui .crypto-payout-dialog .crypto-secondary{width:100%;min-height:44px;border:1px solid var(--crypto-line)!important;color:var(--crypto-text)!important;background:var(--crypto-surface)!important;border-radius:10px;box-shadow:none!important}
+@media(max-width:760px){
+ html body.horizon.merchant-ui dialog#merchant-dialog.crypto-payout-dialog[open]{
+  inset:auto 8px max(8px,env(safe-area-inset-bottom,0px)) 8px!important;
+  margin:0 auto!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;
+  height:auto!important;max-height:min(88dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 26px))!important;
+  border:1px solid var(--crypto-line)!important;border-radius:22px!important;padding:0!important
+ }
+ html body.horizon.merchant-ui dialog.crypto-payout-dialog>.dialog-head{padding:12px 16px!important}
+ .crypto-payout-dialog #dialog-title{font-size:21px}
+ .crypto-payout-dialog #dialog-content{padding:16px 16px 20px!important}
+ .crypto-payout-shell{gap:16px}
+ .crypto-payout-balance{padding:14px 15px;gap:12px}
+ .crypto-balance-icon{display:none}
+ .crypto-payout-balance strong{font-size:30px}
+ .crypto-payout-form{gap:8px}
+ .crypto-payout-form label,.crypto-payout-fieldset legend,.crypto-network-field legend{font-size:15px}
+ .crypto-payout-grid{gap:9px}
+ html body.horizon.merchant-ui .crypto-payout-dialog .crypto-asset-select{gap:9px;min-height:65px;padding:10px!important}
+ html body.horizon.merchant-ui .crypto-payout-dialog .crypto-asset-select.selected{padding:9px!important}
+ .crypto-token-mark{width:34px;height:34px;flex-basis:34px;font-size:24px}
+ .crypto-token-mark.btc{font-size:24px}
+ .crypto-network-logo.crypto-token-mark{width:34px;height:34px;flex-basis:34px}
+ html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-picker>summary{min-height:58px;padding:9px 11px!important}
+ html body.horizon.merchant-ui .crypto-payout-dialog .crypto-network-row{grid-template-columns:34px minmax(0,1fr) 23px;min-height:56px;gap:9px;padding:8px 9px!important}
+ .crypto-network-logo{width:34px;height:34px;flex-basis:34px}
+ .crypto-asset-text small{display:none}
+ .crypto-radio{width:16px;height:16px;flex-basis:16px}
+ .crypto-payout-summary{padding:9px 12px}
+ .crypto-payout-summary>div{padding:8px 0}
+ .crypto-payout-summary>.crypto-payout-total{font-size:14px}
+ .crypto-payout-total>strong{font-size:17px}
+}
+@media(max-width:350px){.crypto-payout-dialog #dialog-content{padding-inline:12px!important}.crypto-radio{display:none}.crypto-asset-text strong{font-size:14px}.crypto-payout-summary>div{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ html body.horizon.merchant-ui dialog#merchant-dialog.crypto-payout-dialog[open]{animation:cryptoPopupIn .22s cubic-bezier(.2,.75,.25,1) both!important}
+ @keyframes cryptoPopupIn{from{translate:0 12px;scale:.99;opacity:.6}to{translate:0 0;scale:1;opacity:1}}
+ @media(max-width:760px){html body.horizon.merchant-ui dialog#merchant-dialog.crypto-payout-dialog[open]{animation:cryptoSheetIn .24s cubic-bezier(.2,.75,.25,1) both!important}@keyframes cryptoSheetIn{from{translate:0 36px;opacity:.6}to{translate:0 0;opacity:1}}}
+}
+@media(prefers-reduced-motion:reduce){html body.horizon.merchant-ui dialog#merchant-dialog.crypto-payout-dialog[open]{animation:none!important}.crypto-asset-select,.crypto-primary{transition:none!important}}

@@ -1,0 +1,161 @@
+/* Fuego • shared surfaces */
+:root{--sf-radius:20px;--sf-control:13px;--sf-pad:clamp(16px,1.5vw,26px);--sf-gap:clamp(12px,1.15vw,20px);--sf-brand:#d4510a;--sf-shadow:0 2px 5px #43302104,0 12px 36px -19px #7e451b24}
+html.night{color-scheme:dark;--pl-base:#13110f;--pl-card:#211e1b;--pl-line:#38332f;--pl-soft:#362f2a;--pl-accent:#f2cfb2;--sf-shadow:0 8px 26px #0002}
+html:not(.night) body:is(.admin-active,.merchant-ui),html:not(.night) body.merchant-ui main{background:#faf8f6!important}
+body.sf-compact{--sf-pad:15px;--sf-gap:10px}
+body:is(.admin-ui,.merchant-ui,.access-ui,.docs-ui) :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.035em}
+body:is(.admin-ui,.merchant-ui,.access-ui,.docs-ui) :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color]){min-height:44px;border-radius:var(--sf-control);min-width:0}
+html body :is(button,input,a,summary,select,textarea):focus-visible{outline:3px solid #faa86b;outline-offset:2px}
+html body :is(button.primary,.primary[type=submit]){color:white!important;background:var(--sf-brand)!important;border-color:transparent!important;box-shadow:0 5px 14px #d4510a1f!important;font-weight:700}
+html body button.primary:hover{background:#b94106!important}
+html body button:disabled{cursor:default;opacity:.65}
+html body:is(.merchant-ui,.admin-ui) :is(.sheet,.card,.stat,.panel,.pl-card,.sf-stream,.merchant-console-section){
+ border:1px solid var(--pl-line);border-radius:var(--sf-radius);box-shadow:var(--sf-shadow)!important;
+ background-clip:padding-box;min-width:0
+}
+html body:is(.merchant-ui,.admin-ui) :is(.sheet,.panel,.card) :is(.sheet,.card,.panel){box-shadow:none!important}
+html body:is(.merchant-ui,.admin-ui) :is(.table-scroll,.table-toolbar,.section-head,.srow,.pl-head,.nav-group,.dialog-head,.sheet-footer,.wallet-footer,.workspace-toolbar){
+ background:transparent!important;box-shadow:none!important
+}
+html body:is(.merchant-ui,.admin-ui) :is(.sheet,.panel,.card)>:first-child:not(button){border-start-start-radius:inherit;border-start-end-radius:inherit}
+html body:is(.merchant-ui,.admin-ui) :is(.sheet,.panel,.card)>:last-child:not(button){border-end-start-radius:inherit;border-end-end-radius:inherit}
+html body:is(.merchant-ui,.admin-ui) :is(.merchant-summary-metrics,.trends,.pulse,.admin-overview-metrics,.admin-overview-grid,.designer){gap:var(--sf-gap);background:transparent!important}
+html body:is(.merchant-ui,.admin-ui) :is(.stat strong,.admin-overview-metric strong,.pl-total,.volume,.value){font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+html body:is(.merchant-ui,.admin-ui) :is(.nav-group,.nav button:not([aria-current]),.nav button[aria-current=false]){background:transparent!important;box-shadow:none!important}
+html body:is(.merchant-ui,.admin-ui) .nav button[aria-current=page]{background:var(--pl-soft)!important;color:var(--pl-accent)!important;border-radius:13px}
+html body:is(.merchant-ui,.admin-ui) .nav button:hover{color:var(--pl-accent)!important}
+html body .nav .nav-group{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:11px;color:var(--pl-dim)!important}
+html body:is(.merchant-ui,.admin-ui) .nav button{min-height:44px}
+html body:is(.merchant-ui,.admin-ui) button.sf-control{padding:0!important;width:44px!important;height:44px;min-width:44px;display:inline-grid;place-items:center;border-radius:13px;background:transparent!important;color:var(--pl-dim)!important;border:1px solid transparent!important;box-shadow:none!important;margin:0}
+html body:is(.merchant-ui,.admin-ui) button.sf-control:is(:hover,[aria-pressed=true]){color:var(--pl-accent)!important;background:var(--pl-soft)!important}
+.sf-heading,.sf-actions{display:flex;align-items:center;justify-content:space-between}
+.sf-heading{gap:6px;margin-bottom:12px}
+html body.merchant-ui #page #merchant-financial-title{margin:0;font-size:clamp(17px,1.45vw,22px);line-height:1.2}
+html body .sf-actions{background:var(--pl-card);border:1px solid var(--pl-line);border-radius:16px;box-shadow:var(--sf-shadow)}
+html body.merchant-ui #page .trends .sheet{padding:var(--sf-pad);overflow:hidden}
+html body .trends .seg{border-radius:14px;padding:3px;display:flex;background:var(--pl-soft)!important}
+html body .trends .seg button{border:0!important;border-radius:11px;min-height:40px;min-width:42px;padding:0 8px;background:transparent!important;color:var(--pl-dim)!important;box-shadow:none!important}
+html body .trends .seg button[aria-pressed=true]{background:var(--pl-card)!important;color:var(--pl-accent)!important;box-shadow:0 1px 4px #21181014!important}
+.sf-chart{height:clamp(175px,19vh,265px);margin-top:14px;width:100%}
+.trends [hidden]{display:none!important}
+html body.merchant-ui #page .trends .sheet details{background:transparent!important;border-radius:12px}
+html body.merchant-ui #page .trends .sheet summary{background:transparent!important}
+html body.merchant-ui #page .sf-stream{background:var(--pl-card);margin:0 0 var(--sf-gap);padding:var(--sf-pad);scroll-margin-top:80px}
+.sf-stream h2{margin:0 0 14px}
+html body.merchant-ui #page button.sf-event{width:100%;background:transparent!important;border:0!important;border-top:1px solid var(--pl-line)!important;border-radius:0;box-shadow:none!important;text-align:left;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:14px 0;color:var(--pl-ink)!important}
+.sf-event span{overflow-wrap:anywhere}.sf-event small{display:block;margin-top:4px;color:var(--pl-dim);font-size:12px}
+.sf-blank{display:flex;align-items:center;gap:16px;padding:26px var(--sf-pad)}
+.sf-blank svg{color:var(--pl-accent);width:44px;height:44px;padding:11px;border-radius:14px;background:var(--pl-soft)}
+.sf-blank p{font-size:14px;margin:5px 0 0}
+html body.merchant-ui #page .sale-filter-options>div{align-items:end;gap:10px}
+html body.merchant-ui #page .sale-filter-options>div>*{flex:1 1 125px;min-width:0;margin:0}
+html body.merchant-ui #page .sale-filter-options input{width:100%}
+html body.merchant-ui #page .sale-filter-options>div label{display:grid;gap:5px;font-size:13px;color:var(--pl-dim)}
+html body.merchant-ui #page .sale-filter-options :is(button,select){min-height:44px}
+.sf-shade{position:fixed;inset:0;background:#100b0780;z-index:10001;backdrop-filter:blur(4px)}
+html body .sf-editor{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,454px);max-height:92dvh;overflow:auto;background:var(--pl-card);color:var(--pl-ink);border-radius:26px;box-shadow:0 30px 100px #0003;padding:26px;z-index:10002;border:1px solid var(--pl-line)}
+.sf-editor h2{margin:0;font-size:24px}.sf-editor p{color:var(--pl-dim);margin:7px 0 18px}
+html body .sf-editor label{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:0;border-top:1px solid var(--pl-line);font:500 15px Inter,system-ui;color:var(--pl-ink);cursor:pointer}
+html body .sf-editor input[type=checkbox]{appearance:none;position:relative;display:block;flex:0 0 44px;width:44px;height:26px;min-height:26px;border-radius:99px;background:#999089!important;padding:0;border:none;margin:0;cursor:pointer}
+html body .sf-editor input:checked{background:#d4510a!important}
+.sf-editor input:before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .16s}
+.sf-editor input:checked:before{transform:translateX(18px)}
+.sf-editor footer{display:flex;justify-content:end;gap:10px;margin-top:14px}
+.sf-editor footer button{min-height:46px;border-radius:14px}
+html body:is(.admin-ui,.merchant-ui) dialog{border-radius:26px;box-shadow:0 24px 90px #120c0845}
+dialog::backdrop{background:#110c0788;backdrop-filter:blur(4px)}
+html body .pulse .pl-globe .sf-globe-mode{margin-left:auto!important;color:#f9ebe0!important}
+.sf-world{max-width:300px;width:100%;margin:auto;aspect-ratio:1}
+html body .pulse .sf-world canvas{display:block;width:100%!important;height:100%!important}
+.pl-globe.sf-3d>canvas,.pl-globe.sf-3d [data-spin]{display:none!important}
+body.sf-home:not(.sf-recent) #page .recent,body.sf-home:not(.sf-trends) #page .trends,
+body.sf-home:not(.sf-activity) #page .sf-stream,body.sf-ready:not(.sf-pulse) [data-pulse-host]{display:none!important}
+body.sf-home.sf-privacy #page :is(.stat strong,.pl-total,.pl-stats strong,.pl-bars,.pl-hint,.volume,.trends,.transactions .value,.mobile-row-detail small,.sf-event strong){
+ filter:blur(8px);pointer-events:none;user-select:none
+}
+body.sf-home.sf-privacy #page .trends{visibility:hidden;height:0;overflow:hidden;margin:0}
+body.sf-waiting #page .stat strong{color:transparent!important;background:linear-gradient(100deg,var(--pl-soft),var(--pl-line),var(--pl-soft));background-size:210%;border-radius:9px;width:70%;animation:sf-wave 1.4s infinite}
+@keyframes sf-wave{to{background-position:-210% 0}}
+@keyframes sf-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes sf-float{50%{translate:0 -5px;filter:drop-shadow(0 6px 9px #d4510a52)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.sf-still) :is(button,a.button){transition:background-color .16s,color .16s,scale .14s,box-shadow .18s}
+ body:not(.sf-still) button:active:not(:disabled){scale:.976}
+ body:not(.sf-still) :is(.sf-editor,dialog[open],.sf-stream){animation:sf-in .24s ease-out}
+ body:not(.sf-still) .app-loading img{animation:sf-float 1.3s ease-in-out infinite}
+ html{transition:background-color .2s,color .2s}
+ body,body :is(.card,.panel,.stat,.sheet,.pl-card){transition:background-color .2s,border-color .2s,color .2s}
+}
+body.sf-still *,body.sf-still *:before{animation:none!important;transition:none!important}
+@media(min-width:1100px){
+ html body.sf-rail .layout{grid-template-columns:78px minmax(0,1fr)!important}
+ html body.sf-rail :is(.layout>aside,#admin-navigation){width:78px!important;padding-inline:10px!important}
+ html body.sf-rail .layout>aside :is(.logo,.sf-tools){font-size:0;gap:0;justify-content:center;flex-wrap:wrap}
+ html body.sf-rail .layout>aside :is(.logo span,.sf-radar span),html body.sf-rail .nav button span{display:none}
+ html body.sf-rail .nav .nav-group{font-size:0;padding:0;height:1px;margin:8px;border-top:1px solid var(--pl-line)}
+ html body.sf-rail .layout .nav button{font-size:0!important;gap:0;display:flex;justify-content:center;padding:0!important}
+ html body.sf-rail .layout .nav button svg{width:20px;height:20px;margin:0}
+ html body.sf-rail .layout>aside .sf-tools>*{margin:auto;flex:0 0 44px}
+ html body.sf-compact.merchant-ui #page .transactions .row{padding-block:10px;min-height:42px}
+ html body.sf-compact :is(.card,.sheet,.stat,.pl-card):not(button){padding:var(--sf-pad)!important}
+ html body.sf-compact #admin td{padding-block:9px}
+}
+@media(max-width:1099px){html body:is(.merchant-ui,.admin-ui) button.sf-collapse{display:none}}
+@media(max-width:760px){
+ html body .sf-editor{inset:auto 0 0;transform:none;width:100%;border-radius:26px 26px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom))}
+ .sf-editor:before{content:'';display:block;margin:0 auto 17px;width:42px;height:4px;background:var(--pl-line);border-radius:4px}
+ html body:is(.admin-ui,.merchant-ui) dialog:not([id=wallet-sheet]){border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:100vw;max-height:90dvh}
+ html body .sf-heading{margin-block:14px 10px}
+ html body.merchant-ui #page .transactions.recent #rows .mobile-status{font-size:12px}
+ html body .trends .sheet>.srow:first-child{flex-wrap:wrap;gap:6px}
+ html body .trends .sheet .seg button{min-height:44px}
+ html body .sf-actions{border:0;background:transparent;box-shadow:none}
+ html body:is(.merchant-ui,.admin-ui) :is(input,select,textarea){font-size:16px!important}
+ html body .sf-control{flex:0 0 44px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html body:is(.admin-ui,.merchant-ui) .pulse .pl-bars{display:grid!important;grid-template-columns:repeat(24,minmax(0,1fr));gap:1%;min-width:0}
+html body:is(.admin-ui,.merchant-ui) .pulse .pl-bars button:not(.primary){min-width:0!important;width:100%!important;max-width:none!important;padding:0!important;min-height:0!important;border:0!important;margin:0!important;display:flex!important;align-items:flex-end!important;background:none!important}
+html body.admin-ui #admin .admin-overview{background:transparent!important;min-width:0}
+html body.admin-ui #admin .pulse .pl-head>button{width:44px;min-width:44px;flex:none}
+html body.admin-ui #admin .pulse .pl-head>h2{min-width:0}
+html body.admin-ui #admin .pulse .pl-head>div{display:flex;min-width:0;flex:none}
+html body.admin-ui #admin .pulse .pl-head>div button{width:44px!important;min-width:44px!important}
+@media(max-width:540px){
+ html body.admin-ui header.console-header{padding-inline:9px;gap:4px}
+ html body.admin-ui .console-tools,html body.admin-ui .console-tools .sf-tools{gap:1px}
+ html body.admin-ui .console-header .console-brand{gap:4px}
+ html body.admin-ui .console-header #logout{min-width:42px;padding-inline:5px}
+ html body.admin-ui .console-header .brand{font-size:14px;gap:5px}
+ html body.admin-ui #admin .pulse .pl-head h2{font-size:16px}
+}
+@media(max-width:375px){html body.admin-ui .console-header .brand{font-size:0}}
+body.sf-home.sf-privacy #page :is(.pl-bars,.pl-hint){visibility:hidden}
+html body.merchant-ui #page .sf-heading .sf-mask[aria-pressed=true]{color:var(--pl-accent)!important}
+html body.merchant-ui #page .sf-heading+.merchant-summary-metrics{margin-top:0}
+html body.merchant-ui #page .transactions #rows .row:focus-visible{outline-offset:-4px}
+html body .trends svg.trend[hidden]{display:none!important}
+html body.merchant-ui #page [data-financial-status]{font-size:13px;line-height:1.6;color:var(--pl-dim);padding:0 3px;margin:12px 0}
+html body.merchant-ui #page [data-financial-status]:empty{display:none}
+html body .pl-find input{font-size:16px}
+html body .pl-find .pl-options button{min-height:46px;white-space:normal;overflow-wrap:anywhere}
+html body .sf-editor button{padding-inline:16px}
+html.night body:is(.admin-ui,.merchant-ui) .pulse .pl-card:not(.pl-globe){background:var(--pl-card)!important}
+html body.sf-compact #page .sf-event{padding-block:8px}
+html body.sf-compact #page .transactions #rows .row{padding-block:7px;min-height:56px}
+html body.sf-compact #page .transactions.recent #rows button.row{min-height:60px}
+html body.sf-compact .admin-overview-metrics button.card{padding:12px}
+html body .sf-blank p{font-size:14px}
+html body.merchant-ui #page .mobile-row-detail strong{font-size:14px}
+html body .sf-world canvas{touch-action:pan-y}
+html body #admin .nav button[aria-current=page]{background:var(--pl-soft)!important;color:var(--pl-accent)!important}
+html body.admin-ui #admin .admin-overview-grid>.card{overflow:hidden}
+html body.merchant-ui #page .sf-stream .sf-event:hover{color:var(--pl-accent)!important}
+@media(max-width:760px){
+ html body.merchant-ui #page .sale-filter-options>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.merchant-ui #page .sale-filter-options>div select[data-filter=period]{grid-column:1/-1}
+ html body.merchant-ui #page .sale-filter-options>div>*{width:100%}
+ html body.merchant-ui #page .sale-filter-options>div input[type=date]{padding:7px 4px}
+ html body:is(.merchant-ui,.admin-ui) .pl-find{padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+ html body .sf-blank svg{flex:none}
+}

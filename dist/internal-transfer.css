@@ -1,0 +1,23 @@
+.transfer-card{margin-block:16px;padding:20px;min-width:0;border-radius:18px;overflow:hidden}
+.transfer-card-main{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(190px,.9fr) auto;align-items:center;gap:20px}
+.transfer-card-intro{display:flex;align-items:center;gap:14px;min-width:0}
+.transfer-icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:13px;background:color-mix(in srgb,#d4510a 14%,transparent);color:#fbae74}
+.transfer-icon svg{width:22px;height:22px}
+.transfer-card h2{font-size:17px;margin:0 0 4px;line-height:1.25}
+.transfer-card p{margin:0;font-size:13px;line-height:1.45;opacity:.8}
+.transfer-code{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:13px;padding:12px 14px;min-width:0}
+.transfer-code small,.transfer-receipt small{display:block;font-size:12px;opacity:.78}
+.transfer-code strong{display:block;letter-spacing:.14em;font-variant-numeric:tabular-nums;font-size:19px;margin-top:4px;overflow-wrap:anywhere}
+.transfer-actions{display:flex;gap:8px;min-width:0}
+.transfer-card button{min-height:44px;white-space:nowrap}
+.transfer-form{display:grid;gap:15px}
+.transfer-form label{min-width:0}
+.transfer-help{font-size:13px;line-height:1.5;opacity:.8}
+.transfer-receipt{display:grid;gap:7px;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:16px;padding:18px;margin-bottom:16px;overflow-wrap:anywhere}
+.transfer-value{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.transfer-history article{gap:10px;min-width:0}
+.transfer-history article div{min-width:0;overflow-wrap:anywhere}
+.transfer-history article>strong{white-space:nowrap}
+.transfer-credit{color:#1d9c68}
+@media(max-width:1150px){.transfer-card-main{grid-template-columns:1fr 1fr}.transfer-actions{grid-column:1/-1;justify-content:flex-end}}
+@media(max-width:600px){.transfer-card{padding:16px;margin-block:12px;border-radius:16px}.transfer-card-main{grid-template-columns:1fr;gap:14px}.transfer-actions{grid-column:auto;display:grid;grid-template-columns:1fr 1fr}.transfer-icon{flex-basis:40px;height:40px}.transfer-code strong{font-size:18px}.transfer-actions button{min-width:0;padding-inline:10px}.transfer-history article{flex-wrap:wrap}}

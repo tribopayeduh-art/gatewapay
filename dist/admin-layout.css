@@ -1,0 +1,405 @@
+/* Administração: contrato único de dimensões, ritmo e superfícies.
+   Carregado depois das folhas compartilhadas; não altera o painel do lojista. */
+html body.admin-active {
+  --ad-bg: #f8f6f5;
+  --ad-card: #fff;
+  --ad-soft: #f6f4f3;
+  --ad-edge: #e7e4e1;
+  --ad-ink: #211d1a;
+  --ad-muted: #736b64;
+  --ad-gap: 16px;
+  --ad-pad: clamp(16px, 1.5vw, 24px);
+  --ad-radius: 18px;
+  --ad-control: 11px;
+  --ad-header: 64px;
+  --ad-rail: 232px;
+  --ad-shadow: 0 1px 2px #2e261f06, 0 8px 24px -16px #2f272020;
+  --pl-base: var(--ad-bg);
+  --pl-card: var(--ad-card);
+  --pl-soft: var(--ad-soft);
+  --pl-line: var(--ad-edge);
+  --pl-ink: var(--ad-ink);
+  --pl-dim: var(--ad-muted);
+  --sf-card-tone: var(--ad-card);
+  --sf-soft-tone: var(--ad-soft);
+  --sf-edge-tone: var(--ad-edge);
+  --sf-muted-tone: var(--ad-muted);
+  --admin-edge: var(--ad-edge);
+  --admin-canvas: var(--ad-bg);
+  --admin-surface: var(--ad-card);
+  --ink: var(--ad-ink);
+  --muted: var(--ad-muted);
+  --line: var(--ad-edge);
+  --sf-radius: var(--ad-radius);
+  --sf-gap: var(--ad-gap);
+  --sf-pad: var(--ad-pad);
+  --sf-control: var(--ad-control);
+  --sf-shadow: var(--ad-shadow);
+  background: var(--ad-bg)!important;
+  color: var(--ad-ink)!important;
+}
+html.night body.admin-active {
+  --ad-bg: #101012;
+  --ad-card: #19191c;
+  --ad-soft: #242427;
+  --ad-edge: #333336;
+  --ad-ink: #f2f2f4;
+  --ad-muted: #aaaab1;
+  --ad-shadow: 0 1px 2px #0003, 0 8px 24px -16px #0009;
+  --console-rail: #171719;
+  --pl-accent: #f0ceb3;
+  --sf-accent-tone: #f0ceb3;
+}
+html body.admin-active *,html body.admin-active *::before,html body.admin-active *::after {box-sizing:border-box}
+html body.admin-active [hidden] {display:none!important}
+html body.admin-active #admin,html body.admin-active #admin main {min-width:0;max-width:none;background:var(--ad-bg)!important}
+html body.admin-active #admin .layout {min-width:0;width:100%;max-width:none;margin:0;padding:0;gap:0}
+html body.admin-active .console-header {
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;height:var(--ad-header);min-height:var(--ad-header);
+  padding:0 clamp(12px,2vw,28px);gap:12px;flex-wrap:nowrap;
+  background:var(--ad-card)!important;border-bottom:1px solid var(--ad-edge)!important;
+  box-shadow:none!important;z-index:20;
+}
+html body.admin-active :is(.console-brand,.console-tools,.sf-tools) {
+  display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;
+}
+html body.admin-active .console-brand {flex:1 1 auto}
+html body.admin-active .console-brand .brand {display:flex;gap:8px;align-items:center;white-space:nowrap;min-width:0;font-size:clamp(16px,1.45vw,21px)}
+html body.admin-active .console-brand .brand img {width:26px;height:30px;object-fit:contain;flex:none}
+html body.admin-active #admin .layout>main {
+  width:100%;min-width:0;max-width:none;padding:clamp(20px,2vw,36px);
+  container-type:inline-size;
+  scroll-padding-top:20px;
+}
+html body.admin-active #admin #admin-navigation {
+  background:var(--ad-card)!important;border-right:1px solid var(--ad-edge)!important;
+  padding:12px 12px 24px;min-width:0;
+}
+html body.admin-active #admin #admin-navigation button {
+  width:100%;min-width:0;min-height:44px;gap:10px;line-height:1.3;border-radius:10px;
+  padding:10px 12px;white-space:normal;text-align:left;
+}
+html body.admin-active #admin #admin-navigation button svg {flex:none}
+html body.admin-active #admin #admin-navigation .nav-group {margin:17px 0 6px;padding:0 12px}
+html body.admin-active #admin .layout>main>*,html body.admin-active #admin .layout>main :is(section,article,form,fieldset,header,nav,figure,div,dl,dd) {min-width:0}
+html body.admin-active #admin .layout>main> :is(.heading,.page-header,.overview-header,.card,.merchant-dashboard,.gateway-metrics,.metrics,.admin-overview,.ix-page) {max-width:100%}
+html body.admin-active #admin :is(h1,h2,h3) {overflow-wrap:anywhere;line-height:1.25;max-width:100%;text-wrap:pretty}
+html body.admin-active #admin h1 {font-size:clamp(26px,2.3vw,36px);letter-spacing:-.04em;margin:0 0 6px}
+html body.admin-active #admin :is(h2,h3) {letter-spacing:-.025em}
+html body.admin-active #admin h2 {font-size:clamp(18px,1.4vw,22px)}
+html body.admin-active #admin h3 {font-size:clamp(15px,1.15vw,18px)}
+html body.admin-active #admin p {overflow-wrap:anywhere;line-height:1.5}
+html body.admin-active #admin :is(.page-header,.overview-header,.heading) {margin:0 0 var(--ad-gap);height:auto;min-height:0;max-width:none;border-radius:0;background:transparent!important;box-shadow:none!important}
+html body.admin-active #admin :is(.page-header,.overview-header,.table-toolbar,.ledger-head,.analytics-head) {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;min-width:0;
+}
+html body.admin-active #admin :is(.page-header,.overview-header,.table-toolbar,.ledger-head,.analytics-head)>* {min-width:0;max-width:100%}
+html body.admin-active #admin :is(.page-header,.overview-header,.heading,.table-toolbar,.ledger-head) :is(p,h2,h3) {margin-top:0}
+html body.admin-active #admin :is(.page-header,.overview-header,.heading,.table-toolbar) p {margin-bottom:0;color:var(--ad-muted)}
+html body.admin-active #admin :is(.card,.preview-cluster,.merchant-console-section,.merchant-dashboard,.data-card,.pix-monitor-section,.pl-card) {
+  border-radius:var(--ad-radius)!important;
+  border-color:var(--ad-edge)!important;
+  background-clip:padding-box;
+  max-width:100%;
+  min-width:0;
+}
+html body.admin-active #admin main :is(.card,.preview-cluster,.merchant-console-section,.merchant-dashboard) {padding:var(--ad-pad);margin-block:0 var(--ad-gap)}
+html body.admin-active #admin main :is(.admin-overview-grid,.admin-overview-metrics,.merchant-dashboard-grid,.gateway-metrics,.metrics,.pix-monitor-grid)>* {margin:0;min-width:0;max-width:100%}
+html body.admin-active #admin :is(.gateway-metrics,.metrics,.pix-monitor-grid,.merchant-dashboard-grid,.merchant-rule-grid,.finance-metrics,.sf-numbers) {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--ad-gap);padding:0;align-items:stretch;
+}
+html body.admin-active #admin :is(.gateway-metrics,.metrics,.pix-monitor-grid,.finance-metrics,.sf-numbers) {margin:0 0 var(--ad-gap)}
+html body.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.sf-numbers)>div {min-width:0;overflow-wrap:anywhere}
+html body.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.sf-numbers,.merchant-dashboard-grid,.admin-overview-metrics) strong {
+  max-width:100%;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;line-height:1.24;
+}
+html body.admin-active #admin .admin-overview-metrics {grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ad-gap)}
+html body.admin-active #admin .admin-overview-metric.card {display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:10px;min-height:144px;overflow:hidden;text-align:left}
+html body.admin-active #admin .admin-overview-metric strong {font-size:clamp(20px,2.05cqw,32px);grid-column:1/-1}
+html body.admin-active #admin .admin-overview-grid {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--ad-gap);align-items:stretch;margin:0 0 var(--ad-gap)}
+html body.admin-active #admin .admin-overview-grid .admin-ranking {margin:0}
+html body.admin-active #admin .admin-ranking li {grid-template-columns:30px minmax(0,1fr) minmax(0,auto)}
+html body.admin-active #admin .admin-ranking li>strong {text-align:right;max-width:160px}
+html body.admin-active #admin .merchant-dashboard-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.admin-active #admin .merchant-dashboard-grid>* {min-height:88px}
+html body.admin-active #admin .merchant-dashboard-grid button {display:flex;align-items:center;gap:10px;text-align:left;white-space:normal}
+html body.admin-active #admin .merchant-dashboard-grid button svg {flex:none}
+html body.admin-active #admin .merchant-dashboard-grid button>span {min-width:0}
+html body.admin-active #admin :is(.actions,.wallet-buttons,.overview-controls,.merchant-filters,.table-footer,.badges,.period-control) {display:flex;flex-wrap:wrap;align-items:center;gap:9px;min-width:0}
+html body.admin-active #admin .actions:empty {display:none}
+html body.admin-active #admin :is(label,.filter-grid label,.tx-tools label,.ix-tools label) {min-width:0;max-width:100%;overflow-wrap:anywhere}
+html body.admin-active #admin :is(.filter-grid,.tx-tools) {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:12px;
+}
+html body.admin-active #admin .tx-tools .tx-search {grid-column:1/-1}
+html body.admin-active #admin .tx-tools>button {grid-column:auto}
+html body.admin-active #admin :is(.filter-grid,.tx-tools) label {display:grid;gap:7px;margin:0}
+html body.admin-active #admin .ix-tools {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;align-items:end;gap:10px}
+html body.admin-active #admin .ix-dates .ix-tools {grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+html body.admin-active #admin :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color]),html body.admin-active dialog :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color]) {
+  width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;
+  border-radius:var(--ad-control)!important;line-height:1.35;padding:10px 12px;
+}
+html body.admin-active #admin :is(.filter-grid,.tx-tools,.ix-tools) button {width:100%;height:auto;min-height:44px;align-self:end}
+html body.admin-active #admin button:not(.card,.ix-row),html body.admin-active dialog button {
+  min-height:44px;max-width:100%;min-width:0;line-height:1.3;white-space:normal;
+}
+html body.admin-active #admin :is(.actions,.wallet-buttons) button {flex:0 1 auto}
+html body.admin-active #admin :is(.table-scroll, #ix-table) {min-width:0;max-width:100%;width:100%;border-radius:12px;overscroll-behavior-inline:contain}
+html body.admin-active #admin .table-scroll {overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ad-edge) transparent}
+html body.admin-active #admin .table-scroll table {width:100%;border-collapse:separate;border-spacing:0;margin:0}
+html body.admin-active #admin .table-scroll :is(th,td) {text-align:left;vertical-align:middle;line-height:1.4;overflow-wrap:anywhere}
+html body.admin-active #admin .table-scroll th {font-size:12px;white-space:normal}
+html body.admin-active #admin .table-scroll td {font-size:13px}
+html body.admin-active #admin .table-scroll :is(td,th) :is(strong,small,a,span) {max-width:100%;overflow-wrap:anywhere}
+html body.admin-active #admin .table-scroll table:not(.merchant-table):not(.docs-table) {min-width:560px}
+html body.admin-active #admin .table-scroll table:has(th:nth-child(8)) {min-width:960px}
+html body.admin-active #admin .table-scroll table.merchant-table {min-width:960px}
+html body.admin-active #admin .merchant-table .identity {min-width:0;display:flex;gap:8px;align-items:center}
+html body.admin-active #admin .merchant-table .identity>div {min-width:0;overflow-wrap:anywhere}
+html body.admin-active #admin .merchant-table td:nth-child(2) strong {white-space:normal!important;overflow-wrap:anywhere}
+html body.admin-active #admin .merchant-actions {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+html body.admin-active #admin .merchant-actions .row-menu {flex:none}
+html body.admin-active #admin .merchant-actions button {white-space:normal}
+html body.admin-active #admin .table-scroll .reference {max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.admin-active #admin .badge {vertical-align:middle;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+html body.admin-active #admin :is(.admin-detail-list,.detail-list,.wallet-breakdown) {width:100%;min-width:0}
+html body.admin-active :is(#admin,dialog) :is(.admin-detail-list,.detail-list,.wallet-breakdown)>div {gap:12px;min-width:0;overflow-wrap:anywhere}
+html body.admin-active dialog {max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;border-color:var(--ad-edge)!important;background:var(--ad-card)!important;color:var(--ad-ink)}
+html body.admin-active dialog:is(#inspect,#wallet-sheet,.bulletin-dialog)[open] {max-width:100%;max-height:100dvh}
+html body.admin-active dialog :is(.actions,.wallet-footer) {display:flex;flex-wrap:wrap;gap:10px}
+html body.admin-active dialog :is(.actions,.wallet-footer)>button {flex:1 1 120px;min-width:0}
+html body.admin-active dialog :is(h2,h3,p,dd,dt,small,strong) {overflow-wrap:anywhere}
+html body.admin-active #admin .pulse {min-width:0;gap:var(--ad-gap)}
+html body.admin-active #admin .pl-globe {overflow:hidden}
+html body.admin-active #admin canvas {max-width:100%}
+html.night body.admin-active #admin :is(.admin-volume,.wallet-total,.rank-position,.icon-tile,.net-open,.merchant-finance-count) {color:var(--ad-ink)!important}
+html.night body.admin-active #admin :is(.admin-volume,.wallet-total,.rank-position,.icon-tile,.net-open) {background:var(--ad-soft)!important}
+html.night body.admin-active #admin .admin-overview-metrics button.card:first-child * {color:var(--ad-ink)!important}
+html.night body.admin-active #admin .admin-overview-metrics button.card:first-child .icon-tile {background:var(--ad-soft)!important}
+html.night body.admin-active #admin :is(.card,.preview-cluster,.merchant-console-section,.merchant-dashboard,.data-card,.pix-monitor-section,.pl-card) {background:var(--ad-card)!important;box-shadow:var(--ad-shadow)!important}
+html.night body.admin-active #admin :is(.actions,.merchant-filters,.table-toolbar,.ledger-head,.page-header,.overview-header,.heading,.layout,.gateway-metrics,.metrics,.merchant-dashboard-grid,.admin-overview-metrics,.admin-overview-grid) {background:transparent!important}
+html.night body.admin-active #admin .layout>main {background:var(--ad-bg)!important}
+/* A largura útil do conteúdo (não a do monitor) decide quais colunas cabem. */
+@container (max-width:1100px) {
+  html body.admin-active #admin .admin-overview-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin .admin-overview-grid {grid-template-columns:minmax(0,1fr)}
+  html body.admin-active #admin main .merchant-dashboard-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:790px) {
+  html body.admin-active #admin :is(.filter-grid,.tx-tools) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin .ix-tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin .ix-tools #ix-filter {grid-column:1/-1}
+  html body.admin-active #admin .ix-tools #ix-status {grid-column:1/-1}
+  html body.admin-active #admin main .merchant-dashboard-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin :is(.table-toolbar,.ledger-head,.analytics-head) {align-items:flex-start}
+  html body.admin-active #admin .merchant-filters {width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+  html body.admin-active #admin .merchant-filters>* {width:100%}
+  html body.admin-active #admin .table-scroll:has(table.admin-mobile-table) {overflow:visible;border:0}
+  html body.admin-active #admin .table-scroll table.admin-mobile-table {
+    display:block;width:100%;min-width:0!important;max-width:none;table-layout:auto;
+  }
+  html body.admin-active #admin .admin-mobile-table thead {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;
+  }
+  html body.admin-active #admin .admin-mobile-table tbody {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  html body.admin-active #admin .admin-mobile-table tbody tr {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+    align-items:start;min-width:0;margin:0;padding:14px;border:1px solid var(--ad-edge);border-radius:14px;
+    background:var(--ad-card);
+  }
+  html body.admin-active #admin .admin-mobile-table tbody tr td {
+    display:block;min-width:0;width:auto;max-width:none;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;
+  }
+  html body.admin-active #admin .admin-mobile-table tbody td:first-child,html body.admin-active #admin .admin-mobile-table tbody td:last-child:has(button),html body.admin-active #admin .admin-mobile-table tbody td[colspan],html body.admin-active #admin .admin-mobile-table tbody td[data-column="Destino"] {grid-column:1/-1}
+  html body.admin-active #admin .admin-mobile-table tbody td[data-column]:not([data-column=""]):not(:has(.merchant-actions)):not(:has(>button:only-child))::before {
+    display:block;content:attr(data-column);font-size:11px;font-weight:500;color:var(--ad-muted);margin-bottom:4px;
+  }
+  html body.admin-active #admin .admin-mobile-table tbody td:last-child:has(button) {padding-top:10px;border-top:1px solid var(--ad-edge)}
+  html body.admin-active #admin .admin-mobile-table tbody .merchant-actions {display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:6px;width:100%}
+  html body.admin-active #admin .admin-mobile-table tbody .merchant-actions>* {min-width:0}
+  html body.admin-active #admin .admin-mobile-table tbody .merchant-actions button {width:100%;padding:6px 4px;font-size:12px}
+  html body.admin-active #admin .admin-mobile-table tbody .row-menu summary {min-width:44px;min-height:44px;display:grid;place-items:center}
+  html body.admin-active #admin .table-scroll .reference {white-space:normal;overflow-wrap:anywhere}
+}
+@container (max-width:520px) {
+  html body.admin-active #admin main .merchant-dashboard-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.sf-numbers) {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html body.admin-active #admin :is(.gateway-metrics,.metrics,.finance-metrics,.sf-numbers)>*:only-child {grid-column:1/-1}
+  html body.admin-active #admin .merchant-rule-grid {grid-template-columns:minmax(0,1fr)}
+  html body.admin-active #admin .admin-overview-metric.card {min-height:126px;padding:12px;gap:7px}
+  html body.admin-active #admin .admin-overview-metric strong {font-size:clamp(17px,5.5cqw,23px)}
+  html body.admin-active #admin .admin-overview-metric small {font-size:12px}
+  html body.admin-active #admin .overview-controls {width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  html body.admin-active #admin .overview-controls>* {width:100%;min-width:0;font-size:12px}
+  html body.admin-active #admin .page-header>button {width:100%}
+  html body.admin-active #admin .filter-grid>label:nth-child(3) {grid-column:1/-1}
+  html body.admin-active #admin .filter-grid>button {grid-column:1/-1}
+  html body.admin-active #admin .ix-dates .ix-tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.admin-active #admin .ix-dates button {grid-column:1/-1}
+  html body.admin-active #admin .tx-tools .tx-search {grid-column:1/-1}
+  html body.admin-active #admin .merchant-dashboard-grid .wallet-total {grid-column:1/-1}
+  html body.admin-active #admin .merchant-dashboard-grid button:last-child {grid-column:1/-1}
+  html body.admin-active #admin .admin-ranking li>strong {max-width:108px}
+  html body.admin-active #admin .admin-mobile-table tbody tr {padding:12px;gap:10px}
+  html body.admin-active #admin .admin-mobile-table tbody .merchant-actions {grid-template-columns:minmax(0,1fr) 44px}
+  html body.admin-active #admin .table-scroll :is(td,th) {font-size:13px}
+  html body.admin-active #admin .ledger-head button {max-width:100%;flex:1 1 auto}
+  html body.admin-active #admin :is(.actions,.wallet-buttons)>button {flex:1 1 120px}
+}
+@media(min-width:961px) {
+  html body.admin-active {height:100dvh;overflow:hidden;display:grid;grid-template-rows:var(--ad-header) minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+  html body.admin-active #admin {grid-row:2;height:100%;min-height:0;overflow:hidden}
+  html body.admin-active #admin>.layout {display:grid!important;grid-template-columns:var(--ad-rail) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0;align-items:stretch}
+  html body.admin-active #admin .layout>main {height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior-y:contain}
+  html body.admin-active #admin #admin-navigation {display:block;position:relative;inset:auto;height:100%;min-height:0;overflow:auto;scrollbar-width:thin}
+  html body.admin-active #admin .admin-mobile-bar,html body.admin-active #nav-toggle {display:none!important}
+}
+@media(min-width:961px) and (max-width:1099px) {
+  html body.admin-active {--ad-rail:200px}
+  html body.admin-active #admin .layout>main {padding:20px}
+  html body.admin-active #admin #admin-navigation {padding:10px}
+}
+@media(max-width:960px) {
+  html body.admin-active {--ad-gap:12px;--ad-pad:16px;--ad-radius:16px;--ad-header:60px;display:block;height:auto;min-height:100dvh;overflow:visible}
+  html body.admin-active .console-header {position:sticky;top:0}
+  html body.admin-active #admin {height:auto;overflow:visible}
+  html body.admin-active #admin>.layout {display:block!important;height:auto;min-height:0}
+  html body.admin-active #admin .layout>main {height:auto;overflow:visible;padding:18px clamp(12px,2.5vw,22px) calc(100px + env(safe-area-inset-bottom));scrollbar-gutter:auto}
+  html body.admin-active #admin #admin-navigation {display:none;position:fixed;z-index:21;top:var(--ad-header);bottom:0;left:0;width:min(310px,86vw);height:auto;max-height:none;overflow-y:auto;padding-bottom:32px;box-shadow:18px 0 45px #0003}
+  html body.admin-active.nav-open #admin #admin-navigation {display:block}
+  html body.admin-active #nav-toggle {display:grid!important;place-items:center;min-width:38px;height:42px;margin:0;padding:0;border-radius:10px}
+  html body.admin-active #admin .admin-mobile-bar {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:20;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));max-width:510px;margin:auto;padding:5px;gap:3px;background:var(--ad-card)!important;border:1px solid var(--ad-edge)!important;border-radius:18px;box-shadow:0 8px 28px #0002}
+  html body.admin-active #admin .admin-mobile-bar button {display:grid;place-items:center;gap:3px;min-height:48px;padding:4px 2px;font-size:11px;border:0;border-radius:12px;background:transparent}
+  html body.admin-active #admin .admin-mobile-bar button[aria-current] {background:var(--ad-soft)!important;color:var(--pl-accent)!important}
+  html body.admin-active #admin .admin-mobile-bar button svg {width:20px;height:20px}
+  html body.admin-active .console-brand .brand span,html body.admin-active #admin-avatar,html body.admin-active #quick-search kbd {display:none!important}
+  html body.admin-active .console-tools {gap:5px}
+  html body.admin-active .console-tools :is(#quick-search,#logout,.sf-mode,.sf-radar) {min-width:36px;min-height:40px;padding:6px;font-size:12px}
+}
+@media(max-width:580px) {
+  html body.admin-active {--ad-pad:14px}
+  html body.admin-active .console-header {padding-inline:10px;gap:4px}
+  html body.admin-active .console-brand {gap:5px}
+  html body.admin-active .console-brand .brand {font-size:15px;gap:5px}
+  html body.admin-active .console-brand .brand img {width:21px;height:25px}
+  html body.admin-active .console-tools .sf-tools {gap:4px}
+  html body.admin-active .console-tools .sf-radar span {display:none}
+  html body.admin-active .console-tools :is(#quick-search,#logout,.sf-mode,.sf-radar) {min-width:32px;padding:6px;min-height:38px}
+  html body.admin-active .console-tools #quick-search span {font-size:0}
+  html body.admin-active .console-tools #quick-search span::after {content:'⌕';font-size:21px;line-height:1}
+  html body.admin-active .console-tools .sf-control {display:none!important}
+  html body.admin-active #admin :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color]),html body.admin-active dialog :is(input,select,textarea):not([type=checkbox],[type=radio],[type=color]) {font-size:16px}
+  html body.admin-active dialog[open]:not(#wallet-sheet) {width:100%;max-width:100%;max-height:calc(100dvh - 14px);margin:auto 0 0;border-radius:20px 20px 0 0!important;padding:18px 16px calc(18px + env(safe-area-inset-bottom));height:auto}
+  html body.admin-active dialog[open] :is(.ix-line,.admin-detail-list>div) {flex-wrap:wrap}
+  html body.admin-active dialog[open] .ix-line strong {max-width:100%;text-align:left}
+}
+@media(max-width:350px) {
+  html body.admin-active #admin .layout>main {padding-inline:10px}
+  html body.admin-active .console-tools .sf-radar {display:none!important} /* Radar continua no menu Mais. */
+}
+@media(prefers-reduced-motion:reduce) {
+  html body.admin-active *,html body.admin-active *::before,html body.admin-active *::after {scroll-behavior:auto!important}
+}
+/* Menus compactos preservam os atalhos que não cabem no cabeçalho. */
+html body.admin-active #admin #admin-navigation .admin-nav-utilities {display:none}
+html body.admin-active.sf-compact {--ad-pad:14px;--ad-gap:10px}
+@media(max-width:960px) {
+  html body.admin-active #admin #admin-navigation .admin-nav-utilities {display:flex}
+  html body.admin-active #admin #admin-navigation .admin-nav-utilities.nav-group {display:block}
+  html body.admin-active .console-tools #quick-search {display:none!important}
+  html body.admin-active #admin .admin-mobile-bar button[data-admin-more] {cursor:pointer}
+}
+@media(max-width:350px) {
+  html body.admin-active .console-tools #logout {font-size:11px;padding-inline:5px}
+}
+@supports not (container-type:inline-size) {
+  @media(max-width:960px) {
+    html body.admin-active #admin .admin-overview-grid {grid-template-columns:minmax(0,1fr)}
+    html body.admin-active #admin .admin-overview-metrics,html body.admin-active #admin .merchant-dashboard-grid,html body.admin-active #admin :is(.filter-grid,.tx-tools,.ix-tools) {grid-template-columns:repeat(2,minmax(0,1fr))}
+    html body.admin-active #admin .table-scroll table {min-width:0}
+  }
+  @media(max-width:760px) {
+    html body.admin-active #admin .table-scroll table.admin-mobile-table {min-width:0!important}
+    html body.admin-active #admin .tx-tools .tx-search {grid-column:1/-1}
+  }
+}
+@media(max-width:380px) {
+  html body.admin-active #admin .filter-grid {grid-template-columns:minmax(0,1fr)}
+}
+/* Labels invisíveis continuam disponíveis a leitores de tela sem alargar a página. */
+html body.admin-active #admin .sr-only {position:absolute!important;inset-inline-start:0!important;width:1px!important;height:1px!important;max-width:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;white-space:nowrap!important;clip-path:inset(50%)!important}
+html body.admin-active #admin .table-scroll {position:relative}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button {
+  flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;
+  min-height:80px;padding:12px;gap:9px;box-shadow:none!important;
+}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button span {min-width:0}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button small {line-height:1.3;overflow-wrap:anywhere}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button strong {padding-top:3px}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>.wallet-total {min-height:80px;padding:14px;border:1px solid var(--ad-edge);box-shadow:none!important}
+html.night body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>.wallet-total small {color:var(--ad-muted)}
+html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid {grid-auto-rows:auto;margin:0}
+@container (min-width:1220px) {
+  html body.admin-active #admin main .merchant-dashboard-grid {grid-template-columns:minmax(0,1.4fr) repeat(5,minmax(0,1fr))}
+}
+@container (max-width:520px) {
+  html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button {min-height:72px;padding:10px;gap:7px}
+  html body.admin-active #admin .merchant-dashboard .merchant-dashboard-grid>button svg {width:17px;height:17px}
+}
+/* Financeiro: o comprimento do nome do lojista não determina a largura das
+   demais colunas. A rolagem horizontal fica somente no extrato. */
+@container (min-width:791px) {
+  html body.admin-active #admin .table-scroll table.merchant-table {table-layout:fixed;min-width:1100px}
+  html body.admin-active #admin .merchant-table th:nth-child(1) {width:25%}
+  html body.admin-active #admin .merchant-table th:nth-child(2) {width:14%}
+  html body.admin-active #admin .merchant-table th:nth-child(3) {width:13%}
+  html body.admin-active #admin .merchant-table th:nth-child(4) {width:8%}
+  html body.admin-active #admin .merchant-table th:nth-child(5) {width:10%}
+  html body.admin-active #admin .merchant-table th:nth-child(6) {width:11%}
+  html body.admin-active #admin .merchant-table th:nth-child(7) {width:19%}
+  html body.admin-active #admin .merchant-table .merchant-actions {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:6px}
+  html body.admin-active #admin .merchant-table .merchant-actions>button {width:100%}
+  html body.admin-active #admin .merchant-table .merchant-actions .row-menu summary {min-width:44px;min-height:44px;display:grid;place-items:center}
+  html body.admin-active #admin .merchant-table .identity strong {white-space:normal;display:block;overflow-wrap:anywhere}
+  html body.admin-active #admin .merchant-table td:nth-child(2) strong {white-space:nowrap!important;font-size:15px}
+  html body.admin-active #admin .merchant-table .badge {overflow-wrap:normal;word-break:normal}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) {table-layout:fixed;min-width:1100px}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(1) {width:11%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(2) {width:18%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(3) {width:14%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(4) {width:9%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(5) {width:9%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(6) {width:11%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(7) {width:8%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(8) {width:12%}
+  html body.admin-active #admin .ledger .table-scroll table:has(th:nth-child(9):last-child) th:nth-child(9) {width:8%}
+}
+html body.admin-active #admin .gateway-metrics>div:first-child {background:var(--ad-card)!important;color:var(--ad-ink)!important;border-color:var(--ad-edge)!important}
+html body.admin-active #admin .gateway-metrics>div:first-child :is(strong,small,p) {color:var(--ad-ink)!important}
+html body.admin-active #admin .gateway-metrics>div:first-child :is(small,p) {color:var(--ad-muted)!important}
+html body.admin-active #admin :is(.tx-tools,.filter-grid,.ix-tools) :is(input,select,textarea) {background:var(--ad-card);border:1px solid var(--ad-edge);color:var(--ad-ink)}
+html.night body.admin-active #admin :is(.tx-tools,.filter-grid,.ix-tools) :is(input,select,textarea) {background:#121214!important;border-color:var(--ad-edge)!important;color:var(--ad-ink)!important}
+@container (min-width:1000px) {
+  html body.admin-active #admin .tx-tools {grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@container (min-width:521px) {
+  html body.admin-active #admin .overview-controls {display:grid;grid-template-columns:minmax(108px,auto) auto 44px;gap:8px;width:auto}
+  html body.admin-active #admin .overview-controls select {width:auto;min-width:108px}
+  html body.admin-active #admin .overview-controls>button {white-space:nowrap}
+  html body.admin-active #admin .admin-overview-metric.card:has(.pix-approved,.pix-pending) strong,html body.admin-active #admin .admin-overview-metric.card strong {font-size:clamp(21px,2.1cqw,32px)}
+}
+@container (max-width:520px) {
+  html body.admin-active #admin .admin-overview-metric.card:has(.pix-approved,.pix-pending) strong {font-size:clamp(17px,5.5cqw,23px)}
+}
+html body.admin-active #admin .merchant-table .identity :is(small,strong) {
+  display:block;max-width:100%;width:auto;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal;
+}
+html body.admin-active #admin .merchant-table .identity>div {flex:1 1 0;min-width:0;max-width:100%}
+@container (max-width:360px) {
+  html body.admin-active #admin #merchant-settings :is(.merchant-preview-metrics,.merchant-console-metrics) strong {font-size:14px;letter-spacing:-.035em}
+}
+
+/* Keep the rate action full-width in compact two-column action grids. */
+html body.admin-active #admin .merchant-table .merchant-actions > .merchant-rate-action {grid-column:1/-1;min-height:40px}

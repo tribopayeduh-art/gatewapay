@@ -1,0 +1,128 @@
+/* Merchant navigation only. One continuous surface, adaptive tool strip, accessible states. */
+html body.horizon.merchant-ui .layout>aside{
+ --mn-hover:var(--hz-soft);
+ --mn-active:var(--hz-accent-bg);
+ --mn-ink:var(--hz-sub);
+ --mn-icon:var(--hz-muted);
+ --mn-caption:var(--hz-muted);
+ --mn-ring:var(--hz-accent);
+ container:merchant-side / inline-size;
+ background:var(--hz-nav)!important;
+ border-right:1px solid var(--hz-line)!important;
+ box-shadow:none!important;
+ overflow-x:hidden;
+ scrollbar-width:thin;
+ scrollbar-color:var(--hz-line) transparent;
+}
+html.night body.horizon.merchant-ui .layout>aside{
+ --mn-hover:#202124;
+ --mn-active:#332a22;
+ --mn-ink:#c5c7ce;
+ --mn-icon:#a3a6af;
+ --mn-caption:#9397a2;
+}
+html body.horizon.merchant-ui .layout>aside .logo{
+ display:flex;justify-content:flex-start;align-items:center;gap:8px;
+ min-width:0;margin:0 4px 22px!important;padding:0 5px;
+ color:var(--hz-text)!important;white-space:nowrap;font-size:clamp(17px,10cqi,20px);
+ line-height:1.25;font-weight:730;letter-spacing:-.055em
+}
+html body.horizon.merchant-ui .layout>aside .logo img{
+ flex:0 0 30px;width:30px;height:34px;object-fit:contain;margin:0!important
+}
+html body.horizon.merchant-ui .layout>aside .sf-tools{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px;
+ align-items:center;gap:6px;margin:0 0 16px!important;padding:0 0 18px;
+ border-bottom:1px solid var(--hz-line);background:transparent!important;
+}
+html body.horizon.merchant-ui .layout>aside .sf-tools>:is(button,a.sf-radar){
+ display:flex!important;align-items:center;justify-content:center;gap:7px;
+ min-width:0!important;width:100%!important;max-width:none!important;
+ min-height:44px!important;height:44px!important;padding:0 6px!important;
+ border:1px solid var(--hz-line)!important;border-radius:10px!important;
+ background:var(--hz-soft)!important;color:var(--mn-ink)!important;box-shadow:none!important;
+ font-size:13px;font-weight:600;line-height:1;text-decoration:none;
+ transition:background-color .16s,color .16s,border-color .16s;
+}
+html body.horizon.merchant-ui .layout>aside .sf-tools>a.sf-radar>span{display:inline!important;white-space:nowrap}
+html body.horizon.merchant-ui .layout>aside .sf-tools> :is(button,a.sf-radar) svg{
+ width:19px!important;height:19px!important;flex:0 0 19px;margin:0!important;color:inherit!important
+}
+html body.horizon.merchant-ui .layout>aside .sf-tools> :is(button,a.sf-radar):hover{
+ background:var(--mn-hover)!important;color:var(--hz-text)!important;border-color:var(--hz-muted)!important
+}
+html body.horizon.merchant-ui .layout>aside nav.nav{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0;
+ padding:0!important;margin:0!important;
+ background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important
+}
+html body.horizon.merchant-ui .layout>aside .nav .nav-group{
+ display:block;background:transparent!important;box-shadow:none!important;color:var(--mn-caption)!important;
+ margin:16px 0 4px!important;padding:0 10px!important;border:0!important;
+ font:620 10.5px/1.45 HorizonGeist,system-ui,sans-serif;letter-spacing:.085em;text-transform:uppercase;
+ min-height:0;
+}
+html body.horizon.merchant-ui .layout>aside .nav .nav-group:first-child{margin-top:0!important}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item{
+ position:relative;display:grid!important;grid-template-columns:20px minmax(0,1fr);
+ align-items:center;justify-items:start;gap:12px;isolation:isolate;
+ width:100%;min-width:0;min-height:44px!important;height:auto;
+ padding:11px 10px!important;margin:0!important;border:1px solid transparent!important;
+ border-radius:10px!important;text-align:left;font:500 14px/1.4 HorizonGeist,system-ui,sans-serif;
+ color:var(--mn-ink)!important;background:transparent!important;box-shadow:none!important;
+ transform:none!important;transition:background-color .16s,color .16s,border-color .16s;
+}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item svg{
+ width:20px!important;height:20px!important;flex:none;margin:0!important;
+ color:var(--mn-icon)!important;stroke-width:1.7
+}
+html body.horizon.merchant-ui .layout>aside .nav .merchant-nav-label{
+ min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word
+}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item:hover{
+ color:var(--hz-text)!important;background:var(--mn-hover)!important
+}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item:hover svg{color:var(--hz-text)!important}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item[aria-current=page]{
+ background:var(--mn-active)!important;color:var(--hz-accent)!important;font-weight:650;
+ border-color:color-mix(in srgb,var(--hz-accent) 13%,transparent)!important;box-shadow:none!important
+}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item[aria-current=page] svg{color:var(--hz-accent)!important}
+html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item[aria-current=page]::before{
+ content:"";position:absolute;left:2px;top:12px;bottom:12px;width:3px;
+ background:var(--hz-accent);border-radius:4px;
+}
+html body.horizon.merchant-ui .layout>aside :is(.sf-tools>*,.nav button):focus-visible{
+ outline:2px solid var(--mn-ring)!important;outline-offset:-3px!important;
+}
+@container merchant-side (max-width:176px){
+ html body.horizon.merchant-ui .layout>aside .sf-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body.horizon.merchant-ui .layout>aside .sf-tools>a.sf-radar>span{display:none!important}
+ html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item{gap:8px;padding-inline:8px!important}
+ html body.horizon.merchant-ui .layout>aside .logo{font-size:17px;gap:6px;padding-inline:0}
+}
+@container merchant-side (max-width:96px){
+ html body.horizon.merchant-ui .layout>aside .logo{display:grid!important;place-items:center;gap:0;font-size:0!important;margin:0 0 12px!important;padding:0}
+ html body.horizon.merchant-ui .layout>aside .logo img{width:28px;height:32px}
+ html body.horizon.merchant-ui .layout>aside .logo span{display:none!important}
+ html body.horizon.merchant-ui .layout>aside .sf-tools{grid-template-columns:minmax(0,1fr)!important;gap:5px;padding-bottom:12px;margin-bottom:9px!important}
+ html body.horizon.merchant-ui .layout>aside .sf-tools>:is(button,a.sf-radar){width:44px!important;max-width:100%!important;margin:0 auto!important}
+ html body.horizon.merchant-ui .layout>aside .nav .nav-group{
+  height:1px;min-height:1px;font-size:0!important;line-height:0!important;padding:0!important;
+  border-top:1px solid var(--hz-line)!important;margin:8px 5px!important;
+ }
+ html body.horizon.merchant-ui .layout>aside .nav .nav-group:first-child{display:none}
+ html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item{grid-template-columns:1fr!important;justify-items:center;gap:0!important;padding:0!important;min-height:44px!important}
+ html body.horizon.merchant-ui .layout>aside .nav .merchant-nav-label{display:none!important}
+ html body.horizon.merchant-ui .layout>aside .nav button.merchant-nav-item[aria-current=page]::before{left:1px;top:10px;bottom:10px}
+}
+/* Same label alignment in the mobile More sheet, preserving the existing actions. */
+html body.horizon.merchant-ui dialog .nav{background:transparent!important;box-shadow:none!important}
+html body.horizon.merchant-ui dialog .nav .merchant-nav-item{
+ display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:center;min-height:44px;
+ transform:none!important;text-align:left
+}
+html body.horizon.merchant-ui dialog .nav .merchant-nav-label{display:block;white-space:normal;overflow-wrap:break-word}
+@media (prefers-reduced-motion:reduce){
+ html body.horizon.merchant-ui .layout>aside :is(.sf-tools>*,.nav button){transition:none!important}
+}

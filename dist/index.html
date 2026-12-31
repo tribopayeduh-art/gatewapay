@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d4510a"><link rel="manifest" href="/fuego.webmanifest"><link rel="apple-touch-icon" href="/fuego-icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fuego Pay</title>
+<script>
+window.initialMerchantRequest=fetch('/api/merchant/pix',{cache:'no-store',signal:AbortSignal.timeout?.(25000)}).catch(()=>null)
+</script>
+<link rel="icon" href="fuego-logo.png">
+<style>
+:root{--blue:#e96707;--ink:#211913;--muted:#675d55;--line:#eee6df;--ice:#fff0e4;--surface:#fefcfb}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fcc094;outline-offset:2px}button, input, select{border:1px solid var(--line);border-radius:12px;background:var(--sf-card-tone,white);padding:10px 15px}.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:650}.plain{border:0;background:none}.link{color:var(--blue);padding:4px}.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}.logo svg{width:24px;height:33px;color:var(--blue)}.icon{height:19px;width:19px;vertical-align:middle;flex:none}.layout{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100dvh}aside{border-right:1px solid var(--line);padding:27px 14px;background:var(--sf-card-tone,#fdfbfa)}aside .logo{margin:0 12px 27px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:15px;text-align:left;padding:13px 14px}.nav button[aria-current],.tabs button[aria-current]{color:var(--blue)}.nav button[aria-current]{background:var(--sf-soft-tone,#fbf2eb)}
+main{padding:30px 28px 24px;width:100%;max-width:1500px;margin:auto auto 0;margin-top:0}.heading,.chart-head,.section-head,.mobile-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.heading{margin-bottom:30px}.actions{display:flex;gap:10px;flex:none}.actions button{display:flex;align-items:center;gap:7px}h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.55px}p{color:var(--muted);margin-top:6px}
+.panel,.stat{border:1px solid var(--line);border-radius:17px;background:var(--surface)}.metrics{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:14px;min-width:0}.stat i{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--ice);color:var(--blue);margin-bottom:9px}.stat strong{display:block;font-size:18px;margin-top:4px;white-space:nowrap}.stat span{font-size:13px}.balance{padding:23px 19px}.balance i{float:right;width:46px;height:46px}.balance strong{font-size:clamp(25px,3vw,40px);letter-spacing:-1px;margin-top:10px}.chart{padding:16px 18px 12px;margin-bottom:18px}.chart-total{font-size:25px;font-weight:750;letter-spacing:-.6px}.chart-sub{display:flex;align-items:center;gap:8px;margin-top:8px}.chart-sub small{color:var(--muted)}.positive,.badge{display:inline-block;background:var(--sf-soft-tone,#d6f7e5);color:var(--sf-ink-tone,#085231);padding:4px 9px;border-radius:20px;font-size:12px;white-space:nowrap}.badge.pending{background:var(--sf-card-tone,#fff0ce);color:#805000}.segments{display:flex;border:1px solid var(--line);border-radius:12px;padding:2px}.segments button{white-space:nowrap;padding:7px 12px;border:0;background:none}.segments button[aria-pressed=true]{background:var(--blue);color:white}.plot{display:grid;grid-template-columns:58px 1fr;gap:8px;margin-top:15px}.scale{display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:var(--muted);font-size:12px;padding-bottom:21px}.chart-picture{min-width:0}.chart svg{display:block;width:100%;height:clamp(145px,19vh,240px);overflow:visible}.dates{display:flex;justify-content:space-between;padding-top:6px;color:var(--muted);font-size:12px}
+.transactions{overflow:hidden}.section-head{padding:12px 17px}.row{width:100%;display:grid;grid-template-columns:1.1fr 1.5fr 1fr .95fr .8fr;text-align:left;align-items:center;gap:12px;padding:10px 17px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:13px}.row:hover:not(.table-head){background:var(--ice)}.row .icon{color:var(--muted);margin-right:5px}.table-head{color:var(--muted);border:0}.row small{display:none}.row time{font-variant-numeric:tabular-nums}@media(max-width:760px){.row time{display:none}}.mobile-head,.tabs{display:none}.content-panel{padding:20px;margin-bottom:16px}.content-panel button{margin-top:12px}.search{width:min(100%,360px);margin:0 0 15px}
+dialog{border:1px solid var(--line);border-radius:22px;padding:24px;width:min(460px,calc(100% - 28px));color:var(--ink);max-height:90dvh;overflow:auto}dialog[open]{animation:appear .2s ease-out}dialog::backdrop{background:#21191399}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}.close{padding:4px 9px;font-size:20px}.handle{display:none}label{display:grid;gap:5px;margin:14px 0}label input,label select{width:100%;min-height:45px}label .amount{font-size:25px;font-weight:750}.full{width:100%;margin-top:9px;min-height:45px}.toast{position:fixed;z-index:3;right:18px;bottom:18px;padding:12px 17px;border-radius:12px;background:var(--ink);color:white}.toast[hidden]{display:none}body:has(dialog[open]){overflow:hidden}@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:1050px) and (min-width:761px){.layout{grid-template-columns:174px 1fr}main{padding:25px 16px}.logo{font-size:17px}.stat strong{font-size:15px}.balance strong{font-size:27px}.stat{padding:11px}.heading p{max-width:300px}}
+@media(max-width:760px){.layout{display:block}aside,.heading .actions,.heading .desktop-copy{display:none}main{padding:13px 15px calc(78px + env(safe-area-inset-bottom));max-width:580px}.mobile-head{display:flex;padding:14px 4px 22px}.mobile-head button{padding:7px}.heading{margin-bottom:16px}h1{font-size:25px}h2{font-size:17px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}.balance{grid-column:1/-1}.balance strong{font-size:30px}.stat:not(.balance){padding:9px}.stat:not(.balance) strong{font-size:clamp(10px,3.25vw,15px)}.stat span{font-size:11px}.stat i{width:29px;height:29px}.balance i{width:40px;height:40px}.chart{padding:12px}.chart-total{font-size:20px}.chart-sub small,.segments,.scale,.dates{display:none}.plot{display:block;margin-top:10px}.chart svg{height:92px}.section-head{padding:12px}.table-head,.row>time,.row>.method{display:none}.row{grid-template-columns:1fr auto;gap:3px 9px;padding:9px 12px}.row .description{grid-row:span 2;display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center}.row .description .icon{grid-row:span 2;color:var(--blue)}.row small{display:block;color:var(--muted);margin-top:3px}.row .value,.row .status{text-align:right}.recent .row:nth-of-type(n+3){display:none}.tabs{position:fixed;z-index:2;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf-card-tone,#fdfbfa);border-top:1px solid var(--line);padding:4px 10px calc(7px + env(safe-area-inset-bottom))}.tabs button{display:grid;justify-items:center;gap:4px;padding:6px 0;font-size:11px}.toast{bottom:76px}dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:10px 19px calc(24px + env(safe-area-inset-bottom));max-height:91dvh}dialog[open]{animation:sheet .24s ease-out}.handle{display:block;width:38px;height:4px;border-radius:4px;background:#c0b8b1;margin:0 auto 13px}.dialog-head{margin-bottom:10px}@keyframes sheet{from{transform:translateY(100%)}}}
+@media(min-width:761px){.mobile-copy,.description .icon{display:none}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media(max-width:760px){.heading .merchant-charge-action{display:flex;margin-top:12px}}
+</style>
+<link rel="stylesheet" href="product.css?v=13">
+<link rel="stylesheet" href="/loading.css?v=13">
+<link rel="stylesheet" href="/responsive.css?v=13">
+<noscript><style>#app-loading{display:none}</style></noscript>
+<link rel="stylesheet" href="/studio.css?v=13">
+<link rel="stylesheet" href="/mode.css?v=13"><script src="/mode.js?v=8"></script><link rel="stylesheet" href="/pulse.css?v=15"><link rel="stylesheet" href="/design.css?v=30"><script type="module" src="/sf3-desk.js?v=31"></script><link rel="stylesheet" href="/workspace.css?v=14"><style>
+@media(max-width:760px){
+ body.merchant-ui #merchant-dock.tabs{
+  --inactive:#5f564f;
+  background:white!important;border:1px solid #261e1712!important;
+  box-shadow:0 5px 20px #34281f20,0 1px 4px #34281f0a;
+  border-radius:99px;padding:5px;gap:0;isolation:isolate;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:472px;
+  grid-template-columns:repeat(4,minmax(0,1fr))
+ }
+ html.night body.merchant-ui #merchant-dock.tabs{
+  --inactive:#dbd5d0;background:#141311!important;border-color:#ffffff20!important;box-shadow:0 6px 20px #0006
+ }
+ #merchant-dock::before{
+  content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(25% - 2.5px);
+  background:linear-gradient(155deg,#e96407,#e56507 65%,#c35809);
+  border-radius:99px;box-shadow:inset 0 1px 0 #ffffff40;
+  transform:translateX(var(--offset,0%));pointer-events:none
+ }
+ body.merchant-ui #merchant-dock.tabs button.plain{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:0;min-width:0;height:50px;background:transparent!important;border:none!important;
+  border-radius:99px;box-shadow:none!important;color:var(--inactive)!important;font:600 12px/15px Inter,system-ui,sans-serif
+ }
+ body.merchant-ui #merchant-dock.tabs button[aria-current]{color:white!important}
+ #merchant-dock button .icon{width:21px;height:21px;color:inherit!important}
+ #merchant-dock button:first-child[aria-current] svg,#merchant-dock button:last-child svg{fill:currentColor}
+ #merchant-dock button:focus-visible{outline:2px solid #fbb07c;outline-offset:-2px}
+ body.merchant-ui main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ body:not(.sf-still) #merchant-dock::before{transition:transform .25s cubic-bezier(.22,.75,.24,1)}
+ body:not(.sf-still) #merchant-dock button:active svg{transform:scale(.9)}
+}
+</style>
+<link rel="stylesheet" href="/fuego-v2.css?v=6"><link rel="stylesheet" href="/horizon.css?v=4"><link rel="stylesheet" href="/internal-transfer.css?v=1"><link rel="stylesheet" href="/transaction-detail.css?v=1"><link rel="stylesheet" href="/wallet-layout.css?v=1"><link rel="stylesheet" href="/crypto-withdrawals.css?v=5"><link rel="stylesheet" href="/merchant-nav.css?v=1"><link rel="stylesheet" href="/merchant-cases.css?v=1"><body class="merchant-ui horizon sf-waiting" data-account-scope="">
+<div id="app-loading" class="app-loading app-loading-overlay" role="status">
+ <img src="/fuego-logo.png" width="49" height="58" alt="" fetchpriority="high">
+ <span>Carregando seu painel</span>
+</div>
+<script>
+function finishAppLoading(){
+ const splash=document.getElementById('app-loading')
+ if(!splash)return
+ splash.remove()
+ document.querySelectorAll('[data-app-loading-inert]').forEach(surface=>{
+  surface.inert=false
+  surface.removeAttribute('data-app-loading-inert')
+ })
+}
+window.setTimeout(finishAppLoading,4500)
+</script>
+<div class="layout">
+<aside><div class="logo"></div><div class="sf-tools"><a class="sf-radar" aria-label="Radar de vendas" href="/radar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Radar</span></a><button class="sf-mode" type="button" aria-label="Tema"></button></div><nav class="nav" aria-label="Menu principal"></nav></aside>
+<main><header class="mobile-head"><div class="logo"></div><div class="sf-tools"><a class="sf-radar" aria-label="Radar de vendas" href="/radar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Radar</span></a><button class="sf-mode" type="button" aria-label="Tema"></button></div><button class="plain" data-action="notices" aria-label="Notificações"></button></header><div id="page"></div></main>
+</div>
+<nav id="merchant-dock" class="tabs" aria-label="Menu mobile"></nav>
+<dialog id="merchant-dialog" aria-labelledby="dialog-title"><div class="handle"></div><div class="dialog-head"><h2 id="dialog-title"></h2><button class="plain close" data-action="close" aria-label="Fechar">×</button></div><div id="dialog-content"></div></dialog>
+<div class="toast" role="status" hidden></div>
+<script>
+document.querySelectorAll('.layout,.tabs').forEach(surface=>{
+ surface.inert=true
+ surface.setAttribute('data-app-loading-inert','')
+})
+</script>
+<script>
+const glyphs={
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9"/><circle cx="10" cy="7" r="4"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/>',
+refund:'<path d="m9 10-5-5 5-5" transform="translate(0 4)"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
+arrows:'<path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>',
+bill:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 4h8m-8 4h5"/>',
+cart:'<path d="M2 4h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h5"/>',
+bars:'<rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/>',
+gear:'<path d="m9 3 1 3h4l1-3 4 2-1 3 2 3 3 1-1 4h-3l-2 3v3h-5l-1-3-3-1-3 1-2-4 2-2v-3L3 8l2-4z"/><circle cx="12" cy="12" r="3"/>',
+bell:'<path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zm5 3h4"/>',
+trend:'<path d="m3 18 6-7 4 3 7-9m-5 0h5v5"/>',
+tag:'<path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1"/>',
+layers:'<path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5M3 16l9 5 9-5"/>',
+pix:'<path d="m12 2 4 4-4 4-4-4zm6 6 4 4-4 4-4-4zM6 8l4 4-4 4-4-4zm6 6 4 4-4 4-4-4z" fill="currentColor"/>',
+card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-14 5h4"/>',
+more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+check:'<path d="m5 12 4 4L19 6"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+key:'<circle cx="15.5" cy="8.5" r="4.5"/><path d="m12.4 11.6-8.4 8.4H2v-4l8.1-8.1"/>',
+chevron:'<path d="m9 6 6 6-6 6"/>',
+search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+shield:'<path d="m12 3 8 3v5c0 4-3 8-8 10-5-2-8-6-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+bank:'<path d="m2 8 10-5 10 5zM4 20h16M2 22h20M6 10v8m6-8v8m6-8v8"/>',
+trophy:'<path d="M8 21h8m-4-4v4M7 4h10v7a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/>',
+headset:'<path d="M3 13v-2a9 9 0 0 1 18 0v4a5 5 0 0 1-5 5h-3M3 12h3v6H3zm15 0h3v6h-3z"/>',
+out:'<path d="M10 4H5v16h5m1-8h10m-4-4 4 4-4 4"/>'
+}
+const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[name]+'</svg>'
+document.querySelectorAll('.logo').forEach(node=>node.innerHTML='<svg viewBox="0 0 80 108" aria-hidden="true"><path fill="currentColor" d="M5 29 73 2 66 26 32 39 5 48ZM5 52l28-11 42 16-39 15ZM12 80 78 59 69 85 4 107Z"/></svg>Fuego Pay')
+document.querySelector('[data-action="notices"]').innerHTML=icon('bell')
+const pages={'Visão geral':'home','Transações':'arrows','Cobranças':'bill','Checkout':'cart','Carteira':'wallet','Relatórios':'bars','Configurações':'gear'}
+const seed=[]
+const accountScope=document.body.dataset.accountScope
+const storageKey=key=>'fuego-account:'+accountScope+':'+key
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(storageKey(key)))??fallback}catch{return fallback}}
+let charges=[]
+let withdrawals=[]
+let preferences=load('fuego-preferences',{name:'Minha loja',email:'',checkout:'Minha loja'})
+let page='Visão geral',toastTimer
+const money=value=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value)
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const now=()=>new Intl.DateTimeFormat('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())
+let financials=null
+const emptyFinancials={pending_cents:0,pending_count:0,paid_count:0}
+const figures=()=>financials??emptyFinancials
+const available=()=>(figures().available_cents??0)/100
+const accountBalance=()=>(figures().balance_cents??figures().available_cents??0)/100
+const balanceLabel=()=>accountBalance()<0?'Saldo da conta':'Saldo disponível'
+const debtNotice=()=>accountBalance()<0?'<small class="wallet-debt-note">Saldo disponível para saque e transferência: R$ 0,00. Novos créditos reduzem o débito.</small>':''
+const liveMoney=value=>financials?money(value):'—'
+
+const button=(label,action,style='',symbol='')=>'<button class="'+style+'" data-action="'+action+'">'+(symbol?icon(symbol):'')+label+'</button>'
+const panel=(title,html)=>'<section class="panel content-panel"><h2>'+title+'</h2>'+html+'</section>'
+const amountInput=(value='')=>'<label>Valor<input class="amount" name="amount" inputmode="decimal" placeholder="R$ 0,00" value="'+value+'" required></label>'
+const actionButtons=()=>['Visão geral','Cobranças','Carteira'].includes(page)?'':'<div class="actions">'+button('Criar cobrança','charge','primary','plus')+'</div>'
+let balanceHidden=false
+function balanceCard(mobileOverview=false){
+ const overview=page==='Visão geral'
+ const featured=mobileOverview||page==='Carteira'
+ return '<div class="stat balance'+(featured?' mobile-balance':'')+'"><i>'+icon('wallet')+'</i><span>'+balanceLabel()+'</span>'+
+  '<strong data-balance-value '+(accountBalance()<0?'class="wallet-negative-value"':'')+'>'+(overview&&balanceHidden?'••••••':liveMoney(accountBalance()))+'</strong>'+(balanceHidden?debtNotice().replace('<small ','<small hidden '):debtNotice())+
+  (overview?'<button type="button" class="balance-visibility" data-action="toggle-balance" aria-label="'+(balanceHidden?'Mostrar saldo':'Ocultar saldo')+'" aria-pressed="'+balanceHidden+'">'+icon('eye')+'</button><div class="horizon-balance-footer"><span>'+(accountBalance()<0?'Sem saldo para saque':'Disponível para saque')+'</span>'+button('Sacar','withdraw','primary','out')+'</div>':'')+'</div>'
+}
+function conversionText(){
+ if(!financials)return '—'
+ const {paid_count,pending_count}=figures()
+ const total=paid_count+pending_count
+ return new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1}).format(total?paid_count/total:0)
+}
+function merchantFinancialSummary(){
+ const {paid_count,pending_count}=figures()
+ const count=value=>financials?value.toLocaleString('pt-BR'):'—'
+ const metrics=[
+  ['Pix aprovados',liveMoney((financials?.paid_cents??0)/100),'grid',count(paid_count)],
+  ['Pix pendentes',financials?.pending_gross_cents==null?'—':money(financials.pending_gross_cents/100),'clock',count(pending_count)],
+  ['Taxa de aprovação',conversionText(),'shield']
+ ]
+ return (page==='Visão geral'?'<div class="mobile-overview-balance">'+balanceCard(true)+button('Criar cobrança','charge','primary mobile-feature-action','pix')+'</div>':'')+
+  '<section aria-labelledby="merchant-financial-title"><h2 id="merchant-financial-title">Resumo financeiro</h2>'+
+  '<div class="metrics merchant-summary-metrics">'+balanceCard()+metrics.map(([title,value,symbol,n],index)=>'<div class="stat horizon-metric horizon-metric-'+index+'"><i>'+icon(symbol)+'</i><span>'+title+'</span><strong>'+value+'</strong>'+(n?'<small>'+n+' Pix</small>':'')+'</div>').join('')+'</div>'+
+  '<p>Taxa de aprovação = Pix aprovados ÷ (Pix aprovados + Pix pendentes em aberto).</p></section>'
+}
+function walletSummary(){
+ const f=figures()
+ const pending=financials&&Number.isSafeInteger(f.pending_cents)?money(f.pending_cents/100):'—'
+ const adjustment=financials&&Number.isSafeInteger(f.adjustment_cents)?money(f.adjustment_cents/100):'—'
+ const count=financials&&Number.isSafeInteger(f.pending_count)?f.pending_count.toLocaleString('pt-BR')+' '+(f.pending_count===1?'Pix pendente':'Pix pendentes'):''
+ return '<section class="wallet-overview" aria-label="Resumo da carteira">'+
+  '<div class="panel wallet-metric wallet-featured"><div class="wallet-metric-head"><span>'+balanceLabel()+'</span><span class="wallet-metric-icon">'+icon('wallet')+'</span></div><strong data-balance-value '+(accountBalance()<0?'class="wallet-negative-value"':'')+'>'+liveMoney(accountBalance())+'</strong>'+debtNotice()+'<div class="wallet-balance-actions">'+button('Saque Pix','withdraw','primary','out')+button('Saque cripto','crypto-withdraw-open','crypto-withdraw-button','wallet')+'</div></div>'+
+  '<div class="panel wallet-metric"><div class="wallet-metric-head"><span>Pix a receber</span><span class="wallet-metric-icon">'+icon('clock')+'</span></div><strong>'+pending+'</strong>'+(count?'<small>'+count+'</small>':'')+'</div>'+
+  '<div class="panel wallet-metric"><div class="wallet-metric-head"><span>Ajustes administrativos</span><span class="wallet-metric-icon">'+icon('arrows')+'</span></div><strong>'+adjustment+'</strong><small>Créditos e débitos administrativos</small></div></section>'
+}
+function transactionRows(items){
+ const listOnly=page==='Transações'
+ return items.length?items.map((item,index)=>{
+  const [date,description,method,value,status]=item
+  const symbol=method==='Pix'?'pix':method==='Cartão'?'card':'out'
+  const approved=['Pago','Paga · manual'].includes(status)
+  const pending=status.startsWith('Pendente')||['Em processamento','Aguardando aprovação','Em análise','Em conferência'].includes(status)
+  const wallet=page==='Carteira'
+  const mobileStatus=listOnly?status:approved?'Aprovado':status
+  const mobileIcon=wallet?'bank':approved?'check':pending?'clock':symbol
+  const walletState=approved?'paid':pending?'pending':['Recusado','Falhou'].includes(status)?'failed':'neutral'
+  const walletBadge='<span class="wallet-state" data-state="'+walletState+'">'+escapeHtml(status)+'</span>'
+  const tag=listOnly?'div':'button'
+  const attributes=listOnly?'class="row transaction-list-row"':'class="row" data-row="'+index+'"'
+  return '<'+tag+' '+attributes+'><time>'+escapeHtml(date)+'</time><span class="description">'+icon(symbol)+'<span>'+escapeHtml(description)+'</span><small>'+escapeHtml(method)+' · '+escapeHtml(date)+'</small></span><span class="method">'+icon(symbol)+escapeHtml(method)+'</span><span class="value">'+money(value)+'</span><span class="status">'+(wallet?walletBadge:'<span class="badge '+(status==='Pago'?'':'pending')+'">'+escapeHtml(status)+'</span>')+'</span><span class="mobile-row-icon '+(wallet?'':approved?'row-approved':pending?'row-pending':'')+'">'+icon(mobileIcon)+'</span><span class="mobile-row-detail"><strong>'+escapeHtml(wallet?'Saque via Pix':description)+'</strong><small>'+(page==='Visão geral'?money(value):escapeHtml(date))+'</small></span><span class="mobile-row-end">'+(page==='Visão geral'?'<span class="mobile-status '+(approved?'row-approved':pending?'row-pending':'')+'">'+escapeHtml(mobileStatus)+'</span>':'<strong>'+money(value)+'</strong>'+(wallet?walletBadge:'<span class="visually-hidden">'+escapeHtml(mobileStatus)+'</span>'))+(listOnly?'':icon('chevron'))+'</span></'+tag+'>'
+ }).join(''):'<div class="sf-blank">'+icon('bill')+'<div><strong>'+(page==='Carteira'?'Nenhum saque registrado':'Nenhum registro encontrado')+'</strong><p>'+(page==='Carteira'?'Os saques solicitados aparecerão aqui.':'Confira o período e os filtros ou aguarde uma movimentação.')+'</p></div></div>'
+}
+let visibleRows=[]
+function table(title,items,recent=false){
+ visibleRows=items
+ return '<section class="panel transactions '+(recent?'recent':'')+'"><div class="section-head"><h2>'+title+'</h2>'+(recent?button('Ver todas →','all','plain link'):'')+'</div>'+((page!=='Carteira'||items.length)?'<div class="row table-head"><span>Data e hora</span><span>Descrição</span><span>Método</span><span>Valor</span><span>Status</span></div>':'')+'<div id="rows">'+transactionRows(items)+'</div></section>'
+}
+function render(){
+ const nav=(label,symbol,target=label)=>'<button class="plain" data-page="'+target+'" '+(page===target?'aria-current="page"':'')+'>'+icon(symbol)+label+'</button>'
+ document.querySelector('.nav').innerHTML=Object.entries(pages).map(([label,symbol])=>nav(label,symbol)).join('')
+ const dock=document.getElementById('merchant-dock')
+ if(!dock.children.length)dock.innerHTML=nav('Início','home','Visão geral')+nav('Vendas','grid','Transações')+nav('Carteira','wallet')+button('Mais','more','plain','more')
+ const tabIndex=['Visão geral','Transações','Carteira',page].indexOf(page)
+ dock.style.setProperty('--offset',tabIndex*100+'%')
+ Array.from(dock.children).forEach((tab,i)=>{
+  if(i===tabIndex)tab.setAttribute('aria-current','page')
+  else tab.removeAttribute('aria-current')
+ })
+ let content=''
+ if(page==='Visão geral')content=merchantFinancialSummary()+table('Vendas recentes',[...charges,...seed].slice(0,5),true)
+ if(page==='Transações')content='<input class="search" type="search" placeholder="Buscar transações" aria-label="Buscar transações">'+table('Todas as transações',[...charges,...seed])
+ if(page==='Cobranças')content=panel('Nova cobrança','<p>Crie uma cobrança Pix para receber de seus clientes.</p>'+button('Criar cobrança','charge','primary','plus'))+table('Histórico de cobranças e comprovantes',charges)
+ if(page==='Checkout')content=panel('Aparência do checkout','<form data-form="checkout"><label>Nome exibido<input name="name" required value="'+escapeHtml(preferences.checkout)+'"></label><button class="primary">Salvar</button></form>'+button('Ver prévia','preview'))
+ if(page==='Carteira')content=walletSummary()+'<div class="wallet-tools" aria-label="Operações da carteira"></div>'+table('Histórico de saques',withdrawals.map(entry=>[saleDate(entry.created_at),'Saque '+entry.destination,'Pix',entry.amount_cents/100,withdrawalStatus(entry.status),entry.id]))
+ if(page==='Relatórios')content=merchantFinancialSummary()+panel('Exportação','<p>Baixe as transações em CSV.</p>'+button('Exportar CSV','export','primary'))
+ if(page==='Configurações')content=panel('Dados da loja','<form data-form="settings"><label>Nome da loja<input name="name" required value="'+escapeHtml(preferences.name)+'"></label><label>E-mail<input type="email" name="email" value="'+escapeHtml(preferences.email)+'"></label><button class="primary">Salvar alterações</button></form>')
+ const host=document.querySelector('#page')
+ host.dataset.screen=({'Visão geral':'overview','Transações':'sales','Carteira':'wallet'})[page]??''
+ host.innerHTML='<div class="heading"><div><h1>'+(page==='Transações'?'<span class="desktop-sales-title">Transações</span><span class="mobile-sales-title">Vendas</span>':page)+'</h1>'+(page==='Visão geral'?'<p class="desktop-copy">Acompanhe seus recebimentos, transações e saldo da sua conta.</p><p class="mobile-copy">Acompanhe seus recebimentos e saldo.</p>':'')+'</div>'+actionButtons()+'</div>'+content
+}
+const dialog=document.querySelector('dialog')
+function show(title,html){
+ dialog.classList.toggle('crypto-payout-dialog',title==='Saque em cripto'||title==='Revisar saque em cripto')
+ document.querySelector('#dialog-title').textContent=title
+ document.querySelector('#dialog-content').innerHTML=html
+ if(!dialog.open)dialog.showModal()
+}
+function navigate(target){
+ if(dialog.open)dialog.close()
+ const move=target!==page
+ page=target
+ render()
+ if(move&&!document.body.classList.contains('sf-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.querySelector('#page').animate([{opacity:.6,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:190,easing:'ease-out'})
+ }
+ document.querySelector('.layout>main')?.scrollTo(0,0)
+ window.scrollTo(0,0)
+}
+function notify(message){
+ if(window.sfToast&&!document.querySelector("dialog[open]"))return window.sfToast(message)
+ const toast=document.querySelector('.toast')
+ toast.textContent=message
+ toast.hidden=false
+ clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>toast.hidden=true,3000)
+}
+const actions={
+ charge:()=>show('Criar cobrança','<form data-form="charge">'+amountInput('R$ 149,90')+'<label>Método<select name="method"><option>Pix</option><option>Cartão</option></select></label><label>Descrição<input name="description" placeholder="Ex.: Pedido #7842" maxlength="100" required></label><button class="primary full">Gerar Pix</button></form>'),
+ withdraw:()=>show('Sacar','<form data-form="withdraw"><p>Saldo disponível '+money(available())+'</p>'+amountInput()+'<label>Chave Pix de teste<input name="key" placeholder="Ex.: conta@exemplo.com" required></label><button class="primary full">Simular saque</button></form>'),
+ close:()=>dialog.close(),
+ all:()=>navigate('Transações'),
+ more:()=>show('Mais','<div class="nav">'+Object.entries(pages).slice(2).map(([label,symbol])=>'<button class="plain" data-page="'+label+'">'+icon(symbol)+label+'</button>').join('')+button('Criar cobrança','charge','primary','plus')+'</div>'),
+ notices:()=>show('Notificações','<p>Você está em dia. Nenhuma notificação nova.</p>'),
+ preview:()=>show('Prévia do checkout','<p>'+escapeHtml(preferences.checkout)+'</p><h2 style="margin:14px 0">'+money(149.90)+'</h2>'+button('Pagar com Pix','checkout-demo','primary full')),
+ 'checkout-demo':()=>show('Pix de demonstração','<p>Prévia do pagamento de '+money(149.90)+'. A cobrança de teste não movimenta dinheiro.</p>'),
+ export:()=>{
+  const csv=[['Data','Descrição','Método','Valor','Status'],...(page==='Transações'?txItems():[...charges,...seed])].map(row=>row.slice(0,5).map(value=>'"'+String(value).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n')
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}))
+  const link=document.createElement('a')
+  link.href=url
+  link.download='fuego-transacoes.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }
+}
+document.addEventListener('click',event=>{
+ const control=event.target.closest('button')
+ if(!control){
+  if(event.target===dialog){
+   const bounds=dialog.getBoundingClientRect()
+   if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close()
+  }
+  return
+ }
+ const {action,page:target,row}=control.dataset
+ if(control.closest('#merchant-dock') && event.isTrusted && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('sf-still')){
+  try{navigator.vibrate?.(8)}catch{}
+ }
+ if(action)actions[action]()
+ if(target)navigate(target)
+ if(row!==undefined&&page!=='Transações'){
+  const [date,description,method,value,status]=visibleRows[Number(row)]
+  show('Detalhes da transação','<h2>'+escapeHtml(description)+'</h2><p>'+escapeHtml(date)+' · '+escapeHtml(method)+'</p><p>'+money(value)+' · '+escapeHtml(status)+'</p>')
+ }
+})
+document.addEventListener('input',event=>{
+ if(!event.target.matches('.search'))return
+ const query=event.target.value.toLowerCase()
+ visibleRows=[...charges,...seed].filter(row=>row.join(' ').toLowerCase().includes(query))
+ document.querySelector('#rows').innerHTML=transactionRows(visibleRows)
+})
+document.addEventListener('change',event=>{
+ if(event.target.name==='method')event.target.form.querySelector('button').textContent=event.target.value==='Pix'?'Gerar Pix':'Criar cobrança'
+})
+document.addEventListener('submit',event=>{
+ event.preventDefault()
+ const form=event.target, data=new FormData(form), kind=form.dataset.form
+ if(kind==='settings'||kind==='checkout'){
+  const name=String(data.get('name')).trim()
+  if(!name){notify('Digite um nome válido.');return}
+  if(kind==='settings'){preferences.name=name;preferences.email=data.get('email')}
+  else preferences.checkout=name
+  localStorage.setItem(storageKey('fuego-preferences'),JSON.stringify(preferences))
+  render()
+  notify('Alterações salvas.')
+  return
+ }
+ const raw=String(data.get('amount')).replace(/R\$|\s/g,'')
+ const normalized=raw.includes(',')?raw.replaceAll('.','').replace(',','.'):raw
+ const amount=Math.round(Number(normalized)*100)/100
+ if(!/^\d+(\.\d{1,2})?$/.test(normalized)||!Number.isFinite(amount)||amount<=0){
+  show('Confira o valor','<p>Informe um valor maior que zero, com até duas casas decimais.</p>'+button('Voltar',kind,'primary full'))
+  return
+ }
+ if(kind==='withdraw'){
+  if(amount>available()){show('Saldo insuficiente','<p>Saldo disponível '+money(available())+'</p>'+button('Voltar','withdraw','primary full'));return}
+  withdrawals.unshift({date:now(),amount})
+  localStorage.setItem(storageKey('fuego-withdrawals'),JSON.stringify(withdrawals))
+  render()
+  show('Saque simulado','<p>Solicitação de '+money(amount)+' registrada para demonstração.</p>'+button('Concluir','close','primary full'))
+  return
+ }
+ const description=String(data.get('description')).trim()
+ if(!description){form.elements.description.focus();form.elements.description.value='';form.elements.description.reportValidity();return}
+ charges.unshift([now(),description,data.get('method'),amount,'Pendente'])
+ localStorage.setItem(storageKey('fuego-charges'),JSON.stringify(charges))
+ render()
+ show('Cobrança criada','<h2>'+money(amount)+'</h2><p>'+escapeHtml(description)+' · '+escapeHtml(data.get('method'))+'</p><p>Cobrança de demonstração registrada como pendente.</p>'+button('Concluir','close','primary full'))
+})
+render()
+</script>
+<script src="product.js?v=23"></script><script src="/merchant-cases.js?v=1" defer></script>
+<script src="refinement.js?v=12"></script>
+<script src="fuego-qr.js"></script>
+<script src="/transaction-detail.js?v=2"></script><script src="live-pix.js?v=41"></script>
+<script src="/merchant-support.js"></script>
+<script src="/connections.js?v=1"></script>
+<script src="/studio.js?v=16"></script>
+<script src="/internal-transfer.js?v=3"></script><script src="/crypto-jsqr.js?v=1"></script><script src="/crypto-withdrawals.js?v=4"></script><script defer src="/passkeys.js?v=1"></script><script defer src="/security.js?v=2"></script><script defer src="/globe.js?v=5"></script><script defer src="/pulse.js?v=7"></script><script defer src="/manager.js?v=1"></script></body>
+</html>

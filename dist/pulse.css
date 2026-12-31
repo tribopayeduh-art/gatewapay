@@ -1,0 +1,243 @@
+:root{--pl-base:#fff;--pl-card:#fff;--pl-soft:#fff2e7;--pl-line:#efe9e4;--pl-ink:#21150e;--pl-dim:#675d55;--pl-accent:#d4510a;--pl-green:#069675;--pl-shadow:0 3px 6px #21150e08,0 14px 35px -13px #21150e20}
+html.night{--pl-base:#141310;--pl-card:#201e1c;--pl-soft:#322e2b;--pl-line:#3b3734;--pl-ink:#faf8f6;--pl-dim:#bbb5b1;--pl-accent:#f2cfb2;--pl-green:#57e4b5;--pl-shadow:0 10px 26px #0002}
+html.night body:is(.admin-ui,.merchant-ui,.access-ui,.docs-ui,.pay,.admin-active),html.night body:is(.admin-ui,.merchant-ui) :is(main,#page,#admin,.layout),html.night body{background:var(--pl-base)!important;color:var(--pl-ink)!important}
+html.night body:is(.admin-ui,.merchant-ui,.access-ui,.docs-ui,.pay) :is(header,.card,.panel,.stat,.sheet,.console-header,.mobile-head,.tabs,.topbar,.admin-mobile-bar,.merchant-dashboard,.merchant-console-section,.preview-cluster,dialog,.access-content,.auth-form,.access-panel,.access-main,aside:not(.access-brand),.nav,table,td,tr,.row,.ring b,.admin-overview-metric,.nav-group,.gateway-metrics>div,.admin-overview,.workspace,.admin-rank,.admin-merchant-row,.table-toolbar,.data-card,.filters,.auth-card,.form-card,.merchant-settings-head,.dialog-head,.admin-table,.ticket,details,summary,[data-factor-settings],.mobile-overview-balance .balance,.mobile-head,.admin-nav),html.night body.pay main,html.night body.docs-ui main section,html.night body #factor-dialog,html.night body #merchant-settings,html.night body :is(.feature,.paycard,.receipt,.step,.tint,.sample,.extras section,.places,.metrics:not(.merchant-summary-metrics)){background:var(--pl-card)!important;border-color:var(--pl-line)!important;color:var(--pl-ink)!important}
+html.night body :is(.nav,aside:not(.access-brand),.nav-group,.topbar,.console-header,.mobile-head,.tabs){background:#191614!important}
+html.night body :is(.nav button,.tabs button,.stat span,.stat strong,.metric strong,.description,.srow,.sheet,.profile,.balance strong,.row time,.merchant-mobile,.overview-header,.mobile-copy,td,.nav-group,.mobile-head,.workspace,.field,.admin-volume,.sheet span,.volume,.table-toolbar,.chart-status,.admin-overview-metric strong,.admin-overview-metric small,.seg button,.mobile-balance span,.stat small,.tabbar){color:var(--pl-ink)!important}
+html.night body :is(.nav button,.tabs button):not([aria-current]){background:transparent!important;border-color:transparent!important;color:var(--pl-dim)!important}
+html.night body :is(.nav,.tabs) button[aria-current],html.night body :is(.seg button[aria-pressed=true],.sf-mode,.sf-radar,.icon-tile,.stat i,.plain:not([aria-current]),input:not([type=checkbox]),textarea,select,th){background:var(--pl-soft)!important;border-color:var(--pl-line)!important;color:var(--pl-accent)!important}
+html.night body :is(.nav,.tabs) button[aria-current]{box-shadow:inset 3px 0 var(--pl-accent)}
+html.night body :is(input:not([type=checkbox]),textarea,select){color:var(--pl-ink)!important}
+html.night body :is(.admin-overview-metric,.stat,.panel,.sheet,.card,.paycard,.feature){box-shadow:var(--pl-shadow)!important}
+html.night body :is(.primary,a.button.primary){background:#faeee4!important;color:#2e241b!important;box-shadow:0 5px 15px #0002}
+html.night body .primary :is(span,b,strong){color:inherit!important}
+html.night body .ring{background:conic-gradient(var(--pl-green) var(--rate),var(--pl-soft) 0)}
+html.night body .trend path[stroke="#d4510a"]{stroke:var(--pl-green)}
+html.night body :is(.nav button:hover,.row:hover,tbody tr:hover td){background:#312c29!important}
+html body .pulse{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(300px,1fr);gap:18px;margin:20px 0;min-width:0;text-align:left;font-family:Inter,system-ui}
+.pl-card{display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:var(--pl-card);border:1px solid var(--pl-line);border-radius:23px;padding:clamp(18px,1.65vw,28px);box-shadow:var(--pl-shadow);color:var(--pl-ink)}
+.pl-head,.pl-head>div,.pl-head a,.pl-axis{display:flex;align-items:center;justify-content:space-between;gap:6px}
+html body .pl-head h2{font:700 clamp(17px,1.4vw,21px)/1.2 Manrope,system-ui;letter-spacing:-.035em;margin:0;color:inherit}
+html body .pl-head button,html body .pl-head a,.sf-tools button:not(.sf-mode){border:1px solid var(--pl-line);border-radius:13px;width:auto;height:44px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--pl-soft);color:var(--pl-accent);padding:0 9px;cursor:pointer}
+.pl-total{font:700 clamp(30px,3vw,48px)/1.3 Manrope,system-ui;letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:8px}
+.pl-card small,.pl-axis,.pl-stats{font:400 12px/1.5 Inter,system-ui;color:var(--pl-dim)}
+.pl-bars{height:clamp(118px,11vw,188px);display:flex;gap:1%;align-items:end;margin:18px 0 6px;background:repeating-linear-gradient(transparent 0 39px,var(--pl-line) 39px 40px)}
+html body .pulse .pl-bars button,html.night body .pulse .pl-bars button:not(.primary){display:flex;align-items:end;border:0;background:none!important;min-width:0;width:auto;min-height:0;height:100%;padding:0;flex:1;box-shadow:none;overflow:visible;cursor:pointer}
+.pl-bars button span{width:100%;display:block;border-radius:5px 5px 2px 2px;background:var(--pl-green);min-height:2px;transition:height .4s ease-out}
+.pl-bars button.empty span{background:var(--pl-line)}
+.pl-bars button:is(:hover,:focus,.chosen) span{background:var(--pl-accent);box-shadow:0 0 16px #faa76b4d}
+.pl-hint{display:block;margin:9px 0}.pl-stats{display:grid;grid-template-columns:1fr 1.34fr .66fr;gap:8px;border-top:1px solid var(--pl-line);padding-top:15px}
+.pl-stats strong{display:block;font:700 clamp(16px,1.3vw,21px) Manrope,system-ui;color:var(--pl-ink);margin-top:4px;overflow-wrap:anywhere}
+html body .pl-globe,html body .world{background:radial-gradient(ellipse at center,#3c3835,#1d1b19 64%,#161412);color:#fff}
+.pl-globe canvas{width:min(100%,320px);aspect-ratio:1;display:block;touch-action:none;cursor:grab;margin:auto}
+.pl-globe small{color:#ded6d0}.pl-globe i,.pl-globe em{color:#faa66d;font-style:normal}.pl-globe em{color:#4cf2b5}
+.pl-city{text-align:center;margin:2px 0 12px;overflow-wrap:anywhere}
+html body .pl-globe .pl-head :is(a,button){background:#322e2a;color:#f7e2d0;text-decoration:none;font:700 12px Inter,system-ui;border-color:#49443f}
+body .pl-find{width:min(460px,94vw);padding:20px;border-radius:22px;border:1px solid var(--pl-line);margin:auto;max-height:85dvh}
+.pl-find input{margin:16px 0;font-size:16px;width:100%}.pl-options{max-height:50dvh;overflow:auto}.pl-options button{display:block;width:100%;text-align:left;min-height:46px;margin:5px 0}
+@keyframes pl-enter{from{opacity:0;transform:translateY(8px)}}@keyframes pl-grow{from{transform:scaleY(.04)}}@keyframes pl-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body :is(dialog[open],.pl-find[open],.pl-card,.access-content form){animation:pl-enter .26s ease-out}
+ .pl-bars span{animation:pl-grow .55s ease-out;transform-origin:bottom}
+ [data-refresh]:disabled svg{animation:pl-spin .9s linear infinite}
+ .nav button,.sf-radar,.pl-head a,.stat,.admin-overview-metric{transition:box-shadow .18s,transform .18s,background-color .18s}
+ .nav button:hover{transform:translateX(2px)}
+ @media(hover:hover){.admin-overview-metric:hover,.pl-head a:hover,.sf-radar:hover{transform:translateY(-2px)}}
+}
+@media(max-width:1030px){html body .pulse{grid-template-columns:1fr}.pl-globe canvas{width:min(100%,360px)}}
+@media(max-width:760px){html body .pulse{gap:14px;margin:15px 0}.pl-card{padding:16px;border-radius:21px}.pl-globe canvas{width:min(100%,310px)}.pl-head>div{gap:4px}.pl-head h2{max-width:66%}body.merchant-ui .mobile-head{gap:4px}body.merchant-ui .mobile-head .sf-tools button{min-width:42px;padding:0}.pl-card small,.pl-axis,.pl-stats{font-size:11px}.pl-total{font-size:32px}.pl-bars{height:122px}.pl-stats strong{font-size:16px}.pl-head a svg{width:14px}.tools{flex-wrap:wrap}}
+@media(min-width:761px) and (max-width:1220px){.sf-tools{flex-wrap:wrap}.sf-tools a span{display:none}}
+@media(orientation:landscape) and (max-height:520px){aside .sf-tools{flex-wrap:wrap;justify-content:center}.pl-globe canvas{width:220px}}
+@media(prefers-reduced-motion:no-preference){html body .pl-arrive{animation:pl-enter .22s ease-out}}
+@media(min-width:1240px){body.merchant-ui .layout>aside .sf-tools{gap:6px;flex-wrap:wrap}body.merchant-ui .layout>aside .sf-radar{padding-inline:8px}body.merchant-ui .layout>aside .sf-tools button{padding-inline:8px}}
+html.night body .pulse .pl-card button[data-spin],html.night body .pulse .pl-card button[data-mask],html.night body .pulse .pl-card button[data-refresh]{background:#322e2b!important;color:#f9ebdf!important}
+html.night body .pl-stats strong{color:#faf7f5!important}
+html.night body :is(.pulse,.world) .pl-globe small{color:#d2cac3!important}
+html.night body .pl-card .pl-bars button.empty span{background:#484441!important}
+html.night body .pl-card .pl-bars button:not(.empty) span{background:#57e4b5!important}
+html.night body .pl-card .pl-bars button:is(.chosen,:hover,:focus) span{background:#f4d8c2!important}
+html.night,html.night body,html.night body:is(.merchant-ui,.admin-ui,.admin-active,.access-ui,.docs-ui){
+ --sf-card-tone:#201e1c;--sf-soft-tone:#342f2b;--sf-edge-tone:#3b3734;--sf-ink-tone:#faf8f6;--sf-muted-tone:#beb7b2;--sf-accent-tone:#f1ceb2;--sf-warn-tone:#ffb598;--sf-good-tone:#57e4b5;
+ --surface:#201e1c;--panel:#201e1c;--admin-surface:#201e1c;--admin-canvas:#141310;--sf-canvas:#141310;--console-bg:#141310;--console-rail:#191614;--admin-edge:#3b3734;--line:#3b3734;--sf-border:#3b3734;--edge:#3b3734;--mist:#141310;--ice:#342f2b;--ink:#faf8f6;--navy:#faf8f6;--muted:#b7b0ab;--slate:#b7b0ab;--danger:#ff9c9c
+}
+html.night body :is(.app-loading,.app-loading-overlay,.mobile-overview-balance,.admin-overview,.workspace,.layout,.access-content,.access-panel,.access-shell,.auth-form){background:#141310!important}
+html.night body :is(.wallet-footer,.dialog-footer,.sheet-footer,.merchant-settings-body,.live-sale-list article,.summary,.admin-mobile-bar,.support-ticket,.notice-card,.auth-tabs,.filters,.merchant-preview,.ticket-list,.ticket-thread){background:#201e1c!important;color:#faf8f6!important}
+html.night body :is(.stat,.panel,.sheet,.card,dialog,form,table,.merchant-settings-body) :is(input:not([type=color],[type=checkbox],[type=radio]),textarea,select){background:#1d1b19!important;color:#faf8f6!important;border-color:#48423d!important}
+html.night body :is(input,textarea)::placeholder{color:#b5aca4!important}
+html.night body input:-webkit-autofill{-webkit-text-fill-color:#faf8f6!important;box-shadow:0 0 0 1000px #1d1b19 inset!important}
+html.night body :is(.admin-overview-metric,.mobile-balance,.stat.balance,.merchant-dashboard,.gateway-metrics>div) :is(strong,small,p,span){color:#f9f5f1!important}
+html.night body :is(.admin-overview-metric,.mobile-balance,.stat.balance,.merchant-dashboard,.gateway-metrics>div) :is(.icon-tile,i){background:#36302c!important;color:#f2cfb2!important}
+html.night body :is(.primary,button.primary,a.primary):not(:disabled),html.night body #factor-dialog button.primary{color:#fff!important;background:#d4510a!important;border-color:#d4510a!important}
+html.night body :is(.primary,button.primary,a.primary):not(:disabled) :is(span,b,strong,svg){color:inherit!important}
+html.night body :is(.success,.paid,.ok,.status-paid,.good){background:#14352e!important;color:#67e9bd!important}
+html.night body :is(.pending,.warn,.status-pending){color:#ffca82!important;background:#372b1a!important}
+html.night body :is(.qr,#qr,.factor-qr svg){background:#fff!important;color:#000!important}
+html.night body :is(.access-header,.mobile-head,.console-header,.topbar){background:#191614!important;border-color:#312e2b!important}
+html.night body .sf-sample{background:#141310}
+.sf-sample{width:100%;margin:18px auto;border:1px solid var(--pl-line);border-radius:19px;overflow:hidden;background:#faf7f5;height:510px;position:relative}
+.sf-sample iframe{border:0;display:block;width:980px;max-width:none;height:910px;transform-origin:top left}
+.sf-sample.compact{max-width:390px;height:770px}
+.sf-sample.compact iframe{width:100%;height:100%;transform:none}
+.designer .srow{flex-wrap:wrap}.designer .sheet{min-width:0}
+
+/* Merchant workspace — continuous chrome and a shared content grid */
+html body.merchant-ui .layout>main{
+ --merchant-inset:clamp(20px,2.25vw,52px);
+ width:100%!important;max-width:none!important;min-width:0;margin:0!important;
+ padding-top:0!important;padding-inline:0!important;
+}
+html body.merchant-ui .layout main #page{width:100%;min-width:0;max-width:none;margin:0;padding:22px var(--merchant-inset) 12px}
+html body.merchant-ui .layout main :is(.topbar,.mobile-head){
+ width:100%;max-width:none;margin:0!important;padding:10px var(--merchant-inset)!important;
+ border:0!important;border-bottom:1px solid var(--pl-line)!important;
+ background:var(--pl-card)!important;border-radius:0!important;box-shadow:none!important;
+ align-items:center;gap:6px;min-height:66px;
+}
+html body.merchant-ui .layout main :is(.topbar strong,.mobile-head .logo){
+ min-width:0;margin:0 auto 0 0!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis
+}
+html body.merchant-ui .layout main .mobile-head .sf-tools{display:flex;flex:none;margin:0;padding:0;gap:2px}
+html body.merchant-ui .layout main :is(.mobile-head,.topbar) :is(button,.sf-radar),
+html body.merchant-ui .layout aside .nav button:not([aria-current=page]){
+ background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--pl-dim)!important;
+ transition:background-color .16s,color .16s
+}
+html body.merchant-ui .layout aside .nav button[aria-current=page],
+html body.merchant-ui .layout aside .nav button:not([aria-current=page]):hover,
+html body.merchant-ui .layout main :is(.mobile-head,.topbar) :is(button,.sf-radar):hover{
+ background:var(--pl-soft)!important;color:var(--pl-accent)!important;box-shadow:none!important
+}
+html body.merchant-ui .layout aside .nav button[aria-current=page]{box-shadow:inset 3px 0 var(--pl-accent)!important}
+html body.merchant-ui .layout main .topbar button[data-action=profile]{border-color:var(--pl-line)!important}
+html body.merchant-ui #page .transactions.recent{
+ border:1px solid var(--pl-line)!important;border-radius:20px!important;
+ background:var(--pl-card)!important;box-shadow:var(--pl-shadow)!important;overflow:hidden!important;padding:0!important
+}
+html body.merchant-ui #page[data-screen] .transactions.recent>.section-head{
+ padding:8px clamp(14px,1.5vw,24px)!important;gap:6px;min-height:60px;margin:0;background:transparent!important;align-items:center
+}
+html body.merchant-ui #page .transactions.recent>.section-head h2{margin:0;line-height:1.25}
+html body.merchant-ui #page .transactions.recent>.section-head button[data-action=all]{
+ background:transparent!important;border:0!important;box-shadow:none!important;color:var(--pl-accent)!important;
+ font-size:13px;min-height:44px;padding:0 2px;white-space:nowrap;width:auto
+}
+html body.merchant-ui #page .transactions.recent #rows{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0
+}
+html body.merchant-ui #page .transactions.recent #rows button.row{
+ background:transparent!important;border:0!important;border-top:1px solid var(--pl-line)!important;box-shadow:none!important;border-radius:0!important
+}
+html body.merchant-ui #page .transactions.recent #rows button.row:hover{background:var(--pl-soft)!important}
+html body.merchant-ui #page .transactions.recent #rows .row-approved{color:var(--pl-green)!important;background:color-mix(in srgb,var(--pl-green) 10%,transparent)!important}
+html.night body.merchant-ui #page .transactions.recent #rows .row-pending{color:#ffcb88!important;background:#ffc06a14!important}
+@media(min-width:761px){
+ html body.merchant-ui #page[data-screen=overview] .heading{margin:0 0 18px}
+ html body.merchant-ui #page .merchant-summary-metrics .stat{
+  justify-content:start;align-content:start;gap:6px;padding:clamp(13px,1.2vw,22px);min-width:0;min-height:0;
+  border-radius:19px
+ }
+ html body.merchant-ui #page .merchant-summary-metrics .stat i{width:32px;height:32px;margin:0}
+ html body.merchant-ui #page .merchant-summary-metrics .stat strong{font-size:clamp(18px,1.6vw,32px);line-height:1.25;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ html body.merchant-ui #page .merchant-summary-metrics .stat span{margin:0;color:var(--pl-dim)!important}
+ html body.merchant-ui #page .merchant-summary-metrics+p{font-size:12px;color:var(--pl-dim)!important;margin:8px 0 16px}
+ html body.merchant-ui #page .pl-card{padding:clamp(16px,1.4vw,26px);border-radius:20px}
+ html body.merchant-ui #page .pl-globe canvas{width:min(100%,clamp(208px,28vh,320px))}
+ html body.merchant-ui #page .pl-bars{height:clamp(94px,14vh,180px)}
+}
+@media(max-width:760px){
+ html body.merchant-ui .layout>main{--merchant-inset:clamp(12px,4vw,22px)}
+ html body.merchant-ui .layout main #page{padding-top:16px}
+ html body.merchant-ui .layout main .mobile-head{gap:2px;padding:calc(8px + env(safe-area-inset-top)) var(--merchant-inset) 8px!important;min-height:60px}
+ html body.merchant-ui .layout main .mobile-head :is(button,.sf-radar){display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0!important;margin:0!important}
+ html body.merchant-ui .layout main .mobile-head .logo{gap:7px;font-size:clamp(16px,4.7vw,20px);letter-spacing:-.04em}
+ html body.merchant-ui #page[data-screen] .transactions.recent>.section-head{min-height:54px;padding:5px 14px!important}
+ html body.merchant-ui #page .transactions.recent>.section-head h2{font-size:17px}
+ html body.merchant-ui #page .transactions.recent #rows{padding:0 13px}
+ html body.merchant-ui #page .transactions.recent #rows button.row{min-height:68px;gap:8px}
+ html body.merchant-ui #page .transactions.recent #rows .mobile-row-detail strong{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.28;overflow-wrap:anywhere}
+ html body.merchant-ui #page .transactions.recent #rows .mobile-status{border-radius:20px;padding:4px 7px;font-size:11px}
+}
+
+/* Acesso: a única borda externa envolve a arte e o formulário. */
+html body.access-ui .access-shell{
+ width:min(1360px,calc(100% - 7vw));max-width:none;margin:clamp(24px,5vh,64px) auto;
+ min-height:clamp(640px,90dvh,960px);grid-template-columns:minmax(0,1fr) minmax(460px,1fr);
+ border:1px solid var(--pl-line);border-radius:32px;overflow:clip;background:var(--pl-card)!important;
+ box-shadow:0 22px 76px -26px #20171040
+}
+html body.access-ui .access-shell .access-brand{
+ position:relative;order:-1;top:auto;align-self:stretch;height:auto;min-height:0;
+ margin:0;border:0;border-radius:0;box-shadow:none;
+ background:#2f2014!important;
+}
+html body.access-ui .access-shell .access-brand::before{position:absolute;inset:0;background:linear-gradient(165deg,#241910eb,transparent 56%);z-index:-1}
+html body.access-ui .access-brand .brand-copy{padding:clamp(32px,4vw,64px)}
+html body.access-ui .access-brand .brand-copy h2{font-size:clamp(36px,3.65vw,58px);color:#fff!important}
+html body.access-ui .access-brand .brand-copy p{color:#f9ebe0!important;font-size:16px;max-width:33ch}
+html body.access-ui .access-shell :is(.access-content,.access-panel,.access-header,.auth-form,#account){
+ background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0;margin:0
+}
+html body.access-ui .access-shell .access-header{display:flex;align-items:center;justify-content:space-between;padding:28px clamp(26px,3vw,48px) 0}
+html body.access-ui .access-shell .access-content{padding:36px clamp(28px,4vw,64px) 74px}
+html body.access-ui .access-shell #account{padding:0;width:min(100%,414px);margin:auto}
+html body.access-ui #account .auth-heading h1{font-size:clamp(28px,2.25vw,36px);letter-spacing:-.045em}
+html body.access-ui #account .tabs{background:var(--pl-base)!important;border:1px solid var(--pl-line)!important;border-radius:16px;padding:4px}
+html body.access-ui #account .tabs button,html body.access-ui #account .password-toggle{background:transparent!important;border:none!important;box-shadow:none!important;color:var(--pl-dim)!important;border-radius:12px}
+html body.access-ui #account .tabs button[aria-pressed=true]{background:var(--pl-soft)!important;color:var(--pl-accent)!important;box-shadow:0 2px 5px #1e160f14!important}
+html body.access-ui #account .auth-form input:focus{border-color:var(--pl-accent)!important;box-shadow:0 0 0 3px #d4510a2b}
+html body.access-ui #account .actions .primary{min-height:52px;border-radius:14px}
+@media(max-width:900px){
+ html body.access-ui .access-shell{display:block;margin:0;width:100%;border:none;box-shadow:none;border-radius:0;min-height:100dvh}
+ html body.access-ui .access-shell .access-brand{display:none}
+ html body.access-ui .access-shell .access-panel{min-height:100dvh}
+ html body.access-ui .access-shell .access-header{padding:calc(16px + env(safe-area-inset-top)) 6vw 0}
+ html body.access-ui .access-shell .access-content{padding:34px 6vw max(48px,9vh)}
+}
+/* Carteira e extratos */
+html body.merchant-ui #page[data-screen=wallet] :is(.wallet-balance,.wallet-balance+.summary){
+ background:transparent!important;box-shadow:none!important;border:none!important;padding:0;min-width:0
+}
+html body.merchant-ui #page[data-screen=wallet] .wallet-balance{grid-template-columns:1fr}
+html body.merchant-ui #page[data-screen=wallet] .wallet-balance .stat{width:100%;max-width:none;grid-column:1/-1}
+html body.merchant-ui #page[data-screen=wallet] .summary>div{background:var(--pl-card)!important;border:1px solid var(--pl-line);border-radius:18px;padding:18px;min-width:0}
+html body.merchant-ui #page[data-screen=wallet] .summary strong{font-size:clamp(19px,1.5vw,28px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html body.merchant-ui #page[data-screen=wallet] .summary small{font-size:14px;color:var(--pl-dim)!important}
+html body.merchant-ui #page[data-screen=wallet] .panel{border-radius:20px;min-width:0;overflow:hidden}
+html body.merchant-ui #page[data-screen=wallet] .panel .primary{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+html body.merchant-ui #page[data-screen=wallet] .wallet-desktop-keys .heading{align-items:center}
+html body.merchant-ui #page[data-screen=wallet] .wallet-desktop-keys .heading button{margin:0}
+@media(min-width:761px){
+ html body.merchant-ui #page .transactions .row{
+  display:grid;grid-template-columns:1.15fr 1.5fr .8fr .95fr 1fr;gap:12px;
+  padding:15px 20px;min-height:50px;border-radius:0;text-align:left;font-size:14px
+ }
+ html body.merchant-ui #page .transactions .row>*{min-width:0;overflow-wrap:anywhere}
+ html body.merchant-ui #page .transactions .row time{display:block;color:var(--pl-dim)!important}
+ html body.merchant-ui #page .transactions .row .value{font-weight:700;font-variant-numeric:tabular-nums}
+ html body.merchant-ui #page .transactions .row .status{justify-self:start}
+ html body.merchant-ui #page .transactions .row .badge{display:inline-flex;width:auto;white-space:normal;line-height:1.4}
+ html body.merchant-ui #page .transactions .table-head{background:var(--pl-soft)!important;color:var(--pl-dim)!important;font-size:13px}
+ html body.merchant-ui #page .transactions .section-head{padding:16px 20px;background:transparent!important}
+}
+@media(min-width:1100px){
+ html body.merchant-ui .layout main #page[data-screen=wallet]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:18px;align-items:stretch}
+ html body.merchant-ui #page[data-screen=wallet]>*{grid-column:1/-1;min-width:0;margin:0}
+ html body.merchant-ui #page[data-screen=wallet]>.wallet-balance,
+ html body.merchant-ui #page[data-screen=wallet]>.content-panel:has([data-action=withdraw]){grid-column:1}
+ html body.merchant-ui #page[data-screen=wallet]>.summary,
+ html body.merchant-ui #page[data-screen=wallet]>.wallet-desktop-keys{grid-column:2}
+ html body.merchant-ui #page[data-screen=wallet]>.summary{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ html body.merchant-ui #page[data-screen=wallet]>.summary>div{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:24px}
+ html body.merchant-ui #page[data-screen=wallet] .wallet-balance .stat{margin:0;min-height:144px;border-radius:18px;padding:22px}
+ html body.merchant-ui #page[data-screen=wallet] .content-panel{padding:24px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ html body.merchant-ui #page[data-screen=wallet] .transactions{border:1px solid var(--pl-line)!important;background:var(--pl-card)!important;box-shadow:var(--pl-shadow)!important}
+ html body.merchant-ui #page[data-screen=wallet] .transactions>.section-head{padding:16px 14px}
+ html body.merchant-ui #page[data-screen=wallet] .transactions #rows{border:0;border-radius:0;background:transparent!important;box-shadow:none}
+ html body.merchant-ui #page[data-screen=wallet] .transactions #rows button.row{border-top:1px solid var(--pl-line);border-radius:0}
+}
+body.access-ui .access-shell .access-brand>.access-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2}
+html.night body.access-ui .access-shell .access-brand .brand-copy{background:none!important}
+html.night body.access-ui .access-shell .access-brand .brand-copy h2{color:#fff!important}
+html.night body.access-ui .access-shell .access-brand .brand-copy p{color:#faece0!important}

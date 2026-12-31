@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentação da API Pix | Fuego Pay</title>
+<meta name="description" content="Veja como autenticar a API Pix da Fuego Pay, gerar cobranças com QR Code e consultar o status de pagamentos.">
+<link rel="canonical" href="https://fuegopay.space/api-documentacao.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fuego Pay">
+<meta property="og:title" content="Documentação da API Pix | Fuego Pay">
+<meta property="og:description" content="Autenticação, geração de cobranças Pix e consulta de pagamentos para integrar sua loja.">
+<meta property="og:url" content="https://fuegopay.space/api-documentacao.html">
+<meta property="og:image" content="https://fuegopay.space/fuego-social.jpg">
+<meta property="og:image:alt" content="Marca Fuego Pay com símbolo azul em forma de S.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="fuego-logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--sf-ink-tone,#21150e);background:var(--sf-card-tone,#fff);font:16px/1.55 Inter,system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 18px 60px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:23px}header a{margin-left:auto}h1{font-size:clamp(28px,6vw,45px);line-height:1.1;margin:32px 0 16px}h2{font-size:21px;margin:0 0 9px}p{color:var(--sf-muted-tone,#675d55)}a{color:var(--sf-accent-tone,#d4510a)}section{margin:16px 0;border:1px solid var(--sf-edge-tone,#f1eae4);border-radius:18px;padding:18px;box-shadow:0 8px 24px #21150e0b}pre{background:#21150e;color:#fff;padding:14px;border-radius:12px;overflow:auto}code{font-size:.9em}kbd{display:inline-block;background:var(--sf-soft-tone,#fff2e7);border-radius:10px;padding:6px 10px;color:var(--sf-accent-tone,#d4510a);max-width:100%;overflow-wrap:anywhere}li{margin:6px 0}
+label{display:block;font-weight:650;margin-bottom:8px}.token-controls{display:flex;gap:8px;flex-wrap:wrap}input,button{min-height:44px;border:1px solid #e1d5cc;border-radius:12px;padding:10px 13px;font:inherit}input{flex:1;min-width:min(240px,100%)}button{color:white;background:#d4510a;cursor:pointer}button:disabled{opacity:.65}#token-result{overflow-wrap:anywhere}
+</style><link rel="stylesheet" href="/responsive.css?v=13">
+<link rel="stylesheet" href="/studio.css?v=13">
+<link rel="stylesheet" href="/mode.css?v=13"><script src="/mode.js?v=7"></script><link rel="stylesheet" href="/pulse.css?v=15"></head><link rel="stylesheet" href="/design.css?v=30"><body class="docs-ui"><button class="sf-mode" type="button" aria-label="Tema"></button>
+<main>
+<a href="#radar">Radar · Script para sites externos ↓</a>
+<header><img src="fuego-logo.png" alt=""><strong>Fuego Pay</strong><a href="/painel">Acessar painel</a></header>
+<h1>API Pix da Fuego Pay</h1>
+<p>Use a API de servidor a servidor para criar cobranças Pix e consultar pagamentos na sua conta Fuego Pay.</p>
+<section><h2>URL base</h2><p><code>https://fuegopay.space</code></p></section>
+<section><h2>Vincule a integração à sua conta</h2>
+<ol><li>Na conta do lojista que deve receber as cobranças, abra <strong>Configurações → Credenciais da API ou Integrações → Chaves de API</strong>.</li><li>Gere e copie o <strong>Token de cobranças Pix</strong>. Guarde o valor nas variáveis privadas do backend da sua loja, por exemplo <code>FUEGO_PIX_TOKEN</code>.</li><li>Envie <code>Authorization: Bearer SEU_TOKEN_DE_COBRANCAS</code> nas chamadas. O token determina a conta para criação e consulta, inclusive quando duas lojas usam a mesma referência de pedido.</li></ol>
+<p>Cada conta pode ter até 10 tokens ativos. Revogar uma credencial invalida apenas o token selecionado.</p></section>
+<section><h2>Verifique o token de cobranças</h2><kbd>GET /api/v1/pix/token/validate</kbd>
+<p>Confirme a credencial e a conta vinculada sem emitir cobrança. A resposta inclui <code>valid</code>, <code>scope</code> e <code>account_id</code>.</p>
+<pre><code>curl -sS https://fuegopay.space/api/v1/pix/token/validate \
+  -H "Authorization: Bearer ${FUEGO_PIX_TOKEN}"</code></pre>
+<form id="validate-token" autocomplete="off">
+<label for="pix-token">Token de cobranças Pix</label>
+<div class="token-controls"><input id="pix-token" type="password" required spellcheck="false" placeholder="sf_pix_…"><button type="submit">Validar token</button></div>
+<p id="token-result" role="status"></p>
+</form></section>
+<section><h2>Criar cobrança Pix</h2><kbd>POST /api/v1/pix/charges</kbd>
+<p>Use uma referência única para cada pedido e informe o valor inteiro em centavos. Em caso de timeout, repita a referência com os mesmos dados.</p>
+<pre><code>curl -sS https://fuegopay.space/api/v1/pix/charges \
+  -H "Authorization: Bearer ${FUEGO_PIX_TOKEN}" \
+  -H "Content-Type: application/json" \
+  --data '{"reference":"pedido_7842","description":"Pedido 7842","amount_cents":14990}'</code></pre>
+<p>O valor deve estar entre 1 e 100.000.000 centavos, sujeito aos limites da conta. A criação confirmada retorna HTTP 201. HTTP 202 com <code>status: creating</code> indica que a confirmação ainda está em andamento. Consulte a cobrança pela mesma referência. Uma cobrança já registrada pode retornar HTTP 200.</p>
+<pre><code>{
+  "reference": "pedido_7842",
+  "description": "Pedido 7842",
+  "amount_cents": 14990
+}</code></pre>
+<p>Quando o serviço de pagamento exigir identificação do pagador, envie <code>customer: { "name": "Nome do pagador", "document": "CPF ou CNPJ" }</code> com os dados reais. Se receber <code>ROUTE_PAYER_REQUIRED</code>, complete os dados e mantenha a mesma referência. O e-mail pode ser enviado quando necessário para as integrações.</p><p>Envie <code>Content-Type: application/json</code>. Use até 100 caracteres na referência, incluindo letras, números, <code>_</code> e <code>-</code>. A descrição é opcional e aceita até 100 caracteres.</p>
+<pre><code>{
+  "id": "ID_DA_COBRANCA",
+  "reference": "pedido_7842",
+  "amount_cents": 14990,
+  "currency": "BRL",
+  "fee_percent": 17,
+  "fee_cents": 2548,
+  "commission_cents": 12442,
+  "status": "pending",
+  "pix_code": "PIX_COPIA_E_COLA",
+  "expires_at": "2026-12-03T15:30:00-03:00"
+}</code></pre>
+<p>Use <code>pix_code</code> no botão de copiar ou para gerar o QR Code. A taxa padrão da Fuego é de 17%. O administrador pode definir uma taxa individual a partir de 7%. A taxa aplicada é informada em <code>fee_percent</code>, e o valor é arredondado ao centavo. <code>commission_cents</code> informa o valor da cobrança após a taxa.</p></section>
+<section id="integridade"><h2>Integridade e confirmação de pagamento</h2>
+<p>Uma cobrança gerada com status <code>pending</code> não representa pagamento confirmado. Trate <code>paid</code> como confirmação; mantenha <code>creating</code> como processamento e não entregue o pedido antes de obter a confirmação.</p>
+<p>Em caso de timeout ou falha de transporte, repita a solicitação com a mesma <code>reference</code> e os mesmos parâmetros, ou consulte o identificador anteriormente retornado. Não crie novas referências automaticamente para a mesma venda.</p>
+<p>O saldo disponível segue os créditos confirmados, repasses, taxas, ajustes auditados e reservas de saque. O painel pode atualizar os dados de modo assíncrono; não utilize valores exibidos na interface como confirmação da entrega.</p>
+</section>
+<section id="split"><h2>Split de pagamento em cobranças Pix</h2>
+<p>Envie <code>split</code> no mesmo <code>POST /api/v1/pix/charges</code> para programar repasses na liquidação. Use o <code>email</code> cadastrado em outra conta ativa da Fuego e informe <code>amount_cents</code> (valor fixo em centavos) ou <code>percentage</code> (de 0,1 a 95, com até duas casas decimais). É possível combinar os dois tipos em uma cobrança, com até 10 usuários distintos.</p>
+<pre><code>{
+  "reference": "pedido_split_7842",
+  "description": "Pedido compartilhado",
+  "amount_cents": 10000,
+  "split": [
+    { "email": "parceiro.a@example.com", "percentage": 20 },
+    { "email": "parceiro.b@example.com", "amount_cents": 1000 }
+  ]
+}</code></pre>
+<p>O percentual incide sobre o valor bruto e é convertido em centavos, arredondando para baixo. No exemplo, uma cobrança de R$ 100,00 separa R$ 20,00 e R$ 10,00. Com taxa Fuego de 17%, a comissão é de R$ 53,00. O repasse total pode chegar a 95% do bruto, limitado também pelo saldo restante após a taxa.</p>
+<p>A resposta inclui <code>split</code> com os valores em centavos e <code>split_amount_cents</code> com o total programado. <code>commission_cents</code> já desconta a taxa e o repasse. O status <code>paid</code> confirma o Pix principal. Após a confirmação, os valores entram no saldo das contas destinatárias na Fuego.</p>
+<p>Em caso de retentativa, preserve a referência e o mesmo split. Para alterar destinatários ou valores, use outra referência. Erros de split retornam <code>INVALID_SPLIT</code>, <code>SPLIT_LIMIT_EXCEEDED</code> <code>SPLIT_RECIPIENT_UNAVAILABLE</code> ou <code>SPLIT_RECIPIENT_REJECTED</code>.</p></section>
+<section><h2>Consultar pagamento</h2><kbd>GET /api/v1/pix/charges/{reference}</kbd><p>O backend reconcilia a cobrança com o processador. Libere o pedido quando o status for <code>paid</code>.</p><pre><code>curl -sS https://fuegopay.space/api/v1/pix/charges/pedido_7842 \
+  -H "Authorization: Bearer ${FUEGO_PIX_TOKEN}"</code></pre>
+<ul><li><code>creating</code> · aguardando a resposta de criação</li><li><code>pending</code> · aguardando pagamento</li><li><code>paid</code> · pagamento confirmado</li><li><code>cancelled</code> ou <code>failed</code> · cobrança encerrada</li></ul></section>
+<section><h2>Atribuição de vendas</h2><p>Ative as integrações no painel da loja. Na criação do Pix, envie os objetos opcionais abaixo junto com reference, amount_cents e description. A UTMify exige nome e e-mail reais. Para xTracky, use o LeadId do script V2 em utm_source. Use apenas dados autorizados.</p><pre>{
+ "customer": {"name":"Cliente Exemplo","email":"cliente@example.com"},
+ "trackingParameters": {"utm_source":"LEAD_ID","utm_campaign":"campanha","utm_medium":"social","utm_content":"anuncio","utm_term":"termo","src":"origem","sck":"canal"}
+}</pre><p>Os dados valem desde a criação. Reutilize a mesma referência nas retentativas. Falhas no envio de eventos podem ser consultadas em Integrações.</p></section><section><h2>Erros e retentativas</h2><ul><li><code>400</code> · revise os dados enviados</li><li><code>401</code> · confira a credencial Fuego</li><li><code>403</code> · geração de Pix pausada para a conta</li><li><code>404</code> · referência inexistente</li><li><code>413/415</code> · use um JSON de até 4 KiB e o tipo <code>application/json</code></li><li><code>422</code> · valor acima do limite por cobrança</li><li><code>409</code> · referência já usada com dados diferentes</li><li><code>429</code> · aguarde antes de repetir a chamada</li><li><code>502/503</code> · consulte a cobrança e repita com a mesma referência quando necessário</li></ul></section>
+<section><h2>Confirmação de pagamento</h2><p>Consulte o status da cobrança na API da Fuego Pay. Consulte a cada 30 segundos enquanto aguarda pagamento e processe <code>paid</code> uma única vez por referência. A API descrita aqui usa consulta de status.</p></section>
+<section><h2>Saques</h2><p>Para solicitar um saque Pix, entre na Carteira, escolha uma chave cadastrada, revise o valor e confirme o pedido. Acompanhe o protocolo no histórico. Os tokens de cobranças Pix não permitem solicitar saques.</p></section>
+<section id="radar">
+<h2>Radar · Script para sites externos</h2>
+<p>O checkout hospedado pela Fuego registra a visita automaticamente. Use este script apenas em um checkout próprio. Cada carregamento da página com o script registra um acesso.</p>
+<h3>1. Gere o script da sua loja</h3>
+<p>Entre na conta de lojista neste domínio e informe a URL exata do checkout. O endereço com www e os subdomínios são origens diferentes.</p>
+<form id="radar-site"><label for="radar-url">Site autorizado</label><div class="token-controls"><input required type="url" id="radar-url" placeholder="https://loja.exemplo.com"><button>Gerar script</button></div></form>
+<p id="radar-result" role="status"></p>
+<div id="radar-output" hidden><pre><code id="radar-tag"></code></pre><button id="radar-copy" type="button">Copiar script</button></div>
+<p>Insira uma vez antes de <code>&lt;/body&gt;</code>, após obter as permissões de rastreamento aplicáveis. O código de site é público. Nunca coloque o token Pix no HTML.</p>
+<h3>2. Associe a venda ao acesso</h3>
+<p>Ao enviar o pedido, inclua o identificador abaixo no corpo enviado ao seu próprio servidor. O exemplo usa uma rota ilustrativa da sua loja.</p>
+<pre><code>const radar_id = await Promise.race([
+  window.FuegoRadar?.ready,
+  new Promise(resolve =&gt; setTimeout(resolve, 800))
+])
+await fetch('/meu-checkout/pedido', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ radar_id })
+})</code></pre>
+<p>No backend da loja, repasse <code>radar_id</code> no primeiro <code>POST /api/v1/pix/charges</code>. Use o valor recebido do navegador e calcule o preço no servidor. Se o identificador faltar, omita o campo e siga com o pagamento.</p>
+<pre><code>{
+  "reference": "pedido-102",
+  "amount_cents": 14990,
+  "description": "Pedido 102",
+  "radar_id": "0123456789abcdef0123456789abcdef"
+}</code></pre>
+<h3>3. Confira no globo</h3>
+<p>Abra o checkout e consulte o <a href="/radar">Radar</a>. O azul indica acesso e o verde indica venda confirmada. O script não aprova pagamentos. A localização é aproximada. Quando a rede informa apenas o estado ou país no Brasil, o ponto representa a região indicada. Sem dados geográficos suficientes, o evento entra nos totais sem marcador. O período usa o horário de Brasília.</p>
+</section>
+</main>
+<script src="/api-documentacao.js?v=2" defer></script>
+<script src="/studio.js?v=1"></script>
+</body></html>

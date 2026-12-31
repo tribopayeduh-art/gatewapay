@@ -1,0 +1,29 @@
+.app-loading {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 24px;
+  background: var(--sf-card-tone,#fff);
+  color: var(--sf-muted-tone,#675d55);
+  font: 600 14px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+.app-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.app-loading img {
+  object-fit: contain;
+  animation: fuego-logo-pulse 1.25s ease-in-out infinite;
+}
+@keyframes fuego-logo-pulse {
+  0%, 100% { opacity: .74; transform: scale(.93); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-loading img { animation: none; }
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR" class="pix-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Pagamento Pix · Fuego Pay</title><script src="/mode.js?v=8"></script>
+<style>
+@font-face{font-family:I;src:url(/Inter_400Regular.woff)}@font-face{font-family:M;font-weight:bold;src:url(/Manrope_700Bold.woff)}
+*{box-sizing:border-box}html{--bg:#faf7f5;--card:#fff;--text:#21150e;--sub:#675d55;--edge:#efe8e2;--green:#007958;--btn:#d4510a;--label:white;--chip:#fff0e4}
+html.night{color-scheme:dark;--bg:#141310;--card:#201e1c;--text:#faf8f6;--sub:#b7b0ab;--edge:#3b3734;--green:#57e4b5;--btn:#fbf1e8;--label:#34281e;--chip:#342f2b}
+body{width:min(90%,980px);margin:0 auto;padding:clamp(22px,5vh,52px) 0 calc(24px + env(safe-area-inset-bottom));color:var(--text);background:var(--bg);font:15px/1.5 I,system-ui}
+[hidden],p:empty,#total:empty,#qr:empty{display:none!important}
+header,.brand,.tools,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:bold 20px M;letter-spacing:-.6px}button{cursor:pointer;background:var(--btn);color:var(--label);width:100%;border:0;border-radius:16px;margin-top:20px;min-height:52px;font:bold 16px M;transition:transform .16s}button:active{transform:scale(.98)}
+.sf-mode{background:var(--chip);color:var(--text);display:grid;place-items:center;border-radius:50%;margin:0;min-height:44px;width:44px}
+h1,h2,strong{font:bold clamp(28px,3.4vw,38px)/1.25 M;letter-spacing:-.04em;margin:0}h1{margin-top:clamp(28px,5vh,56px)}h2{font-size:21px}
+p,footer,dt{color:var(--sub);margin:6px 0;overflow-wrap:anywhere}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--green)}
+main{display:grid;grid-template-columns:1fr minmax(360px,1fr);gap:24px;align-items:start;margin-top:24px}
+article,section{background:var(--card);border:1px solid var(--edge);border-radius:23px;padding:28px;box-shadow:0 10px 30px #0001;min-width:0}
+aside{text-align:center;min-width:0}article[hidden]+aside{grid-column:1/-1;max-width:480px;width:100%;margin:auto}
+dl{margin:14px 0 0}dl div{border-top:1px solid var(--edge);padding:15px 0}dd{margin:0;text-align:right;font:bold 16px M;max-width:60%;overflow-wrap:anywhere}
+#qr{width:min(222px,78%);aspect-ratio:1;background:white;margin:21px auto;padding:4px;border-radius:17px;overflow:hidden}
+#qr svg{display:block;width:100%;height:auto;color:black;fill:black}
+#state{font:bold 15px M;margin:12px auto}.paid #state,.pending #state,small,#feedback{color:var(--green)}
+#expiry,#feedback,footer{font-size:13px}footer{text-align:center;margin:32px auto 0}
+summary{font-size:13px;line-height:44px;color:var(--sub);cursor:pointer}input{width:100%;font-size:16px;color:var(--text);border:1px solid var(--edge);background:var(--bg);border-radius:12px;padding:12px}
+#seal{display:grid;place-items:center;margin:0 auto 20px;background:var(--chip);width:84px;height:84px;border-radius:50%;color:var(--green)}
+.paid section{border:0;background:none;box-shadow:none}
+@media(max-width:760px){body{width:min(90%,450px);font-size:13px;padding-top:20px}main{display:flex;flex-direction:column;gap:12px;margin-top:20px}.brand{font-size:18px}aside,article{width:100%}article{display:none}article,section{padding:22px 16px}strong{font-size:30px}#qr{width:min(200px,78%)}.paid article{display:block;order:2}.paid aside{display:contents}.paid section{width:100%;order:1}.paid #receipt{order:3}.paid #feedback{order:4}.paid h2{display:none}dl{margin:0}dl div{padding:10px 0}dl div:first-child{border:0}dd{font-size:14px}footer{margin-top:24px}}
+@media(max-height:530px){body{padding-top:8px}h1{margin-top:8px}#qr{width:145px;margin:10px auto}section{padding:14px}}
+@media(prefers-reduced-motion:no-preference){section,article,#seal{animation:enter .26s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}
+@media print{button,.tools{display:none}article{display:block}body{color:black;background:white;--card:white;--sub:#333}}
+
+#countdown:not([hidden]){display:inline-flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+#countdown::before{content:'';width:19px;height:19px;flex:none;border-radius:50%;background:conic-gradient(currentColor var(--remaining),#9e969039 0);mask:radial-gradient(transparent 48%,black 52%)}
+#countdown.ending{font-weight:700}
+@media(prefers-reduced-motion:no-preference){#feedback:not(:empty){animation:pop-copy .24s ease-out}@keyframes pop-copy{from{opacity:0;transform:translateY(4px)}}}
+#choose-amount{text-align:left;margin-top:18px}#payer-fields input{width:100%;box-sizing:border-box;margin-bottom:12px;padding:12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit}#payer-fields p{font-size:12px}
+#choose-amount label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.choose-input{display:flex;align-items:center;gap:8px;border-radius:14px;padding:8px 12px;border:1px solid var(--edge);background:var(--bg)}
+.choose-input span{font:700 22px M;color:var(--sub)}
+.choose-input input{border:0!important;background:transparent!important;padding:8px 0;font:700 28px M;min-width:0}
+#amount-feedback{font-size:14px;color:var(--text);overflow-wrap:anywhere}
+#merchant-name-info{font-size:12px;color:var(--sub);max-width:55ch;margin-top:4px}
+#amount-range{font-size:13px;margin:8px 0}
+#generate-pix:disabled{opacity:.65;cursor:wait}
+.choose_amount article{display:block}
+.choose_amount #state{font-size:14px;color:var(--sub)}
+</style></head>
+<link rel="stylesheet" href="/design.css?v=30"><script type="module" src="/sf3-success.js?v=30"></script><link rel="stylesheet" href="/workspace.css?v=3"><body><header><div class="brand"><img width="24" src="/fuego-logo.png" alt="">Fuego Pay</div><div class="tools"><small id="demo" hidden>Demonstração</small><button class="sf-mode"></button></div></header>
+<h1 id="title">Pagamento Pix</h1><p class="store-line"><i></i><span id="store">Fuego Pay</span></p><p id="merchant-name-info" class="merchant-name-info" hidden>Nome comercial informado pela loja. Confira o titular bancário no aplicativo do seu banco.</p>
+<main><article hidden><h2>Resumo do pedido</h2><dl><div><dt>Nome comercial</dt><dd id="receiver"></dd></div><div><dt>Pagamento</dt><dd>Pix</dd></div><div id="checkout-description-row" hidden><dt>Descrição</dt><dd id="checkout-description"></dd></div><div><dt id="amount-label">Total</dt><dd id="amount"></dd></div><div hidden id="when"><dt>Confirmação · Brasília</dt><dd id="date"></dd></div></dl><div id="guide" hidden><h3>Como pagar</h3><ol><li>Abra a área Pix do seu banco.</li><li>Leia o QR Code ou use o Pix Copia e Cola.</li><li>Confira o valor e o recebedor antes de confirmar.</li></ol></div></article>
+<aside><section><div id="seal" hidden><svg viewBox="0 0 24 24" width="52" height="52" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg></div><small id="price-label" hidden>Valor a pagar</small><strong id="total"></strong>
+<form id="choose-amount" hidden><label for="payment-amount">Quanto você deseja pagar?</label><div class="choose-input"><span>R$</span><input id="payment-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12" required></div><p id="amount-range"></p><div id="payer-fields" hidden><label for="payer-name">Nome do pagador</label><input id="payer-name" autocomplete="name" maxlength="100"><label for="payer-document">CPF ou CNPJ</label><input id="payer-document" inputmode="numeric" maxlength="18"><p>Dados necessários para emitir o Pix.</p></div><button type="submit" id="generate-pix">Gerar Pix</button><p id="amount-feedback" role="status"></p></form><div id="code" hidden><p>Escaneie o QR Code ou copie o código abaixo.</p><div id="qr"></div></div><div id="state" role="status">Consultando cobrança…</div><span id="countdown" hidden></span><p id="expiry"></p><button id="copy" hidden>Copiar código Pix</button><p role="status" id="feedback"></p><details id="manual" hidden><summary>Ver código Pix</summary><input readonly aria-label="Pix copia e cola"></details></section>
+<button id="retry" hidden>Tentar novamente</button><button id="receipt" hidden>Ver comprovante</button></aside></main>
+<footer>Pagamento processado pela Fuego Pay</footer><script src="/fuego-qr.js"></script><script src="/checkout.js?v=13"></script></body></html>

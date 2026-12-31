@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Administração · Fuego Pay</title>
+<link rel="icon" href="/fuego-logo.png">
+<link rel="stylesheet" href="/admin.css?v=67">
+<link rel="stylesheet" href="/loading.css?v=13">
+<link rel="stylesheet" href="/responsive.css?v=13">
+<link rel="stylesheet" href="/studio.css?v=13">
+<link rel="stylesheet" href="/mode.css?v=13"><script src="/mode.js?v=7"></script><link rel="stylesheet" href="/pulse.css?v=15"><link rel="stylesheet" href="/design.css?v=30"><script type="module" src="/sf3-desk.js?v=31"></script><link rel="stylesheet" href="/workspace.css?v=15"><link rel="stylesheet" href="/admin-layout.css?v=2"><link rel="stylesheet" href="/fuego-v2.css?v=6"><link rel="stylesheet" href="/horizon.css?v=2"><link rel="stylesheet" href="/transaction-detail.css?v=1"><link rel="stylesheet" href="/admin-enterprise.css?v=6"><body class="admin-ui horizon admin-enterprise console-boot">
+<header class="console-header">
+ <div class="console-brand"><button id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="/admin"><img src="/fuego-logo.png" alt="">Fuego Pay<span>Administração</span></a></div>
+ <div class="console-tools"><div class="sf-tools"><a class="sf-radar" aria-label="Radar de vendas" href="/radar?role=admin"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Radar</span></a><button class="sf-mode" type="button" aria-label="Tema"></button></div><button id="quick-search" aria-label="Buscar seção" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar seção</span><kbd>Ctrl K</kbd></button><span id="admin-avatar" title="Administrador" hidden>A</span><button id="logout" hidden>Sair</button></div>
+</header>
+<div id="admin"><div class="app-loading" role="status"><img src="/fuego-logo.png" width="49" height="58" alt=""><span>Carregando administração</span></div></div>
+<dialog id="wallet-sheet" aria-labelledby="wallet-title">
+ <form id="wallet-form">
+  <div class="wallet-top"><span id="wallet-icon"></span><button type="button" data-wallet-close aria-label="Fechar">×</button></div>
+  <h2 id="wallet-title" tabindex="-1"></h2>
+  <div class="wallet-person"><span class="avatar"></span><div><strong></strong><small></small></div><span id="wallet-state"></span></div>
+  <div class="wallet-scroll">
+   <div id="wallet-editor">
+    <div class="wallet-line">Saldo da conta<strong id="wallet-before"></strong></div>
+    <div class="wallet-switch"><button type="button" data-sign="1">Adicionar</button><button type="button" data-sign="-1">Remover</button></div>
+    <label>Valor do ajuste (R$)<input name="amount" inputmode="decimal" required maxlength="12" placeholder="0,00" autocomplete="off"></label>
+    <label>Motivo<input name="reason" required maxlength="300" placeholder="Informe o motivo para a auditoria"></label>
+    <div class="wallet-line">Saldo previsto<strong id="wallet-after"></strong></div>
+    <label id="wallet-negative-confirm" class="wallet-negative-confirm" hidden><input type="checkbox" name="allow_negative"> <span><strong>Permitir saldo negativo</strong><small>O débito ficará registrado e os próximos créditos amortizarão o valor em aberto. Saques e transferências continuarão limitados ao saldo disponível.</small></span></label>
+   </div>
+   <div id="wallet-review"></div>
+   <p id="wallet-note" role="status"></p>
+  </div>
+  <div class="wallet-footer"><button class="primary" id="wallet-next"></button><button type="button" id="wallet-back">Cancelar</button></div>
+ </form>
+</dialog>
+<dialog id="admin-confirm" aria-labelledby="confirm-title"><div class="sheet-handle" aria-hidden="true"></div><h2 id="confirm-title"></h2><div id="confirm-detail"></div><div class="actions"><button id="cancel">Cancelar</button><button id="confirm" class="primary">Confirmar</button></div></dialog>
+<dialog id="ip-manager" aria-labelledby="ip-heading">
+ <div class="ledger-head"><h2 id="ip-heading">Bloqueio por IP</h2><button id="ip-close" type="button" aria-label="Fechar">×</button></div>
+ <p id="ip-own"></p><p>O bloqueio atinge todos que usam esse IP, inclusive em redes compartilhadas. Aplique somente a um endereço por vez.</p>
+ <form id="ip-form"><label>Endereço IPv4 ou IPv6<input name="ip" autocomplete="off" required maxlength="45" placeholder="203.0.113.10"></label><button class="primary">Revisar bloqueio</button></form>
+ <div id="ip-review" hidden><p></p><button id="ip-cancel">Cancelar</button> <button id="ip-confirm" class="primary">Confirmar</button></div>
+ <p role="status" id="ip-message"></p><h3>Endereços bloqueados</h3><div id="ip-list"></div><button id="ip-more" hidden>Carregar mais</button>
+</dialog>
+<section id="merchant-settings" aria-labelledby="merchant-settings-title" hidden>
+ <button type="button" class="merchant-return" id="merchant-settings-close">Voltar a sellers</button>
+ <div class="merchant-settings-head"><span id="store-monogram" aria-hidden="true"></span><div class="store-heading"><p id="merchant-settings-mode">Gestão do seller</p><h1 id="merchant-settings-title" tabindex="-1"></h1><span id="store-email"></span></div><div id="store-flags" class="badges"></div><button type="button" id="merchant-notice-open">Notificar seller</button><button type="button" id="merchant-password-open">Trocar senha</button></div>
+ <nav class="merchant-console-tabs" aria-label="Áreas da conta">
+  <button type="button" data-merchant-tab="overview">Visão geral</button>
+  <button type="button" data-merchant-tab="finance">Financeiro</button>
+  <button type="button" data-merchant-tab="settings">Configuração Pix</button>
+  <button type="button" data-merchant-tab="split">Split</button>
+  <button type="button" data-merchant-tab="tokens">Tokens da API</button>
+ </nav>
+ <div id="merchant-settings-content"></div>
+</section>
+<dialog id="section-search" aria-labelledby="section-search-title">
+ <div class="ledger-head"><h2 id="section-search-title">Ir para uma seção</h2><button id="section-search-close" type="button" aria-label="Fechar busca">×</button></div>
+ <label>Buscar no admin<input id="section-search-input" type="search" placeholder="Seção, loja, IP, pedido ou ID" autocomplete="off"></label>
+ <div id="section-search-results" class="section-results"></div>
+</dialog>
+<dialog id="pixup-credentials" aria-labelledby="pixup-credentials-title">
+ <div class="merchant-settings-head"><div><p>Integração Pixup</p><h2 id="pixup-credentials-title">Credenciais da adquirente</h2></div><button type="button" id="pixup-credentials-close" aria-label="Fechar">×</button></div>
+ <p>O par salvo será usado nas próximas consultas e cobranças Pix da Fuego.</p>
+ <form id="pixup-credentials-form">
+  <label>Client ID<input name="client_id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" required></label>
+  <label>Client Secret<input name="client_secret" type="password" autocomplete="new-password" maxlength="512" required></label>
+  <p class="error" role="alert" id="pixup-credentials-error"></p>
+  <div class="actions"><button type="submit" class="primary">Salvar credenciais</button></div>
+ </form>
+</dialog>
+<dialog id="support-thread" aria-labelledby="support-thread-title">
+ <div class="merchant-settings-head"><h2 id="support-thread-title">Ticket de suporte</h2><button id="support-thread-close" type="button" aria-label="Fechar">×</button></div>
+ <div id="support-thread-body"></div>
+</dialog>
+<dialog id="merchant-password" aria-labelledby="merchant-password-title">
+ <h2 id="merchant-password-title">Trocar senha do seller</h2>
+ <p id="merchant-password-account"></p>
+ <p>As sessões abertas do seller serão encerradas.</p>
+ <form id="merchant-password-form">
+  <label>Nova senha<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+  <label>Confirme a nova senha<input name="confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+  <p class="error" role="alert"></p>
+  <div class="actions"><button type="button" id="merchant-password-cancel">Cancelar</button><button class="primary" type="submit">Salvar nova senha</button></div>
+ </form>
+</dialog>
+<dialog id="inspect" aria-labelledby="inspect-title"><form method="dialog"><button aria-label="Fechar">×</button></form><h2 id="inspect-title"></h2><article></article></dialog>
+<script defer src="/insights.js?v=1"></script>
+<script src="/transaction-detail.js?v=2" defer></script><script src="/admin.js?v=74" defer></script>
+<script defer src="/fuego-qr.js"></script><script defer src="/security.js"></script><script defer src="/globe.js?v=5"></script><script defer src="/pulse.js?v=6"></script><script defer src="/manager.js?v=1"></script></body>
+</html>

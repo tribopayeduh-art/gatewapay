@@ -1,0 +1,23 @@
+body .sf-mode,body .sf-radar{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;height:44px;min-width:44px;width:auto;padding:0 10px;background:#fdf8f3;color:#c76a25;border:1px solid #f8ece3;border-radius:13px;font:700 13px Inter,system-ui;text-decoration:none;cursor:pointer}
+.sf-tools{display:flex;align-items:center;gap:6px;margin:8px 0}
+.mobile-head .sf-tools{margin:0 0 0 auto}
+.access-header,.pay .sf-tools{display:flex;justify-content:space-between;align-items:center}
+.docs-ui>.sf-mode{margin:12px 20px}
+.night{color-scheme:dark;background:#15110d;--mist:#15110d;--slate:#cdc1b8;--navy:#fdf8f4;--edge:#403730;--ice:#3b2e23;--depth:0 12px 36px #0003}
+html.night body,html.night body:is(.admin-ui,.merchant-ui,.access-ui,.docs-ui,.pay,.admin-active),html.night body:is(.merchant-ui,.admin-ui) :is(#page,main,.layout,#admin),.night body .app-loading{background:#15110d!important;color:#fdf8f4!important;--edge:#413831;--muted:#cfc5bc;--ink:#fdf6f1;--line:#413831;--ice:#3e3025;--navy:#fdf8f3;--slate:#c9beb5}
+html.night body :is(header,aside,.console-header,.mobile-head,.tabs,.topbar,.admin-mobile-bar,dialog,.sheet,.card,.panel,.preview-cluster,.merchant-console-section,.stat:not(.balance),.feature,.paycard,.tint,.step,.access-panel,.access-main,.auth-form,.receipt,.merchant-dashboard,.merchant-dashboard-grid>button,.admin-overview-metric:not(:first-child),[data-factor-settings],.nav,details,summary,.seg,.sample,table,tbody,tr,td,.row,.ring b,.dialog-head,.auth-card,.access-content,.tabbar,.bottom-bar,.modal,.list,.admin-nav,.nav-group,.settings-card,.ticket,.tabs button,.form-card,.actions button:not(.primary),.tab,.account-card,.mobile-nav),html.night body.pay main,html.night .docs-ui main section,html.night body #factor-dialog,html.night body #merchant-settings{background:#241d18!important;border-color:#423931!important;color:#fff2e7!important}
+html.night body :is(h1,h2,h3,h4,strong,b,summary,label,.brand,.logo,.console-brand,.value,.amount,.title,.auth-form,.row,.feature,.receipt,details,.step) {color:#fdf9f5!important}
+html.night body :is(small,p,.muted,.hint,.subtitle,.description,.nav-group,footer,.eyebrow,.secondary-text,.crumbs){color:#e2bea5!important}
+html.night body :is(input:not([type=checkbox]),select,textarea,th,.sf-mode,.sf-radar,.plain,.outline,.ghost,button:not(.primary,.btn,.danger,[aria-current],[aria-pressed=true],.active),.tag,.pill,.tile,.status,.badge,.factor-mark,.seg button,code:not(pre code)){background-color:#352c24!important;color:#f9e9dc!important;border-color:#55483d!important}
+html.night body :is(a:not(.btn,.brand,.button),.nav a,nav a,.doc-link){color:#fcc094!important}
+html.night body :is(.primary,.btn:not(.ghost,.outline),button[aria-current=page],button[aria-pressed=true],.tabs button[aria-current],.nav button[aria-current],button.active){background:#cc6b23!important;color:#fff!important}
+html.night body :is(.error,[role=alert]){color:#ffa2a8!important}
+html.night body :is(.success,.paid,.ok){color:#68e9bf!important;background:#103632!important}
+html.night body :is(.pending,.warn){color:#ffcf78!important;background:#3f301b!important}
+html.night body :is(.qr,#qr,.factor-qr svg){background:white!important;color:black!important}
+.night .access-brand,.night .hero{color:white}
+@media(max-width:760px){body .sf-radar span{display:none}body .sf-mode,body .sf-radar{padding:0 7px}body .sf-tools{gap:3px}.console-tools #quick-search{display:none!important}body header .actions{gap:4px}body header .actions .btn{padding-inline:9px}}
+@media(max-width:520px){body header #navigation{background:inherit}body header .actions .signup{display:none}.console-brand span:last-child:not(:first-child){display:none}}
+@media(prefers-reduced-motion:reduce){html *,html *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.admin-active .console-tools #admin-avatar,.admin-active .console-tools .avatar{display:none}.admin-active .console-brand .brand{font-size:0;gap:0}.admin-active .console-brand .brand img{width:26px}.mobile-head .logo{flex-shrink:1}.mobile-head .logo svg{max-width:25px}}
+html.night body #admin .console-tools [hidden],.sf-tools[hidden]{display:none!important}

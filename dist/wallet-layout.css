@@ -1,0 +1,164 @@
+/* Carteira: semantic grids sized to the available workspace, not the viewport.
+   Theme colors come from Horizon. No financial calculation is performed here. */
+html body.horizon.merchant-ui .layout main #page[data-screen=wallet]{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(12px,1.2vw,20px);
+ container:sf-wallet / inline-size;min-width:0
+}
+html body.horizon.merchant-ui #page[data-screen=wallet]>*{
+ grid-column:1/-1;min-width:0;max-width:100%;margin:0!important
+}
+html body.horizon.merchant-ui #page[data-screen=wallet]>.heading{padding:0;margin:0 0 2px!important}
+#page[data-screen=wallet] :is(.wallet-overview,.wallet-tools){
+ display:grid;gap:clamp(12px,1.4cqi,20px);min-width:0;align-items:stretch;
+ grid-template-columns:minmax(0,1fr)
+}
+#page[data-screen=wallet] .wallet-metric{
+ min-width:0;margin:0;display:grid;align-content:start;gap:10px;
+ padding:clamp(15px,1.7cqi,24px);font-variant-numeric:tabular-nums;overflow:hidden
+}
+html body.horizon.merchant-ui #page[data-screen=wallet] .wallet-featured{
+ background:radial-gradient(ellipse at 100% 0%,#df641d12,transparent 72%),var(--hz-card)!important;
+ border-color:color-mix(in srgb,var(--hz-accent) 22%,var(--hz-line))!important
+}
+#page[data-screen=wallet] .wallet-metric-head{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ min-width:0;min-height:34px;font-size:14px;line-height:1.4;color:var(--hz-muted)
+}
+#page[data-screen=wallet] .wallet-metric-head>span:first-child{min-width:0;overflow-wrap:anywhere}
+#page[data-screen=wallet] .wallet-metric-icon{
+ display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;
+ color:var(--hz-accent);background:var(--hz-accent-bg);border-radius:10px
+}
+#page[data-screen=wallet] .wallet-metric-icon svg{width:19px;height:19px}
+#page[data-screen=wallet] .wallet-metric>strong{
+ font-size:clamp(23px,2.6cqi,33px);font-weight:670;line-height:1.16;letter-spacing:-.045em;
+ color:var(--hz-text)!important;overflow-wrap:anywhere;min-width:0
+}
+#page[data-screen=wallet] .wallet-featured>strong{font-size:clamp(31px,3.1cqi,43px)}
+#page[data-screen=wallet] .wallet-metric>small{color:var(--hz-muted)!important;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#page[data-screen=wallet] .wallet-balance-actions{display:flex;align-items:center;min-width:0;margin-top:2px}
+#page[data-screen=wallet] .wallet-balance-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;max-width:100%}
+
+/* Transfer and Pix destinations share consistent card padding and headers. */
+html body.horizon.merchant-ui #page[data-screen=wallet] .wallet-tools>.panel{
+ min-width:0;width:100%;margin:0!important;padding:clamp(16px,1.7cqi,24px)!important;overflow:hidden
+}
+#page[data-screen=wallet] .wallet-section-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;margin:0
+}
+#page[data-screen=wallet] :is(.wallet-section-head,.transfer-card-intro) h2{margin:0;font-size:18px;line-height:1.3}
+#page[data-screen=wallet] .wallet-keys-card>p,#page[data-screen=wallet] .transfer-card-intro p{
+ margin:5px 0 0;color:var(--hz-muted)!important;opacity:1;font-size:13px;line-height:1.5
+}
+#page[data-screen=wallet] .wallet-tools button{min-height:44px;max-width:100%;min-width:0;white-space:normal}
+#page[data-screen=wallet] .wallet-section-head>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px}
+#page[data-screen=wallet] .wallet-tools .transfer-card-main{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:14px}
+#page[data-screen=wallet] .wallet-tools .transfer-card-intro{align-items:center;gap:12px}
+#page[data-screen=wallet] .wallet-tools .transfer-icon{color:var(--hz-accent);background:var(--hz-accent-bg);border-radius:12px;flex:0 0 40px;height:40px}
+#page[data-screen=wallet] .wallet-tools .transfer-code{
+ min-width:0;border-color:var(--hz-line);background:var(--hz-field)!important;gap:8px;padding:12px 14px;
+}
+#page[data-screen=wallet] .wallet-tools .transfer-code>div{min-width:0}
+#page[data-screen=wallet] .wallet-tools .transfer-code small{color:var(--hz-muted);opacity:1;font-size:12px;line-height:1.4}
+#page[data-screen=wallet] .wallet-tools .transfer-code strong{font-size:clamp(18px,2cqi,23px);letter-spacing:.14em;color:var(--hz-text);overflow-wrap:anywhere;line-height:1.3}
+#page[data-screen=wallet] .wallet-tools .transfer-actions{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;grid-column:auto;align-items:stretch
+}
+#page[data-screen=wallet] .wallet-tools .transfer-actions button{padding:10px 12px}
+#page[data-screen=wallet] .wallet-keys-card .key-list{display:grid;gap:8px;margin:14px 0 0;min-width:0}
+html body.horizon.merchant-ui #page[data-screen=wallet] .wallet-keys-card .key-row{
+ display:grid;grid-template-columns:40px minmax(0,1fr) 44px;align-items:center;gap:10px;
+ padding:10px 12px;margin:0;min-width:0;border:1px solid var(--hz-line)!important;
+ background:var(--hz-field)!important;border-radius:12px!important;box-shadow:none!important
+}
+#page[data-screen=wallet] .wallet-keys-card .key-row>div{min-width:0;overflow-wrap:anywhere}
+#page[data-screen=wallet] .wallet-keys-card .key-row strong{display:block;color:var(--hz-text);font-size:14px}
+#page[data-screen=wallet] .wallet-keys-card .key-row small{display:block;margin-top:3px;color:var(--hz-muted);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#page[data-screen=wallet] .wallet-keys-card .key-icon{width:40px;height:40px;border-radius:10px;background:var(--hz-accent-bg);color:var(--hz-accent)}
+#page[data-screen=wallet] .wallet-keys-card .key-row button{padding:8px;width:44px}
+#page[data-screen=wallet] .wallet-keys-card .key-list>p{font-size:14px;padding:12px;color:var(--hz-muted);margin:0}
+
+/* History: status chips are deliberately different for paid, queued and failed. */
+#page[data-screen=wallet] .wallet-state{
+ display:inline-flex;align-items:center;max-width:100%;font-size:12px;line-height:1.35;
+ padding:5px 8px;border-radius:7px;color:var(--hz-muted);background:var(--hz-soft);font-weight:600;white-space:normal
+}
+#page[data-screen=wallet] .wallet-state[data-state=paid]{background:var(--hz-green-bg);color:var(--hz-green)}
+#page[data-screen=wallet] .wallet-state[data-state=pending]{background:var(--hz-amber-bg);color:var(--hz-amber)}
+#page[data-screen=wallet] .wallet-state[data-state=failed]{background:#fce7e7;color:#a3202b}
+html.night #page[data-screen=wallet] .wallet-state[data-state=failed]{background:#3c2125;color:#fda4af}
+html body.horizon.merchant-ui #page[data-screen=wallet] .transactions .row>.status{background:transparent!important}
+html body.horizon.merchant-ui #page[data-screen=wallet] .transactions{padding:0!important;overflow:hidden}
+html body.horizon.merchant-ui #page[data-screen=wallet] .transactions>.section-head{padding:clamp(14px,1.7cqi,22px)!important;margin:0!important}
+html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows{
+ border:0!important;border-radius:0!important;padding:0!important;background:var(--hz-card)!important;box-shadow:none!important
+}
+html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row{
+ width:100%;min-width:0;margin:0;border-radius:0!important;box-shadow:none!important
+}
+#page[data-screen=wallet] .wallet-credits{padding:clamp(16px,1.7cqi,24px)!important;min-width:0}
+#page[data-screen=wallet] .wallet-credits h2{margin:0 0 10px}
+#page[data-screen=wallet] .wallet-credits p,#page[data-screen=wallet]>[data-financial-status]{font-size:13px;line-height:1.5;color:var(--hz-muted);overflow-wrap:anywhere}
+#page[data-screen=wallet] .wallet-credits .live-sale-list article{background:var(--hz-field)!important;border-color:var(--hz-line)!important;flex-wrap:wrap}
+#page[data-screen=wallet] .wallet-credits .live-sale-list article>strong{color:var(--hz-green)!important}
+#page[data-screen=wallet]>.wallet-tools:empty{display:none}
+
+@container sf-wallet (min-width: 310px){
+ #page[data-screen=wallet] .wallet-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page[data-screen=wallet] .wallet-featured{grid-column:1/-1}
+}
+@container sf-wallet (max-width: 699px){
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured) .wallet-metric-head{align-items:flex-start;min-height:40px;gap:4px}
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured) .wallet-metric-icon{display:none}
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured)>strong{font-size:clamp(18px,5.5cqi,25px)}
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured){padding:13px;gap:7px}
+ #page[data-screen=wallet] .wallet-balance-actions>button{width:100%}
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions>.table-head{display:none!important}
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row{
+  display:grid!important;grid-template-columns:34px minmax(0,1fr) minmax(86px,.95fr)!important;
+  gap:9px!important;min-height:74px;padding:13px 14px!important;align-items:center;text-align:left
+ }
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row>:is(time,.description,.method,.value,.status){display:none!important}
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row>.mobile-row-icon{
+  display:grid!important;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--hz-accent-bg);color:var(--hz-accent)
+ }
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row>.mobile-row-detail{display:grid!important;gap:4px;min-width:0}
+ #page[data-screen=wallet] .mobile-row-detail strong{font-size:14px;line-height:1.35}
+ #page[data-screen=wallet] .mobile-row-detail small{font-size:12px;line-height:1.35;color:var(--hz-muted);overflow-wrap:anywhere}
+ html body.horizon.merchant-ui #page[data-screen=wallet] .transactions #rows>.row>.mobile-row-end{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;
+  align-items:center;justify-items:end;gap:5px;white-space:normal;text-align:right;min-width:0
+ }
+ #page[data-screen=wallet] .mobile-row-end>strong{font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ #page[data-screen=wallet] .mobile-row-end>.wallet-state{font-size:11px;padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+ #page[data-screen=wallet] .mobile-row-end>svg{display:none}
+}
+@container sf-wallet (min-width: 700px){
+ #page[data-screen=wallet] .wallet-overview{grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr))}
+ #page[data-screen=wallet] .wallet-featured{grid-column:auto}
+ #page[data-screen=wallet] .wallet-metric{min-height:158px}
+ #page[data-screen=wallet] .wallet-metric-head{min-height:40px}
+}
+@container sf-wallet (min-width: 820px){
+ #page[data-screen=wallet] .wallet-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container sf-wallet (min-width: 1220px){
+ #page[data-screen=wallet] .wallet-tools .transfer-card-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+ #page[data-screen=wallet] .wallet-tools .transfer-card-intro{grid-column:1/-1}
+ #page[data-screen=wallet] .wallet-tools .transfer-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@container sf-wallet (max-width: 360px){
+ #page[data-screen=wallet] .wallet-keys-card .key-row{grid-template-columns:34px minmax(0,1fr) 40px;gap:8px;padding:10px}
+ #page[data-screen=wallet] .wallet-keys-card .key-icon{width:34px;height:34px}
+ #page[data-screen=wallet] .wallet-section-head>button{padding-inline:10px;font-size:13px}
+ #page[data-screen=wallet] .wallet-keys-card .key-row button{width:40px}
+}
+
+@container sf-wallet (max-width: 309px){
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4px 10px
+ }
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured) .wallet-metric-head{min-height:0;align-items:center}
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured)>strong{text-align:right}
+ #page[data-screen=wallet] .wallet-metric:not(.wallet-featured)>small{grid-column:1/-1}
+}
