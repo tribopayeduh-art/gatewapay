@@ -18,7 +18,13 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-ui.mjs && node scripts/build-hosted.mjs",
-    "test": "node --test tests/white-label-proxy.test.mjs tests/admin-layout.test.mjs tests/admin-loading.test.mjs tests/error-center-ui.test.mjs tests/filters.test.mjs tests/merchant-nav.test.mjs tests/transaction-search.test.mjs tests/transaction-detail-ui.test.mjs tests/transaction-list-ui.test.mjs tests/seller-transaction-list-ui.test.mjs tests/fuego-routing-admin-ui.test.mjs",
-    "visual": "playwright test tests/visual.spec.mjs"
+    "test": "node --test tests/white-label-proxy.test.mjs tests/admin-layout.test.mjs tests/admin-loading.test.mjs tests/error-center-ui.test.mjs tests/filters.test.mjs tests/merchant-nav.test.mjs tests/transaction-search.test.mjs tests/transaction-detail-ui.test.mjs tests/transaction-list-ui.test.mjs tests/seller-transaction-list-ui.test.mjs tests/fuego-routing-admin-ui.test.mjs tests/ai-studio-server.test.mjs",
+    "visual": "playwright test tests/visual.spec.mjs",
+    "dev": "node --watch server/ai-studio.mjs --preview",
+    "start": "node server/ai-studio.mjs",
+    "preview": "node server/ai-studio.mjs --preview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
